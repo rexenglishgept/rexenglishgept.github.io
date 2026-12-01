@@ -1225,49 +1225,118 @@ function update(dt){
   if(!G.over && h.climb < 0) ensureQuestion();
 }
 
-/* ---------- 勇者 ---------- */
+/* ---------- 勇者（面向右邊，原點在腳底） ---------- */
 function drawHero(g,T,h,t){
   let x = h.x, y = GROUND + 6 + (h.y || 0);
   if(h.dash > 0) x += Math.sin((1 - h.dash/.3)*Math.PI) * 18;
   if(h.hurt > 0) x -= Math.sin((1 - h.hurt/.5)*Math.PI) * 10;
   g.save();
-  g.fillStyle = 'rgba(0,0,0,.25)'; ell(g, x, y + 2, 15, 3.5); g.fill();
+  g.fillStyle = 'rgba(0,0,0,.28)'; ell(g, x, y + 2, 20, 4.5); g.fill();
   g.translate(x, y);
   if(h.fall > 0) g.rotate(-h.fall*1.35);
-  const s = 1.5; g.scale(s, s);
-  const wk = h.walking ? t*12 : 0, fl = Math.sin(t*4)*1.5 + (h.walking ? Math.sin(t*12)*2 : 0);
-  if(!h.walking) g.translate(0, Math.sin(t*2.4)*.5);
-  g.lineJoin = 'round'; g.strokeStyle = T.ink; g.lineWidth = 1.4;
+  g.scale(1.68, 1.68);
+  const INK = T.ink, walk = h.walking, wk = walk ? t*11 : 0;
+  const bob = walk ? -Math.abs(Math.sin(wk))*1.6 : Math.sin(t*2.4)*.45;
+  const fl = Math.sin(t*3.4)*1.6 + (walk ? Math.sin(wk)*2.2 : 0) + (h.dash > 0 ? 3 : 0);
+  const steel = '#b9c1c5', steelD = '#7d888e', steelL = '#e8ecee', gold = '#d9a640', goldD = '#9c6f1c', skin = '#efcfae';
+  const sl = h.slash, hurt = h.hurt > 0, fierce = sl >= 0 || h.charge;
+  g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 1.2;
+  // 腿：後腳先畫
+  const leg = (lx, ang, back) => {
+    g.save(); g.translate(lx, -12.4); g.rotate(ang);
+    g.fillStyle = back ? '#2a2420' : '#3b3530'; g.beginPath(); g.roundRect(-2,0,4,7,1.2); g.fill(); g.stroke();
+    g.fillStyle = back ? steelD : steel; g.beginPath(); g.roundRect(-2.4,5,4.8,4.8,1.2); g.fill(); g.stroke();
+    if(!back){ g.fillStyle = steelL; g.fillRect(-1.6,5.8,1.2,3.2); }
+    g.fillStyle = back ? '#3e2a1b' : '#5f412a'; g.beginPath(); g.moveTo(-2.5,9.4); g.lineTo(2.2,9.4); g.quadraticCurveTo(4.8,9.8,5,12.4); g.lineTo(-2.5,12.4); g.closePath(); g.fill(); g.stroke();
+    g.restore();
+  };
+  leg(-2.2, -Math.sin(wk)*.5, true);
+  g.translate(0, bob);
   // 披風
-  g.fillStyle = T.hood; g.beginPath(); g.moveTo(-2,-25); g.quadraticCurveTo(-11-fl,-16,-14-fl,-4); g.lineTo(-4,-7); g.closePath(); g.fill(); g.stroke();
-  // 腿
-  g.fillStyle = '#3b3530';
-  [[-2.6,1],[2.6,-1]].forEach(([lx,sd]) => { g.save(); g.translate(lx,-9); g.rotate(Math.sin(wk)*.55*sd); g.fillRect(-1.8,0,3.6,8); g.fillStyle = '#5a3d27'; g.fillRect(-2.2,6.5,5,2.6); g.restore(); g.fillStyle = '#3b3530'; });
-  // 身體
-  g.fillStyle = T.tunic; g.beginPath(); g.moveTo(-7,-8); g.lineTo(7,-8); g.lineTo(5,-25); g.lineTo(-5,-25); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = '#b9c0c3'; g.beginPath(); g.moveTo(-4.5,-24.5); g.lineTo(4.5,-24.5); g.lineTo(4,-15); g.lineTo(-4,-15); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = '#6b4a2b'; g.fillRect(-6.6,-14,13.2,2.6);
-  // 盾牌
-  g.fillStyle = '#a8463a'; circle(g,-6.5,-17,5.4); g.fill(); g.stroke(); g.fillStyle = '#e0aa3e'; circle(g,-6.5,-17,1.7); g.fill();
-  // 頭與頭盔
-  g.fillStyle = '#e6c3a0'; circle(g,1,-30,4.6); g.fill(); g.stroke();
-  g.fillStyle = '#9aa3a7'; g.beginPath(); g.arc(1,-30.6,5.4,Math.PI,Math.PI*2); g.lineTo(6.4,-29.2); g.lineTo(-4.4,-29.2); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = T.banner; g.beginPath(); g.moveTo(0,-35.6); g.quadraticCurveTo(-6-fl*.5,-41,-11-fl,-35.5); g.quadraticCurveTo(-5,-36.5,-1,-34); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = T.ink; circle(g,3.5,-29.4,.9); g.fill();
-  // 劍
-  let a = -.95 + Math.sin(t*2)*.04;
-  if(h.slash >= 0){ const p = Math.min(1, h.slash/.22); a = -2.3 + p*3.2; }
-  if(h.charge) a = -1.6 + Math.sin(t*24)*.05;
-  g.save(); g.translate(4,-19.5); g.rotate(a);
-  g.strokeStyle = '#e6c3a0'; g.lineWidth = 3; g.beginPath(); g.moveTo(0,0); g.lineTo(5,0); g.stroke();
-  g.strokeStyle = T.ink; g.lineWidth = 1.1;
-  g.fillStyle = '#6b4a2b'; g.fillRect(4,-1.3,4.5,2.6); g.strokeRect(4,-1.3,4.5,2.6);
-  g.fillStyle = '#c9932e'; g.fillRect(8.5,-4,2,8); g.strokeRect(8.5,-4,2,8);
-  if(h.charge){ g.shadowColor = '#f2c45a'; g.shadowBlur = 14; }
-  g.fillStyle = h.charge ? '#fff3c4' : '#e4e8ea'; g.beginPath(); g.moveTo(10.5,-1.7); g.lineTo(27,-1.3); g.lineTo(30.5,0); g.lineTo(27,1.3); g.lineTo(10.5,1.7); g.closePath(); g.fill(); g.shadowBlur = 0; g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.moveTo(12,-.4); g.lineTo(26,-.3); g.stroke();
+  g.fillStyle = T.hood; g.beginPath(); g.moveTo(-1,-28); g.quadraticCurveTo(-10-fl*.6,-22,-15-fl,-6); g.quadraticCurveTo(-11-fl*.6,-4.5,-8-fl*.4,-6.5); g.quadraticCurveTo(-6,-5,-4,-8); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.moveTo(-4,-24); g.quadraticCurveTo(-9-fl*.5,-15,-10-fl*.7,-7); g.stroke(); g.strokeStyle = INK;
+  // 盾（後手）
+  g.save(); g.translate(-6.2,-19); g.rotate(-.08);
+  g.fillStyle = '#9c3b31'; g.beginPath(); g.moveTo(-5.5,-7); g.lineTo(5.5,-7); g.quadraticCurveTo(5.6,2,0,8); g.quadraticCurveTo(-5.6,2,-5.5,-7); g.closePath(); g.fill();
+  g.strokeStyle = gold; g.lineWidth = 1.6; g.stroke(); g.strokeStyle = INK; g.lineWidth = 1.1; g.stroke();
+  g.fillStyle = gold; g.beginPath(); g.moveTo(0,-4.5); g.lineTo(2.6,-.5); g.lineTo(0,3.5); g.lineTo(-2.6,-.5); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(-4.6,-6.2); g.lineTo(-1,-6.2); g.quadraticCurveTo(-2,0,-3.6,2.5); g.closePath(); g.fill();
   g.restore();
-  if(h.hurt > 0){ g.globalAlpha = Math.min(1, h.hurt/.25) * .5; g.fillStyle = '#d9534a'; g.fillRect(-8,-37,16,37); g.globalAlpha = 1; }
+  leg(2.4, Math.sin(wk)*.5, false);
+  // 衣擺（鎖子甲）
+  g.fillStyle = T.tunic; g.beginPath(); g.moveTo(-6,-15.5); g.lineTo(6,-15.5); g.lineTo(7.6,-9.5); g.lineTo(-7.6,-9.5); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = gold; g.fillRect(-7.4,-10.8,15,1.2);
+  g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = .7;
+  for(let r=0;r<2;r++) for(let k=-3;k<=3;k++){ g.beginPath(); g.arc(k*2 + (r%2), -14 + r*1.7, .9, 0, Math.PI); g.stroke(); }
+  g.strokeStyle = INK; g.lineWidth = 1.2;
+  // 胸甲
+  const bp = g.createLinearGradient(-5,0,5,0); bp.addColorStop(0,steelD); bp.addColorStop(.45,steelL); bp.addColorStop(1,steel);
+  g.fillStyle = bp; g.beginPath(); g.moveTo(-5.2,-28); g.quadraticCurveTo(0,-29.4,5.4,-28); g.quadraticCurveTo(6.4,-21,5,-16); g.lineTo(-5,-16); g.quadraticCurveTo(-6.2,-21,-5.2,-28); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = gold; g.beginPath(); g.moveTo(.6,-25); g.lineTo(2.8,-22); g.lineTo(.6,-19); g.lineTo(-1.6,-22); g.closePath(); g.fill(); g.lineWidth = .9; g.stroke(); g.lineWidth = 1.2;
+  // 腰帶
+  g.fillStyle = '#5a3d27'; g.fillRect(-6,-16.6,12.2,2.6); g.strokeRect(-6,-16.6,12.2,2.6);
+  g.fillStyle = gold; g.fillRect(-.6,-16.9,3,3.2); g.strokeRect(-.6,-16.9,3,3.2);
+  g.fillStyle = '#7a5634'; g.beginPath(); g.roundRect(-6.4,-14.6,3.4,3.6,1); g.fill(); g.stroke();
+  // 後肩甲
+  g.fillStyle = steelD; g.beginPath(); g.ellipse(-4.4,-26.6,3.4,2.4,-.3,Math.PI,Math.PI*2.05); g.closePath(); g.fill(); g.stroke();
+  // 頭
+  const hx = 1.6, hy = -33.4;
+  g.fillStyle = '#6b4a2b'; g.beginPath(); g.ellipse(hx-3.8,hy+1.8,2.6,3.4,.3,0,Math.PI*2); g.fill();
+  g.fillStyle = skin; circle(g,hx,hy,5.3); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(232,140,120,.45)'; ell(g,hx+2.6,hy+2.2,1.5,.9); g.fill();
+  if(hurt){ g.lineWidth = 1.1; g.beginPath(); g.moveTo(hx+2,hy-1.3); g.lineTo(hx+3.8,hy); g.lineTo(hx+2,hy+1.3); g.stroke(); }
+  else{
+    g.fillStyle = INK; g.beginPath(); g.ellipse(hx+3,hy-.1,1,1.45,0,0,Math.PI*2); g.fill();
+    g.fillStyle = '#fff'; circle(g,hx+3.3,hy-.6,.38); g.fill();
+    g.lineWidth = 1; g.beginPath(); fierce ? (g.moveTo(hx+1.6,hy-3.2), g.lineTo(hx+4.6,hy-2.1)) : (g.moveTo(hx+1.8,hy-2.7), g.lineTo(hx+4.4,hy-2.9)); g.stroke();
+  }
+  g.lineWidth = .9;
+  if(fierce || hurt){ g.fillStyle = '#7a2b2b'; ell(g,hx+3.4,hy+3.1,.9,.75); g.fill(); }
+  else { g.beginPath(); g.moveTo(hx+2.6,hy+3); g.quadraticCurveTo(hx+3.4,hy+3.6,hx+4.2,hy+2.9); g.stroke(); }
+  g.lineWidth = 1.2;
+  // 頭盔
+  const hm = g.createLinearGradient(hx-6,0,hx+6,0); hm.addColorStop(0,steelD); hm.addColorStop(.5,steelL); hm.addColorStop(1,steel);
+  g.fillStyle = hm; g.beginPath(); g.arc(hx,hy-.6,6.1,Math.PI*.98,Math.PI*2.02); g.lineTo(hx+6.2,hy-1); g.lineTo(hx-6.4,hy-1); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = steelD; g.beginPath(); g.roundRect(hx-6.6,hy-2,13,2,1); g.fill(); g.stroke();
+  g.fillStyle = steel; g.beginPath(); g.moveTo(hx-6.2,hy-1); g.lineTo(hx-3.2,hy-1); g.lineTo(hx-3.6,hy+4.2); g.lineTo(hx-5.8,hy+3.4); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = gold; [-4,0,4].forEach(k => { circle(g,hx+k,hy-1,.55); g.fill(); });
+  g.strokeStyle = gold; g.lineWidth = 1.4; g.beginPath(); g.moveTo(hx,hy-6.6); g.lineTo(hx,hy-2.2); g.stroke(); g.strokeStyle = INK; g.lineWidth = 1.2;
+  // 羽飾
+  const pf = fl*.7;
+  g.fillStyle = T.banner; g.beginPath(); g.moveTo(hx-.4,hy-6.6); g.quadraticCurveTo(hx-4,hy-12.5,hx-12-pf,hy-8.5);
+  g.quadraticCurveTo(hx-8-pf*.6,hy-7.6,hx-10.5-pf,hy-5.4); g.quadraticCurveTo(hx-6,hy-5.6,hx-1,hy-5.2); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(hx-1.2,hy-7.6); g.quadraticCurveTo(hx-5,hy-10,hx-9.5-pf,hy-8.2); g.stroke(); g.strokeStyle = INK;
+  // 持劍的手
+  let a = -.32 + Math.sin(t*2.4)*.04;
+  if(walk) a = -.18 + Math.sin(wk)*.1;
+  if(sl >= 0){
+    if(sl < .07) a = -.32 + (sl/.07)*(-2.45 + .32);
+    else if(sl < .17) a = -2.45 + ((sl-.07)/.1)*3.5;
+    else a = 1.05 - ((sl-.17)/.15)*1.37;
+  }
+  if(h.charge) a = -1.15 + Math.sin(t*26)*.04;
+  g.save(); g.translate(4.4,-23.6);
+  if(sl >= .07 && sl < .24){                               // 揮劍殘影
+    const a0 = -2.45, a1 = Math.min(a, 1.05);
+    g.fillStyle = 'rgba(255,248,225,.6)'; g.beginPath(); g.arc(0,0,33,a0,a1); g.arc(0,0,22,a1,a0,true); g.closePath(); g.fill();
+  }
+  g.rotate(a);
+  g.fillStyle = T.tunic; g.beginPath(); g.roundRect(-1.6,-2.2,6,4.4,1.8); g.fill(); g.stroke();
+  g.fillStyle = steel; g.beginPath(); g.roundRect(3.6,-2.4,4.2,4.8,1.4); g.fill(); g.stroke();
+  // 劍柄、護手、劍身
+  g.fillStyle = '#5a3d27'; g.fillRect(5.2,-1,4.2,2); g.strokeRect(5.2,-1,4.2,2);
+  g.fillStyle = gold; circle(g,4.6,0,1.3); g.fill(); g.stroke();
+  g.fillStyle = gold; g.beginPath(); g.moveTo(9.2,-4.4); g.quadraticCurveTo(10.8,-2,10.4,0); g.quadraticCurveTo(10.8,2,9.2,4.4); g.lineTo(11,4.2); g.quadraticCurveTo(12.2,0,11,-4.2); g.closePath(); g.fill(); g.lineWidth = .9; g.stroke();
+  if(h.charge){ g.shadowColor = '#f2c45a'; g.shadowBlur = 16; }
+  const bl = g.createLinearGradient(0,-1.8,0,1.8); bl.addColorStop(0, h.charge ? '#fff8d8' : '#f4f7f8'); bl.addColorStop(1, h.charge ? '#f2c45a' : '#a9b3b8');
+  g.fillStyle = bl; g.beginPath(); g.moveTo(11.6,-1.8); g.lineTo(30,-1.5); g.lineTo(34,0); g.lineTo(30,1.5); g.lineTo(11.6,1.8); g.closePath(); g.fill(); g.shadowBlur = 0; g.lineWidth = 1; g.stroke();
+  g.strokeStyle = 'rgba(80,90,96,.6)'; g.lineWidth = .7; g.beginPath(); g.moveTo(13,0); g.lineTo(28,0); g.stroke();
+  g.restore();
+  // 前肩甲
+  g.lineWidth = 1.2; g.strokeStyle = INK;
+  g.fillStyle = steel; g.beginPath(); g.ellipse(3.8,-26.4,3.8,2.7,.25,Math.PI*.95,Math.PI*2.1); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = steelL; ell(g,3,-27.4,1.4,.6); g.fill();
+  g.fillStyle = gold; circle(g,5.4,-26.2,.6); g.fill();
   g.restore();
 }
 
