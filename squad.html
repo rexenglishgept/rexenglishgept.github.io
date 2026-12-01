@@ -234,6 +234,13 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .rbtn:disabled{background:#3a474f;color:var(--onDarkMuted);box-shadow:none;cursor:default}
 .rbtn:disabled span{color:var(--onDarkMuted)}
 .pts{color:#f2c45a!important;font-size:18px}
+.tip{background:var(--page2);border-left:3px solid var(--ochre);border-radius:8px;padding:8px 12px;margin:-4px 0 10px;font-size:14.5px;color:var(--onDark);min-height:40px;display:flex;align-items:center}
+.tip b{color:#f2d58a}
+.tip.warn{border-left-color:#d9534a;background:#4a2f30;animation:tipPulse .9s ease-in-out infinite alternate}
+@keyframes tipPulse{from{background:#4a2f30}to{background:#5e3436}}
+.rbtn.ready{animation:ready 1.1s ease-in-out infinite}
+@keyframes ready{0%,100%{box-shadow:inset 0 -3px 0 var(--steelD),0 0 0 0 rgba(242,196,90,0)}50%{box-shadow:inset 0 -3px 0 var(--steelD),0 0 0 3px rgba(242,196,90,.75)}}
+@media (prefers-reduced-motion:reduce){.tip.warn,.rbtn.ready{animation:none}}
 </style>
 </head>
 <body>
@@ -1858,7 +1865,7 @@ function startSquad(){
   const st = STAGES[3], words = st.words, pool = st.tower.floors.flatMap(f => f.words);
   Q = { T:THEMES[st.theme], bg:makeBg(st.theme), words, pool, deck:[], pts:SQ.start, hp:MAX_HP, streak:0, right:0, asked:0, killed:0,
         units:[], mons:[], arrows:[], parts:[], slashes:[], wave:WAVE.slice(), spawnT:SQ.first, banner:{ text:'招募夥伴，一起往上冒險！', t:2 },
-        hero:{ x:HERO0 - 10, y:0, slash:-1, dash:0, hurt:0, fall:0, walking:false }, time:0, lock:0, cur:null, over:false, dead:false, paused:false, last:0, shake:0 };
+        hero:{ x:HERO0 - 10, y:0, slash:-1, dash:0, hurt:0, fall:0, walking:false }, tipKey:'', hurtAt:-9, bossAt:-9, sent:0, time:0, lock:0, cur:null, over:false, dead:false, paused:false, last:0, shake:0 };
   $app.innerHTML = `
     <div class="topbar"><button class="tbtn" id="back">${IC.back}撤退</button><b>英雄小隊　示範關卡</b>
       <span class="tgrp"><button class="tbtn" id="mute" aria-label="音效開關">${S.mute ? IC.soundOff : IC.soundOn}</button><button class="tbtn" id="pause">${IC.pause}暫停</button></span></div>
@@ -1868,6 +1875,7 @@ function startSquad(){
       <div class="grp">勇氣點 <span class="num pts" id="pts"></span></div>
       <div class="grp">怪物 <span class="num" id="left"></span></div>
     </div>
+    <div class="tip" id="tip"></div>
     <div class="recruit">${Object.entries(UNITS).map(([k,U]) => `<button class="rbtn" data-r="${k}"><b>${U.name}</b><span>${U.cost} 點</span></button>`).join('')}</div>
     <div class="qp" id="qp"></div>`;
   Q.cv = document.getElementById('cv'); Q.g = Q.cv.getContext('2d');
@@ -1885,13 +1893,13 @@ function sqHud(){
   document.getElementById('pts').textContent = Q.pts;
   document.getElementById('left').textContent = `${WAVE.length - Q.killed} / ${WAVE.length}`;
   const full = Q.units.filter(u => u.hp > 0).length >= SQ.cap;
-  document.querySelectorAll('[data-r]').forEach(b => { b.disabled = Q.pts < UNITS[b.dataset.r].cost || Q.over || full; });
+  document.querySelectorAll('[data-r]').forEach(b => { b.disabled = Q.pts < UNITS[b.dataset.r].cost || Q.over || full; b.classList.toggle('ready', !b.disabled); });
 }
 function recruit(k){
   const U = UNITS[k];
   if(!Q || Q.over || Q.paused || Q.pts < U.cost) return;
   if(Q.units.filter(u => u.hp > 0).length >= SQ.cap){ Q.banner = { text:`隊伍最多 ${SQ.cap} 位夥伴`, t:1.2 }; return; }
-  Q.pts -= U.cost; sfx('combo');
+  Q.pts -= U.cost; sfx('combo'); Q.sent++;
   Q.units.push(Object.assign({ kind:k, x:Q.hero.x + 6, y:0, hp:U.hp, maxHp:U.hp, cdT:0, slash:-1, dash:0, hurt:0, fall:0, walking:true, dying:0, t:Math.random()*3 }, U.look));
   sqHud();
 }
@@ -1935,7 +1943,7 @@ function sqSpawn(){
   Q.mons.push({ kind:k, w:null, hp:M.hp, maxHp:M.hp, sq:M, x:W - 30, cdT:0, atkAnim:0, state:'walk', t:Math.random()*3, dt:0, stun:0, flash:0, moving:true,
                 scale: K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]), horn: k === 'boss' ? 0 : k === 'runner' ? 1 : Math.floor(Math.random()*3),
                 color: k === 'runner' ? '#3f7a6a' : k === 'boss' ? '#4a2f45' : Q.T.enemy[Math.floor(Math.random()*Q.T.enemy.length)] });
-  if(k === 'boss'){ Q.banner = { text:'魔王從樓梯下來了！', t:2.2 }; sfx('boss'); }
+  if(k === 'boss'){ Q.bossAt = Q.time; Q.banner = { text:'魔王從樓梯下來了！', t:2.2 }; sfx('boss'); }
 }
 function hitMon(m, dmg){
   m.hp -= dmg; m.flash = .12;
@@ -1985,7 +1993,7 @@ function sqUpdate(dt){
       m.moving = false; m.cdT -= dt;
       if(m.cdT <= 0){ m.cdT = m.sq.cd; m.atkAnim = .6;
         if(near){ foe.hp -= m.sq.atk; foe.hurt = .4; sqInk(foe.x, GROUND - 24, '#d9534a', 6, 80); }
-        else { Q.hp = Math.max(0, Q.hp - (m.kind === 'boss' ? 2 : 1)); Q.hero.hurt = .5; Q.shake = .4; sfx('wall'); sqHud(); }
+        else { Q.hp = Math.max(0, Q.hp - (m.kind === 'boss' ? 2 : 1)); Q.hero.hurt = .5; Q.shake = .4; Q.hurtAt = Q.time; sfx('wall'); sqHud(); }
       }
     }else{ m.moving = true; m.x -= m.sq.spd*dt; }
   }
@@ -2006,6 +2014,26 @@ function sqUpdate(dt){
     else if(!Q.wave.length && Q.mons.every(m => m.state === 'gone')) sqFinish(true);
   }
 }
+/* 遊戲中的提示：依照當下狀況，告訴學生下一步該做什麼 */
+function sqTip(){
+  const live = Q.mons.filter(m => m.state === 'walk'), team = Q.units.filter(u => u.hp > 0);
+  const near = live.some(m => m.x - Q.hero.x < 150), cheap = Math.min(...Object.values(UNITS).map(U => U.cost));
+  let k, t;
+  if(Q.over) k = '';
+  else if(Q.time - Q.bossAt < 6) { k = 'boss'; t = '👑 魔王血很厚！派<b>盾衛</b>擋在前面，<b>弓手</b>從後面射'; }
+  else if(Q.time - Q.hurtAt < 3 && !team.length) { k = 'hurt'; t = '💥 勇者被打到了！快派夥伴擋住怪物'; }
+  else if(near && !team.length && Q.pts >= cheap) { k = 'danger'; t = '⚠️ 怪物靠近了！點下面的按鈕派兵'; }
+  else if(near && !team.length) { k = 'danger2'; t = '⚠️ 怪物靠近了！快答對題目賺點數'; }
+  else if(team.length >= SQ.cap) { k = 'full'; t = '🛡️ 隊伍滿了，繼續答題存點數，夥伴倒下就能補兵'; }
+  else if(!Q.sent && Q.pts >= cheap) { k = 'first'; t = '👇 點數夠了！點「<b>劍士</b>」派出第一位夥伴'; }
+  else if(!Q.sent) { k = 'start'; t = `✏️ 先答對題目賺<b>勇氣點</b>，${cheap} 點就能派兵`; }
+  else if(Q.pts >= UNITS.guard.cost && live.some(m => m.kind === 'shield' || m.kind === 'boss')) { k = 'guard'; t = '💡 盾甲兵很硬，派<b>盾衛</b>頂在前面最穩'; }
+  else if(Q.streak >= 2 && Q.streak % 3 === 2) { k = 'combo'; t = '🔥 再答對 1 題就有連擊加成 +2 點'; }
+  else { k = 'go'; t = '⚔️ 繼續答題賺點數，看準時機派兵'; }
+  if(k === Q.tipKey) return;
+  Q.tipKey = k; const el = document.getElementById('tip'); if(!el) return;
+  el.innerHTML = t || ''; el.classList.toggle('warn', /danger|hurt|boss/.test(k)); el.hidden = !t;
+}
 function sqFinish(won){
   Q.over = true; Q.won = won; Q.endIn = 2; sfx(won ? 'win' : 'lose'); if(!won) Q.hero.fall = 1;
   Q.banner = { text: won ? '小隊登上下一層！' : '勇者倒下了', t:2 };
@@ -2019,7 +2047,7 @@ function sqDraw(){
   g.drawImage(Q.bg,0,0,W,H); drawFlag(g,T,Q.time);
   [...Q.mons].sort((a,b) => b.x - a.x).forEach(m => {
     const lunge = m.atkAnim > 0 ? Math.sin((.6 - m.atkAnim)/.6*Math.PI)*16 : 0;
-    m.x -= lunge; drawEnemy(g,m,T,false); m.x += lunge;
+    drawEnemy(g, Object.assign({}, m, { x:m.x - lunge, maxHp:1 }), T, false);   // 血量改用血條顯示
     if(m.state === 'walk') bar(g, m.x, GROUND - 40*m.scale - 10, m.hp/m.maxHp, '#d9534a');
   });
   drawHero(g,T,Q.hero,Q.time);
@@ -2041,7 +2069,7 @@ function sqLoop(ts){
   if(!Q || Q.dead) return;
   const now = ts/1000, dt = Math.min(.05, Q.last ? now - Q.last : 0); Q.last = now;
   if(!Q.paused){ sqUpdate(dt); if(Q.over){ Q.endIn -= dt; if(Q.endIn <= 0){ stopSquad(); return sqResult(); } } }
-  sqDraw();
+  sqDraw(); sqTip();
   Q.raf = requestAnimationFrame(sqLoop);
 }
 function sqResult(){
