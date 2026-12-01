@@ -1231,10 +1231,11 @@ function drawHero(g,T,h,t){
   if(h.dash > 0) x += Math.sin((1 - h.dash/.3)*Math.PI) * 18;
   if(h.hurt > 0) x -= Math.sin((1 - h.hurt/.5)*Math.PI) * 10;
   g.save();
-  g.fillStyle = 'rgba(0,0,0,.28)'; ell(g, x, y + 2, 20, 4.5); g.fill();
+  const hs = h.s || 1.68, TU = h.tunic || T.tunic, CP = h.cape || T.hood, PL = h.plume || T.banner;
+  g.fillStyle = 'rgba(0,0,0,.28)'; ell(g, x, y + 2, 12*hs, 2.7*hs); g.fill();
   g.translate(x, y);
   if(h.fall > 0) g.rotate(-h.fall*1.35);
-  g.scale(1.68, 1.68);
+  g.scale(hs, hs);
   const INK = T.ink, walk = h.walking, wk = walk ? t*11 : 0;
   const bob = walk ? -Math.abs(Math.sin(wk))*1.6 : Math.sin(t*2.4)*.45;
   const fl = Math.sin(t*3.4)*1.6 + (walk ? Math.sin(wk)*2.2 : 0) + (h.dash > 0 ? 3 : 0);
@@ -1253,7 +1254,7 @@ function drawHero(g,T,h,t){
   leg(-2.2, -Math.sin(wk)*.5, true);
   g.translate(0, bob);
   // 披風
-  g.fillStyle = T.hood; g.beginPath(); g.moveTo(-1,-28); g.quadraticCurveTo(-10-fl*.6,-22,-15-fl,-6); g.quadraticCurveTo(-11-fl*.6,-4.5,-8-fl*.4,-6.5); g.quadraticCurveTo(-6,-5,-4,-8); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = CP; g.beginPath(); g.moveTo(-1,-28); g.quadraticCurveTo(-10-fl*.6,-22,-15-fl,-6); g.quadraticCurveTo(-11-fl*.6,-4.5,-8-fl*.4,-6.5); g.quadraticCurveTo(-6,-5,-4,-8); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.moveTo(-4,-24); g.quadraticCurveTo(-9-fl*.5,-15,-10-fl*.7,-7); g.stroke(); g.strokeStyle = INK;
   // 盾（後手）
   g.save(); g.translate(-6.2,-19); g.rotate(-.08);
@@ -1264,7 +1265,7 @@ function drawHero(g,T,h,t){
   g.restore();
   leg(2.4, Math.sin(wk)*.5, false);
   // 衣擺（鎖子甲）
-  g.fillStyle = T.tunic; g.beginPath(); g.moveTo(-6,-15.5); g.lineTo(6,-15.5); g.lineTo(7.6,-9.5); g.lineTo(-7.6,-9.5); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = TU; g.beginPath(); g.moveTo(-6,-15.5); g.lineTo(6,-15.5); g.lineTo(7.6,-9.5); g.lineTo(-7.6,-9.5); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = gold; g.fillRect(-7.4,-10.8,15,1.2);
   g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = .7;
   for(let r=0;r<2;r++) for(let k=-3;k<=3;k++){ g.beginPath(); g.arc(k*2 + (r%2), -14 + r*1.7, .9, 0, Math.PI); g.stroke(); }
@@ -1294,6 +1295,10 @@ function drawHero(g,T,h,t){
   if(fierce || hurt){ g.fillStyle = '#7a2b2b'; ell(g,hx+3.4,hy+3.1,.9,.75); g.fill(); }
   else { g.beginPath(); g.moveTo(hx+2.6,hy+3); g.quadraticCurveTo(hx+3.4,hy+3.6,hx+4.2,hy+2.9); g.stroke(); }
   g.lineWidth = 1.2;
+  if(h.hood){                                              // 兜帽（弓手）
+    g.fillStyle = CP; g.beginPath(); g.arc(hx-.4,hy-.2,6.4,Math.PI*.72,Math.PI*2.06); g.quadraticCurveTo(hx+5.4,hy-3.6,hx+3.4,hy-3.4); g.quadraticCurveTo(hx-1,hy-3,hx-2,hy+2); g.quadraticCurveTo(hx-3.4,hy+5,hx-5.2,hy+4); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.moveTo(hx-3,hy-4); g.quadraticCurveTo(hx-5,hy,hx-4.6,hy+3); g.stroke(); g.strokeStyle = INK;
+  }else{
   // 頭盔
   const hm = g.createLinearGradient(hx-6,0,hx+6,0); hm.addColorStop(0,steelD); hm.addColorStop(.5,steelL); hm.addColorStop(1,steel);
   g.fillStyle = hm; g.beginPath(); g.arc(hx,hy-.6,6.1,Math.PI*.98,Math.PI*2.02); g.lineTo(hx+6.2,hy-1); g.lineTo(hx-6.4,hy-1); g.closePath(); g.fill(); g.stroke();
@@ -1303,9 +1308,10 @@ function drawHero(g,T,h,t){
   g.strokeStyle = gold; g.lineWidth = 1.4; g.beginPath(); g.moveTo(hx,hy-6.6); g.lineTo(hx,hy-2.2); g.stroke(); g.strokeStyle = INK; g.lineWidth = 1.2;
   // 羽飾
   const pf = fl*.7;
-  g.fillStyle = T.banner; g.beginPath(); g.moveTo(hx-.4,hy-6.6); g.quadraticCurveTo(hx-4,hy-12.5,hx-12-pf,hy-8.5);
+  g.fillStyle = PL; g.beginPath(); g.moveTo(hx-.4,hy-6.6); g.quadraticCurveTo(hx-4,hy-12.5,hx-12-pf,hy-8.5);
   g.quadraticCurveTo(hx-8-pf*.6,hy-7.6,hx-10.5-pf,hy-5.4); g.quadraticCurveTo(hx-6,hy-5.6,hx-1,hy-5.2); g.closePath(); g.fill(); g.stroke();
   g.strokeStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(hx-1.2,hy-7.6); g.quadraticCurveTo(hx-5,hy-10,hx-9.5-pf,hy-8.2); g.stroke(); g.strokeStyle = INK;
+  }
   // 持劍的手
   let a = -.32 + Math.sin(t*2.4)*.04;
   if(walk) a = -.18 + Math.sin(wk)*.1;
@@ -1321,8 +1327,22 @@ function drawHero(g,T,h,t){
     g.fillStyle = 'rgba(255,248,225,.6)'; g.beginPath(); g.arc(0,0,33,a0,a1); g.arc(0,0,22,a1,a0,true); g.closePath(); g.fill();
   }
   g.rotate(a);
-  g.fillStyle = T.tunic; g.beginPath(); g.roundRect(-1.6,-2.2,6,4.4,1.8); g.fill(); g.stroke();
+  g.fillStyle = TU; g.beginPath(); g.roundRect(-1.6,-2.2,6,4.4,1.8); g.fill(); g.stroke();
   g.fillStyle = steel; g.beginPath(); g.roundRect(3.6,-2.4,4.2,4.8,1.4); g.fill(); g.stroke();
+  if(h.weapon === 'bow'){                                   // 弓
+    const pull = sl >= 0 && sl < .2 ? Math.sin(sl/.2*Math.PI)*5 : 0;
+    g.strokeStyle = '#6b4a2b'; g.lineWidth = 2.2; g.beginPath(); g.arc(4,0,12,-1.25,1.25); g.stroke();
+    g.strokeStyle = INK; g.lineWidth = .9; g.beginPath(); g.arc(4,0,12,-1.25,1.25); g.stroke();
+    const ex = 4 + Math.cos(1.25)*12, ey = Math.sin(1.25)*12;
+    g.strokeStyle = '#efe7d3'; g.lineWidth = .7; g.beginPath(); g.moveTo(ex,-ey); g.lineTo(5.5 - pull,0); g.lineTo(ex,ey); g.stroke();
+    if(sl < 0 || sl < .2){ g.strokeStyle = '#5b4026'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(5.5 - pull,0); g.lineTo(19,0); g.stroke(); g.fillStyle = INK; g.beginPath(); g.moveTo(21,0); g.lineTo(18,-1.6); g.lineTo(18,1.6); g.closePath(); g.fill(); }
+    g.strokeStyle = INK; g.lineWidth = 1.2;
+  }else if(h.weapon === 'spear'){                          // 長槍
+    g.fillStyle = '#7a5634'; g.fillRect(-8,-.9,40,1.8); g.lineWidth = .8; g.strokeRect(-8,-.9,40,1.8);
+    g.fillStyle = steelL; g.beginPath(); g.moveTo(32,-2.4); g.lineTo(39,0); g.lineTo(32,2.4); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = PL; g.beginPath(); g.moveTo(30.5,-1); g.lineTo(27,-4.5 - fl*.3); g.lineTo(28.5,-1); g.closePath(); g.fill();
+    g.lineWidth = 1.2;
+  }else{
   // 劍柄、護手、劍身
   g.fillStyle = '#5a3d27'; g.fillRect(5.2,-1,4.2,2); g.strokeRect(5.2,-1,4.2,2);
   g.fillStyle = gold; circle(g,4.6,0,1.3); g.fill(); g.stroke();
@@ -1331,12 +1351,19 @@ function drawHero(g,T,h,t){
   const bl = g.createLinearGradient(0,-1.8,0,1.8); bl.addColorStop(0, h.charge ? '#fff8d8' : '#f4f7f8'); bl.addColorStop(1, h.charge ? '#f2c45a' : '#a9b3b8');
   g.fillStyle = bl; g.beginPath(); g.moveTo(11.6,-1.8); g.lineTo(30,-1.5); g.lineTo(34,0); g.lineTo(30,1.5); g.lineTo(11.6,1.8); g.closePath(); g.fill(); g.shadowBlur = 0; g.lineWidth = 1; g.stroke();
   g.strokeStyle = 'rgba(80,90,96,.6)'; g.lineWidth = .7; g.beginPath(); g.moveTo(13,0); g.lineTo(28,0); g.stroke();
+  }
   g.restore();
   // 前肩甲
   g.lineWidth = 1.2; g.strokeStyle = INK;
   g.fillStyle = steel; g.beginPath(); g.ellipse(3.8,-26.4,3.8,2.7,.25,Math.PI*.95,Math.PI*2.1); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = steelL; ell(g,3,-27.4,1.4,.6); g.fill();
   g.fillStyle = gold; circle(g,5.4,-26.2,.6); g.fill();
+  if(h.tower){                                              // 大塔盾（盾衛）
+    g.fillStyle = '#5d6f7c'; g.beginPath(); g.roundRect(5,-27,9,24,3); g.fill(); g.lineWidth = 1.3; g.stroke();
+    g.strokeStyle = gold; g.lineWidth = 1.2; g.beginPath(); g.roundRect(6.4,-25.6,6.2,21.2,2); g.stroke(); g.strokeStyle = INK;
+    g.fillStyle = gold; g.beginPath(); g.moveTo(9.5,-19); g.lineTo(11.8,-15); g.lineTo(9.5,-11); g.lineTo(7.2,-15); g.closePath(); g.fill(); g.lineWidth = .9; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(6,-26,2,22);
+  }
   g.restore();
 }
 
