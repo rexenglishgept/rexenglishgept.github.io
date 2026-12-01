@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>英檢登塔挑戰</title>
+<meta name="description" content="英檢單字登塔遊戲：初級、中級、中高級、高級四座塔，答對單字打倒怪物，一層一層爬上塔頂。手機、平板、電腦都能玩，不用登入。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="英檢登塔挑戰">
+<meta property="og:title" content="英檢登塔挑戰">
+<meta property="og:description" content="英檢單字登塔遊戲：答對單字打倒怪物，一層一層爬上塔頂。手機、平板、電腦都能玩。">
+<meta property="og:url" content="https://rexenglishgept.github.io/">
+<meta property="og:image" content="https://rexenglishgept.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 版面：單欄。上方是塔內樓層畫布（勇者在左邊石台，怪物從右邊樓梯走下來），下方是題目板。
+   畫風：繪本式平塗＋墨線，冷調石牆與暮色天空，赭黃旗幟點綴。整頁固定深色石板底。 */
+:root{
+  --page:#1f2a30; --page2:#283740; --panel:#eef0ea; --panel2:#e0e5dd; --ink:#1c2428; --muted:#5d686b; --line:#c3cbc2;
+  --ochre:#c9932e; --ochreD:#9c6f1c; --moss:#4f7a4a; --brick:#a8463a; --steel:#2f4a5e; --steelD:#1d3240;
+  --onDark:#e9ece4; --onDarkMuted:#a3b0ae;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --latin:"Alegreya",Georgia,"Times New Roman",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--onDark);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.latin{font-family:var(--latin)}
+.kw{font-weight:700;color:var(--ink)}
+.ipa{font-family:"Charis SIL","Doulos SIL","Lucida Sans Unicode","Arial Unicode MS",sans-serif;font-size:.85em;color:var(--muted);font-weight:400}
+
+/* 標題 */
+.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 18px;border-bottom:1px solid #ffffff1f;padding-bottom:14px}
+.brand h1{font-family:var(--display);font-weight:900;font-size:36px;letter-spacing:.12em;margin:0;line-height:1.1}
+.brand .en{font-family:var(--latin);font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--ochre);display:block;margin-bottom:4px}
+.brand p{margin:0;color:var(--onDarkMuted);font-size:14px}
+
+/* 按鈕 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;font-weight:700;background:var(--steel);color:var(--onDark);box-shadow:inset 0 -3px 0 var(--steelD);min-height:46px}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 var(--steelD)}
+.btn.gold{background:var(--ochre);color:#1c1608;box-shadow:inset 0 -3px 0 var(--ochreD)}
+.btn.alt{background:var(--panel2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--line)}
+.btn.quiet{background:transparent;color:var(--onDark);box-shadow:inset 0 0 0 1.5px #ffffff33}
+.btn svg{width:18px;height:18px;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > .btn{flex:1 1 150px}
+.full{width:100%}
+
+/* 地圖：關卡卡片 */
+.stages{display:grid;gap:16px}
+.stage{background:var(--panel);color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 #ffffff14,0 10px 24px #0000004d}
+.stage canvas{display:block;width:100%;height:auto;aspect-ratio:var(--ar,720/300)}
+.stage .body{padding:14px 16px 16px;display:grid;gap:10px}
+.stage .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stage h2{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.06em;margin:0}
+.stage .no{font-family:var(--latin);font-weight:700;color:var(--muted);font-size:14px;letter-spacing:.1em}
+.secs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;background:var(--page2);padding:6px;border-radius:12px}
+.sec{display:grid;gap:0;padding:10px 8px;border-radius:8px;text-align:center;color:var(--onDarkMuted)}
+.sec b{font-family:var(--display);font-weight:900;font-size:18px;letter-spacing:.08em;color:var(--onDark)}
+.sec span{font-size:13px}
+.sec.on{background:var(--panel);color:var(--muted)}
+.sec.on b{color:var(--ink)}
+.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.ucard{background:var(--panel);color:var(--ink);border-radius:10px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.uhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--muted);font-size:14px}
+.uhead h3{margin:0;font-size:24px;font-weight:800;color:var(--ink)}
+.peek{margin:0;color:var(--muted);font-size:16px;line-height:1.4}
+.weeks{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.wk{padding:8px 16px;border-radius:999px;font-weight:700;box-shadow:inset 0 0 0 1.5px #ffffff33;color:var(--onDark)}
+.wk.on{background:var(--ochre);color:#1c1608;box-shadow:none}
+.parts{display:grid}
+.part{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.part:last-child{border-bottom:1px solid var(--line)}
+.part .stars svg{width:16px;height:16px;vertical-align:-2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px;line-height:1.6}
+.t0{background:#dbe6d7;color:#3e6a3a}.t1{background:#ebe2c8;color:#7a5a12}.t2{background:#efd9d5;color:#8a3a2f}.t3{background:#e2d6e4;color:#5a3360}
+.bestiary{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin:0 0 14px}
+.beast{background:var(--panel);color:var(--ink);border-radius:10px;display:flex;gap:12px;align-items:center;padding:10px}
+.beast canvas{width:96px;height:auto;aspect-ratio:150/116;border-radius:6px;flex:none}
+.beast b{font-family:var(--display);font-size:17px;letter-spacing:.06em}
+.beast p{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.pill{font-family:var(--latin);font-weight:700;font-size:14px;border:1.5px solid var(--line);border-radius:4px;padding:0 8px;color:var(--steel)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:18px;height:18px}
+.stage.locked canvas{filter:grayscale(1) brightness(.6)}
+.stage.locked .body{color:var(--muted)}
+.lockline{display:flex;align-items:center;gap:8px;font-size:14px}
+.lockline svg{width:16px;height:16px}
+.foot{margin-top:18px;font-size:13px;color:var(--onDarkMuted);text-align:center}
+
+/* 戰場 */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.topbar b{font-family:var(--display);font-weight:900;letter-spacing:.04em;font-size:clamp(14px,4vw,18px);text-align:center;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){ .tbtn{padding:8px 9px} .topbar{gap:6px} }
+.tgrp{display:flex;gap:6px;flex:none}
+#mute{padding:8px 10px}
+#mute svg{width:18px;height:18px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #ffffff2e;font-weight:700;font-size:14px;min-height:40px}
+.tbtn svg{width:16px;height:16px}
+.field{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px #0000004d}
+#cv{display:block;width:100%;height:auto;aspect-ratio:var(--ar,720/300);touch-action:manipulation}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 2px 12px;font-size:14px;color:var(--onDarkMuted);flex-wrap:wrap}
+.hud .grp{display:flex;align-items:center;gap:8px}
+.pips{display:inline-flex;gap:3px}
+.pips svg{width:17px;height:17px}
+.num{font-variant-numeric:lining-nums tabular-nums;color:var(--onDark);font-weight:700}
+
+/* 題目板 */
+.qp{background:var(--panel);color:var(--ink);border-radius:10px;padding:14px 16px 16px;min-height:236px}
+.qlabel{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.12em}
+.prompt{margin:4px 0 2px;word-break:break-word}
+.prompt.w{font-family:var(--latin);font-weight:800;font-size:38px;line-height:1.15}
+.prompt.zh{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:.04em}
+.prompt.sent{font-family:var(--latin);font-weight:700;font-size:23px;line-height:1.45}
+.pos{font-family:var(--latin);font-size:16px;color:var(--muted);font-weight:500;margin-left:8px;letter-spacing:0}
+.blank{display:inline-block;min-width:88px;border-bottom:2.5px solid var(--ochre);margin:0 4px;transform:translateY(-4px)}
+.trans{color:var(--muted);font-size:15px}
+.say{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--steel);padding:6px 10px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.say svg{width:16px;height:16px}
+.bigsay{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 2px;padding:14px 22px;border-radius:10px;background:var(--panel2);color:var(--steel);font-weight:700;box-shadow:inset 0 -3px 0 var(--line)}
+.bigsay svg{width:28px;height:28px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.opt{background:var(--panel2);border:1.5px solid var(--line);border-radius:8px;padding:10px;font-size:19px;font-weight:700;min-height:56px;color:var(--ink);word-break:break-word;position:relative}
+.opt.latin{font-size:22px;font-weight:700}
+.opt .k{position:absolute;left:8px;top:4px;font-family:var(--latin);font-size:12px;color:var(--muted);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--steel)}
+.opt.ok{background:var(--moss);border-color:var(--moss);color:#fff}
+.opt.no{background:var(--brick);border-color:var(--brick);color:#fff}
+.opt.ok .k,.opt.no .k{color:#ffffffaa}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-size:15px;min-height:1.6em}
+.fb b{font-family:var(--latin);font-size:19px}
+.fb .good{color:var(--moss);font-weight:700}
+.fb .bad{color:var(--brick);font-weight:700}
+.wait{display:grid;place-items:center;min-height:200px;text-align:center;color:var(--muted)}
+.wait b{font-family:var(--display);font-size:20px;color:var(--ink);letter-spacing:.08em}
+
+/* 清單、結果 */
+.sheet{background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 16px;margin-bottom:14px}
+.sheet h3{font-family:var(--display);font-weight:900;letter-spacing:.06em;font-size:17px;margin:10px 0 2px}
+.word{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.word:last-child{border-bottom:0}
+.word .en{font-family:var(--latin);font-weight:800;font-size:23px}
+.word .zh{font-weight:700}
+.word .ex{font-family:var(--latin);font-size:16px;color:#3c474b}
+.word .exz{font-size:14px;color:var(--muted)}
+.word .cnt{font-size:13px;color:var(--brick);font-weight:700;margin-left:6px}
+.result{background:var(--panel);color:var(--ink);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.result canvas{display:block;width:100%;height:auto;aspect-ratio:var(--ar,720/300)}
+.result .body{padding:16px;text-align:center}
+.result h2{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.12em;margin:0}
+.result .stars svg{width:30px;height:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--panel2);border-radius:8px;padding:8px 4px}
+.stats .n{font-family:var(--latin);font-weight:800;font-size:28px;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+.stats .l{font-size:13px;color:var(--muted)}
+.lead{color:var(--onDarkMuted);font-size:15px;margin:0 0 12px}
+.help p{margin:12px 0}
+.links{display:grid;gap:12px}
+.lk{display:flex;align-items:center;gap:14px;background:var(--panel);color:var(--ink);border-radius:10px;padding:16px;text-decoration:none;box-shadow:inset 0 -3px 0 var(--line)}
+.lk:hover{box-shadow:inset 0 -3px 0 var(--ochre)}
+.lk:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.lk .ico{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.lk .ico svg{width:24px;height:24px}
+.lk .t{font-weight:700;font-size:17px;line-height:1.35}
+.lk .d{font-size:13px;color:var(--muted);word-break:break-all}
+.lk .go{margin-left:auto;flex:none;color:var(--muted)}
+.lk .go svg{width:18px;height:18px}
+.help b{font-family:var(--display)}
+.modal{position:fixed;inset:0;background:#0b1013b3;display:grid;place-items:center;padding:16px;z-index:20}
+.modal .box{background:var(--panel);color:var(--ink);border-radius:10px;padding:18px;max-width:360px;width:100%}
+.modal p{margin:0 0 14px;font-weight:700}
+@media (max-width:420px){ .prompt.w{font-size:32px} .opt.latin{font-size:20px} .brand h1{font-size:30px} }
+/* 登塔 */
+.trial{background:var(--page2);border-left:3px solid var(--ochre);border-radius:6px;padding:8px 12px;font-size:13.5px;color:var(--onDarkMuted);margin:-4px 0 14px}
+.bar{position:relative;height:8px;background:var(--line);border-radius:99px;overflow:visible}
+.bar i{display:block;height:100%;background:var(--moss);border-radius:99px}
+.bar.big{height:12px;margin-top:10px;background:var(--panel2)}
+.bar .line{position:absolute;top:-4px;width:2px;height:20px;background:var(--ochre)}
+.stage .lockline,.meta svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
+.floors{display:grid;gap:8px}
+.fl{display:flex;align-items:center;gap:12px;background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 12px;position:relative}
+.fl::after{content:"";position:absolute;left:34px;bottom:-9px;width:4px;height:10px;background:#ffffff26}
+.fl:last-child::after{display:none}
+.fl .fno{font-family:var(--latin);font-weight:800;font-size:24px;width:48px;text-align:center;flex:none;color:var(--steel)}
+.fl .finfo{flex:1;min-width:0}
+.fl .finfo > b{font-size:17px}
+.fl .fsub{font-size:13px;color:var(--muted)}
+.fl .fbtn{display:flex;gap:6px;flex:none}
+.fl .fbtn .btn.alt{padding:6px 10px}
+.fl.locked{background:#3a474f;color:var(--onDarkMuted)}
+.fl.locked .fno,.fl.locked .fsub{color:var(--onDarkMuted)}
+.fl.locked .lockline svg{width:20px;height:20px}
+.fl.cur{box-shadow:0 0 0 3px var(--ochre)}
+.fl.top .fno{color:var(--brick)}
+.okc{color:var(--moss)} .noc{color:var(--brick)}
+.acc{font-family:var(--latin);font-weight:800;font-size:60px;line-height:1;margin:10px 0 2px;font-variant-numeric:lining-nums tabular-nums}
+.card{background:var(--panel);color:var(--ink);border-radius:12px;padding:16px;border-top:6px solid var(--ochre)}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.chead .en{display:block;font-family:var(--latin);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--ochreD)}
+.chead b{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.06em}
+.chead .num{color:var(--muted)}
+.cnow{margin:12px 0;font-size:17px}
+.crow{display:grid;grid-template-columns:64px 1fr 52px;align-items:center;gap:10px;padding:6px 0}
+.crow .cn{font-weight:700}
+.crow .num{color:var(--ink);text-align:right}
+@media (max-width:420px){ .fl{gap:8px;padding:10px} .fl .fno{width:38px;font-size:20px} .fl::after{left:28px} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="modal" id="modal" hidden></div>
+
+<script>
+/* =========================================================
+   給老師／維護者：題庫在這裡。TOWERS 是四座塔，每座塔有好幾層（floors），
+   每層一組單字；最上面一層會自動加上「塔頂魔王」，從整座塔隨機抽字。
+   每個字：w 英文、ipa 音標、pos 詞性、zh 中文、ex 例句、exZh 例句中譯。
+   例句裡有「原封不動」出現 w 的字才會出例句填空題。
+   試玩版只放了初級塔的暫定單字，正式版會換成老師提供的英檢字表。
+   ========================================================= */
+const TOWERS = [
+  { id:'t1', name:'初級', en:'Elementary', theme:'tw1', floors:[
+    { zh:'家人與朋友', words:[
+      {w:"family", ipa:"ˈfæməlɪ", pos:"n.", zh:"家庭；家人", ex:"My family eats dinner together every night.", exZh:"我的家人每天晚上一起吃晚餐。"},
+      {w:"parent", ipa:"ˈpɛrənt", pos:"n.", zh:"父母親", ex:"Each parent must sign the paper before the school trip.", exZh:"校外教學前，每位家長都必須在這張紙上簽名。"},
+      {w:"cousin", ipa:"ˈkʌzn", pos:"n.", zh:"堂（表）兄弟姊妹", ex:"My cousin lives in Tainan with her grandparents.", exZh:"我的表妹和她的祖父母住在台南。"},
+      {w:"friend", ipa:"frɛnd", pos:"n.", zh:"朋友", ex:"Amy is my best friend in this class.", exZh:"Amy 是我在這個班上最好的朋友。"},
+      {w:"neighbor", ipa:"ˈnebɚ", pos:"n.", zh:"鄰居", ex:"Our neighbor often helps us water the plants.", exZh:"我們的鄰居常常幫我們澆花。"},
+      {w:"husband", ipa:"ˈhʌzbənd", pos:"n.", zh:"丈夫", ex:"Her husband cooks breakfast for the whole family.", exZh:"她的丈夫為全家人做早餐。"},
+      {w:"baby", ipa:"ˈbebɪ", pos:"n.", zh:"嬰兒", ex:"The baby is sleeping, so please be quiet.", exZh:"嬰兒正在睡覺，所以請安靜。"},
+      {w:"visit", ipa:"ˈvɪzɪt", pos:"v.", zh:"拜訪；參觀", ex:"We visit our grandma every Sunday.", exZh:"我們每個星期天都去拜訪奶奶。"},
+      {w:"share", ipa:"ʃɛr", pos:"v.", zh:"分享", ex:"Tom likes to share his snacks with his classmates.", exZh:"Tom 喜歡和同學分享他的點心。"},
+      {w:"together", ipa:"təˈgɛðɚ", pos:"adv.", zh:"一起", ex:"Let's do our homework together after school.", exZh:"放學後我們一起寫功課吧。"},
+    ]},
+    { zh:'學校生活', words:[
+      {w:"classroom", ipa:"ˈklæsˌrum", pos:"n.", zh:"教室", ex:"Please keep the classroom clean.", exZh:"請保持教室整潔。"},
+      {w:"teacher", ipa:"ˈtitʃɚ", pos:"n.", zh:"老師", ex:"Our English teacher tells funny stories in class.", exZh:"我們的英文老師上課會講好笑的故事。"},
+      {w:"student", ipa:"ˈstjudnt", pos:"n.", zh:"學生", ex:"Every student needs to bring a dictionary tomorrow.", exZh:"每位學生明天都要帶字典。"},
+      {w:"lesson", ipa:"ˈlɛsn", pos:"n.", zh:"課；一堂課", ex:"The first lesson starts at eight o'clock.", exZh:"第一堂課八點開始。"},
+      {w:"homework", ipa:"ˈhomˌwɝk", pos:"n.", zh:"功課；作業", ex:"I finish my homework before I watch TV.", exZh:"我看電視前會先把功課寫完。"},
+      {w:"test", ipa:"tɛst", pos:"n.", zh:"考試；測驗", ex:"We have a math test on Friday.", exZh:"我們星期五有數學考試。"},
+      {w:"answer", ipa:"ˈænsɚ", pos:"v./n.", zh:"回答；答案", ex:"Can you answer this question?", exZh:"你能回答這個問題嗎？"},
+      {w:"library", ipa:"ˈlaɪˌbrɛrɪ", pos:"n.", zh:"圖書館", ex:"I borrow two books from the library every week.", exZh:"我每週從圖書館借兩本書。"},
+      {w:"practice", ipa:"ˈpræktɪs", pos:"v.", zh:"練習", ex:"You should practice English every day.", exZh:"你應該每天練習英文。"},
+      {w:"remember", ipa:"rɪˈmɛmbɚ", pos:"v.", zh:"記得", ex:"Please remember to bring your notebook.", exZh:"請記得帶你的筆記本。"},
+    ]},
+    { zh:'食物與飲料', words:[
+      {w:"breakfast", ipa:"ˈbrɛkfəst", pos:"n.", zh:"早餐", ex:"I have eggs and milk for breakfast.", exZh:"我早餐吃蛋、喝牛奶。"},
+      {w:"hungry", ipa:"ˈhʌŋgrɪ", pos:"adj.", zh:"飢餓的", ex:"The boy was hungry after the long game.", exZh:"這個男孩在長時間的比賽後肚子很餓。"},
+      {w:"delicious", ipa:"dɪˈlɪʃəs", pos:"adj.", zh:"美味的", ex:"Mom's beef noodles are delicious.", exZh:"媽媽的牛肉麵很美味。"},
+      {w:"vegetable", ipa:"ˈvɛdʒətəbl", pos:"n.", zh:"蔬菜", ex:"Eat more vegetable dishes to stay healthy.", exZh:"多吃蔬菜料理才能保持健康。"},
+      {w:"fruit", ipa:"frut", pos:"n.", zh:"水果", ex:"Bananas are my favorite fruit.", exZh:"香蕉是我最喜歡的水果。"},
+      {w:"bread", ipa:"brɛd", pos:"n.", zh:"麵包", ex:"The bakery sells fresh bread every morning.", exZh:"這家麵包店每天早上賣新鮮的麵包。"},
+      {w:"juice", ipa:"dʒus", pos:"n.", zh:"果汁", ex:"Would you like a glass of orange juice?", exZh:"你想要一杯柳橙汁嗎？"},
+      {w:"cook", ipa:"kʊk", pos:"v.", zh:"烹煮；做菜", ex:"My dad likes to cook on weekends.", exZh:"我爸爸週末喜歡下廚。"},
+      {w:"restaurant", ipa:"ˈrɛstərənt", pos:"n.", zh:"餐廳", ex:"This restaurant is famous for its fried rice.", exZh:"這家餐廳以炒飯聞名。"},
+      {w:"thirsty", ipa:"ˈθɝstɪ", pos:"adj.", zh:"口渴的", ex:"I am thirsty. Can I have some water?", exZh:"我口渴了，可以給我一些水嗎？"},
+    ]},
+    { zh:'動物', words:[
+      {w:"animal", ipa:"ˈænəml", pos:"n.", zh:"動物", ex:"The zoo has many kinds of animal shows.", exZh:"動物園有很多種動物表演。"},
+      {w:"rabbit", ipa:"ˈræbɪt", pos:"n.", zh:"兔子", ex:"The white rabbit is eating a carrot.", exZh:"那隻白兔正在吃紅蘿蔔。"},
+      {w:"monkey", ipa:"ˈmʌŋkɪ", pos:"n.", zh:"猴子", ex:"The monkey climbed up the tall tree.", exZh:"猴子爬上了那棵高高的樹。"},
+      {w:"tiger", ipa:"ˈtaɪgɚ", pos:"n.", zh:"老虎", ex:"A tiger has orange fur and black stripes.", exZh:"老虎有橘色的毛和黑色的條紋。"},
+      {w:"bird", ipa:"bɝd", pos:"n.", zh:"鳥", ex:"A small bird is singing outside my window.", exZh:"一隻小鳥在我的窗外唱歌。"},
+      {w:"insect", ipa:"ˈɪnsɛkt", pos:"n.", zh:"昆蟲", ex:"An ant is a very strong insect.", exZh:"螞蟻是一種力氣很大的昆蟲。"},
+      {w:"feed", ipa:"fid", pos:"v.", zh:"餵食", ex:"Please feed the cat before you go to school.", exZh:"上學前請先餵貓。"},
+      {w:"wild", ipa:"waɪld", pos:"adj.", zh:"野生的", ex:"Some wild animals live in the mountains.", exZh:"有些野生動物住在山裡。"},
+      {w:"tail", ipa:"tel", pos:"n.", zh:"尾巴", ex:"The dog shakes its tail when it is happy.", exZh:"狗開心的時候會搖尾巴。"},
+      {w:"dangerous", ipa:"ˈdendʒərəs", pos:"adj.", zh:"危險的", ex:"It is dangerous to swim in the river alone.", exZh:"獨自在河裡游泳很危險。"},
+    ]},
+    { zh:'時間與天氣', words:[
+      {w:"weather", ipa:"ˈwɛðɚ", pos:"n.", zh:"天氣", ex:"The weather is sunny and warm today.", exZh:"今天天氣晴朗又溫暖。"},
+      {w:"rainy", ipa:"ˈrenɪ", pos:"adj.", zh:"下雨的", ex:"Bring an umbrella on a rainy day.", exZh:"下雨天要帶雨傘。"},
+      {w:"cloudy", ipa:"ˈklaʊdɪ", pos:"adj.", zh:"多雲的", ex:"It was cloudy all morning.", exZh:"整個早上都是多雲的天氣。"},
+      {w:"season", ipa:"ˈsizn", pos:"n.", zh:"季節", ex:"Summer is the hottest season of the year.", exZh:"夏天是一年中最熱的季節。"},
+      {w:"winter", ipa:"ˈwɪntɚ", pos:"n.", zh:"冬天", ex:"We wear coats in winter.", exZh:"我們冬天會穿外套。"},
+      {w:"weekend", ipa:"ˈwikˈɛnd", pos:"n.", zh:"週末", ex:"What are you going to do this weekend?", exZh:"你這個週末要做什麼？"},
+      {w:"early", ipa:"ˈɝlɪ", pos:"adj./adv.", zh:"早的；早地", ex:"I get up early on school days.", exZh:"上學日我都很早起床。"},
+      {w:"minute", ipa:"ˈmɪnɪt", pos:"n.", zh:"分鐘", ex:"Please wait a minute for the bus.", exZh:"請稍等一分鐘公車就來了。"},
+      {w:"tomorrow", ipa:"təˈmɑro", pos:"n./adv.", zh:"明天", ex:"We will go to the beach tomorrow.", exZh:"我們明天要去海邊。"},
+      {w:"usually", ipa:"ˈjuʒʊəlɪ", pos:"adv.", zh:"通常", ex:"I usually walk to school with my sister.", exZh:"我通常和姊姊一起走路上學。"},
+    ]},
+    { zh:'地點與交通', words:[
+      {w:"hospital", ipa:"ˈhɑspɪtl", pos:"n.", zh:"醫院", ex:"My aunt works as a nurse at the hospital.", exZh:"我阿姨在醫院當護理師。"},
+      {w:"station", ipa:"ˈsteʃən", pos:"n.", zh:"車站", ex:"Let's meet at the train station at nine.", exZh:"我們九點在火車站碰面吧。"},
+      {w:"market", ipa:"ˈmɑrkɪt", pos:"n.", zh:"市場", ex:"Grandma buys fish at the market.", exZh:"奶奶在市場買魚。"},
+      {w:"museum", ipa:"mjuˈziəm", pos:"n.", zh:"博物館", ex:"The museum has many old paintings.", exZh:"這間博物館有很多古老的畫作。"},
+      {w:"bridge", ipa:"brɪdʒ", pos:"n.", zh:"橋", ex:"We walked across the bridge to the park.", exZh:"我們走過橋到公園去。"},
+      {w:"airport", ipa:"ˈɛrˌport", pos:"n.", zh:"機場", ex:"My uncle picked us up at the airport.", exZh:"我叔叔到機場接我們。"},
+      {w:"bicycle", ipa:"ˈbaɪsɪkl", pos:"n.", zh:"腳踏車", ex:"I ride my bicycle to the library.", exZh:"我騎腳踏車去圖書館。"},
+      {w:"street", ipa:"strit", pos:"n.", zh:"街道", ex:"Be careful when you cross the street.", exZh:"過馬路時要小心。"},
+      {w:"near", ipa:"nɪr", pos:"prep./adj.", zh:"在附近；近的", ex:"There is a bookstore near my home.", exZh:"我家附近有一間書店。"},
+      {w:"arrive", ipa:"əˈraɪv", pos:"v.", zh:"抵達", ex:"The train will arrive at noon.", exZh:"火車會在中午抵達。"},
+    ]},
+    { zh:'動作', words:[
+      {w:"borrow", ipa:"ˈbɑro", pos:"v.", zh:"借（入）", ex:"May I borrow your pencil?", exZh:"我可以借你的鉛筆嗎？"},
+      {w:"carry", ipa:"ˈkærɪ", pos:"v.", zh:"攜帶；搬", ex:"Can you help me carry this box?", exZh:"你可以幫我搬這個箱子嗎？"},
+      {w:"climb", ipa:"klaɪm", pos:"v.", zh:"爬；攀登", ex:"We will climb the mountain next month.", exZh:"我們下個月要去爬山。"},
+      {w:"forget", ipa:"fɚˈgɛt", pos:"v.", zh:"忘記", ex:"Don't forget to turn off the lights.", exZh:"別忘了關燈。"},
+      {w:"choose", ipa:"tʃuz", pos:"v.", zh:"選擇", ex:"You can choose one gift from the box.", exZh:"你可以從箱子裡選一個禮物。"},
+      {w:"explain", ipa:"ɪkˈsplen", pos:"v.", zh:"解釋", ex:"The teacher will explain the new words.", exZh:"老師會解釋這些新單字。"},
+      {w:"wait", ipa:"wet", pos:"v.", zh:"等待", ex:"Please wait for me at the door.", exZh:"請在門口等我。"},
+      {w:"throw", ipa:"θro", pos:"v.", zh:"丟；投擲", ex:"Don't throw trash on the ground.", exZh:"不要把垃圾丟在地上。"},
+      {w:"catch", ipa:"kætʃ", pos:"v.", zh:"接住；抓住", ex:"The boy tried to catch the ball.", exZh:"這個男孩試著接住球。"},
+      {w:"build", ipa:"bɪld", pos:"v.", zh:"建造", ex:"The workers will build a new school here.", exZh:"工人們會在這裡蓋一所新學校。"},
+    ]},
+    { zh:'感受與個性', words:[
+      {w:"angry", ipa:"ˈæŋgrɪ", pos:"adj.", zh:"生氣的", ex:"Dad was angry because I came home late.", exZh:"爸爸很生氣，因為我太晚回家。"},
+      {w:"afraid", ipa:"əˈfred", pos:"adj.", zh:"害怕的", ex:"My little brother is afraid of the dark.", exZh:"我弟弟怕黑。"},
+      {w:"excited", ipa:"ɪkˈsaɪtɪd", pos:"adj.", zh:"興奮的", ex:"The kids were excited about the trip.", exZh:"孩子們對這趟旅行感到很興奮。"},
+      {w:"tired", ipa:"taɪrd", pos:"adj.", zh:"疲倦的", ex:"I am tired after the basketball game.", exZh:"打完籃球比賽後我很累。"},
+      {w:"lonely", ipa:"ˈlonlɪ", pos:"adj.", zh:"寂寞的", ex:"The old man feels lonely at home.", exZh:"那位老先生在家感到很寂寞。"},
+      {w:"kind", ipa:"kaɪnd", pos:"adj.", zh:"親切的；仁慈的", ex:"Our neighbor is kind to everyone.", exZh:"我們的鄰居對每個人都很親切。"},
+      {w:"brave", ipa:"brev", pos:"adj.", zh:"勇敢的", ex:"The brave girl saved the cat from the tree.", exZh:"那個勇敢的女孩把貓從樹上救下來。"},
+      {w:"honest", ipa:"ˈɑnɪst", pos:"adj.", zh:"誠實的", ex:"An honest boy always tells the truth.", exZh:"誠實的男孩總是說實話。"},
+      {w:"proud", ipa:"praʊd", pos:"adj.", zh:"驕傲的；自豪的", ex:"Mom is proud of my good grades.", exZh:"媽媽以我的好成績為傲。"},
+      {w:"surprised", ipa:"sɚˈpraɪzd", pos:"adj.", zh:"驚訝的", ex:"I was surprised to see snow in April.", exZh:"四月看到下雪讓我很驚訝。"},
+    ]},
+    { zh:'休閒與生活', words:[
+      {w:"hobby", ipa:"ˈhɑbɪ", pos:"n.", zh:"嗜好", ex:"My hobby is drawing cartoons.", exZh:"我的嗜好是畫漫畫。"},
+      {w:"movie", ipa:"ˈmuvɪ", pos:"n.", zh:"電影", ex:"We watched a funny movie last night.", exZh:"我們昨晚看了一部好笑的電影。"},
+      {w:"music", ipa:"ˈmjuzɪk", pos:"n.", zh:"音樂", ex:"She listens to music when she studies.", exZh:"她讀書時會聽音樂。"},
+      {w:"party", ipa:"ˈpɑrtɪ", pos:"n.", zh:"派對", ex:"Are you coming to my birthday party?", exZh:"你會來我的生日派對嗎？"},
+      {w:"travel", ipa:"ˈtrævl", pos:"v.", zh:"旅行", ex:"They travel to Japan every summer.", exZh:"他們每年夏天都去日本旅行。"},
+      {w:"money", ipa:"ˈmʌnɪ", pos:"n.", zh:"錢", ex:"I save my money in a piggy bank.", exZh:"我把錢存在小豬撲滿裡。"},
+      {w:"expensive", ipa:"ɪkˈspɛnsɪv", pos:"adj.", zh:"昂貴的", ex:"This watch is too expensive for me.", exZh:"這支手錶對我來說太貴了。"},
+      {w:"healthy", ipa:"ˈhɛlθɪ", pos:"adj.", zh:"健康的", ex:"Exercise keeps us healthy and strong.", exZh:"運動讓我們保持健康強壯。"},
+      {w:"exercise", ipa:"ˈɛksɚˌsaɪz", pos:"v./n.", zh:"運動", ex:"We exercise in the park every morning.", exZh:"我們每天早上在公園運動。"},
+      {w:"enjoy", ipa:"ɪnˈdʒɔɪ", pos:"v.", zh:"享受；喜愛", ex:"I enjoy reading comic books.", exZh:"我很喜歡看漫畫書。"},
+    ]},
+  ]},
+  { id:'t2', name:'中級', en:'Intermediate', theme:'tw2', floors:[] },
+  { id:'t3', name:'中高級', en:'High-Intermediate', theme:'tw3', floors:[] },
+  { id:'t4', name:'高級', en:'Advanced', theme:'tw4', floors:[] },
+];
+
+const PASS = 0.8;                                 // 本層答對率要到 80% 才能上樓
+const SPEED = 24, EVERY = 8.5;                    // 一般樓層：怪物速度、幾秒出一隻
+const TOP = { n:15, speed:28, every:7.5 };        // 塔頂魔王層：從整座塔隨機抽 n 個字
+const MAX_HP = 5;          // 勇者生命
+const COMBO = 3;           // 連續答對幾題觸發落石
+const SAVE_KEY = 'gept_tower_v1';
+
+/* 怪物：hp＝要答對幾次、spd＝速度倍率、dmg＝衝到勇者面前扣幾點生命。
+   樓層難度：1–3F 入門（只有墨角兵）、4–6F 進階（加入疾行鬼）、7–9F 挑戰（再加入盾甲兵）、塔頂：三種混合＋魔王。 */
+const KINDS = {
+  grunt: { name:'墨角兵', short:'',            hp:1, spd:1,    dmg:1, scale:[.9,1.12],   desc:'最常見的怪物，一般速度，答對 1 次就打倒。' },
+  runner:{ name:'疾行鬼', short:'走得特別快',   hp:1, spd:1.4, dmg:1, scale:[.76,.84],   desc:'圍著圍巾、身體前傾，走得比別人快，要快點作答。4F 以上出現。' },
+  shield:{ name:'盾甲兵', short:'要答對 2 個字', hp:2, spd:.78,  dmg:1, scale:[1.08,1.16], desc:'戴頭盔、拿木盾，走得慢，身上帶著 2 個不同的單字。答對第 1 個字打碎盾牌，再答對第 2 個字才會打倒。7F 以上出現。' },
+  boss:  { name:'塔頂魔王', short:'答對 3 題才能攻擊', hp:1, spd:.5, dmg:2, scale:[1.62,1.62], desc:'守在塔頂最後的大魔王，身上帶著 3 個單字。答對 1 題，勇者就蓄力一格，3 題全對才能射出金色巨箭打倒牠。衝到勇者面前會扣 2 點生命。' },
+};
+const TIER_NAME = ['入門','進階','挑戰','魔王'];
+const BOSS_WORDS = 3;      // 魔王身上帶幾個字（要答對幾題才能攻擊）
+const MIX  = [ {grunt:1}, {grunt:.7, runner:.3}, {grunt:.45, runner:.3, shield:.25}, {grunt:.4, runner:.3, shield:.3} ];
+const MUST = [ {}, {runner:2}, {runner:1, shield:2}, {runner:2, shield:2} ];
+function planKinds(n, tier, boss){
+  const roll = () => { let r = Math.random(), acc = 0; for(const [k,p] of Object.entries(MIX[tier])){ acc += p; if(r < acc) return k; } return 'grunt'; };
+  const ks = Array.from({length:n}, roll);
+  ks[0] = 'grunt';                                   // 第一隻一定是一般怪物，讓學生先暖身
+  const last = boss ? n-1 : n;
+  for(const [k,need] of Object.entries(MUST[tier])){
+    let have = ks.filter(x => x === k).length;
+    const free = shuffle(ks.map((x,i) => i).filter(i => i > 0 && i < last && ks[i] === 'grunt'));
+    while(have < need && free.length){ ks[free.pop()] = k; have++; }
+  }
+  if(boss && n > 1) ks[n-1] = 'boss';
+  return ks;
+}
+
+/* 每座塔：一般樓層（每層一組單字）＋最上面的塔頂魔王層 */
+const STAGES = [];
+const floorTier = k => k < 3 ? 0 : k < 6 ? 1 : 2;
+TOWERS.forEach(t => {
+  t.floors.forEach((f,k) => {
+    f.words.forEach(x => { x.area = t.theme; });
+    const tier = floorTier(k);
+    STAGES.push({ id:`${t.id}-${k+1}`, tower:t, floor:k+1, unit:f, words:f.words, theme:t.theme, tier, speed:SPEED*(1+.05*tier), every:EVERY, title:`${t.name}塔　${k+1}F　${f.zh}` });
+  });
+  if(t.floors.length){
+    const all = t.floors.flatMap(f => f.words);
+    STAGES.push({ id:`${t.id}-top`, tower:t, floor:t.floors.length+1, top:true, words:all, theme:'twTop', tier:3, boss:true, speed:TOP.speed, every:TOP.every, n:TOP.n,
+                  title:`${t.name}塔　${t.floors.length+1}F　塔頂魔王` });
+  }
+});
+const floorsOf = t => STAGES.filter(st => st.tower === t);
+
+/* ---------- 存檔（只存在這台裝置的瀏覽器） ---------- */
+function load(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+const S = Object.assign({ best:{}, plays:{}, wrong:{}, seen:{} }, load());
+const passed = st => (S.best[st.id] || 0) >= PASS;
+const clearedN = t => { let n = 0; for(const st of floorsOf(t)){ if(passed(st)) n++; else break; } return n; };   // 從 1F 往上連續破了幾層
+const towerDone = t => t.floors.length > 0 && clearedN(t) === floorsOf(t).length;
+const towerOpen = i => i === 0 || towerDone(TOWERS[i-1]);
+const stageOpen = st => st.floor === 1 || passed(floorsOf(st.tower)[st.floor-2]);
+
+/* ---------- 小工具 ---------- */
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (a,n) => shuffle(a).slice(0,n);
+const allWords = TOWERS.flatMap(t => t.floors.flatMap(f => f.words));
+const findWord = w => allWords.find(x => x.w === w);
+const pct = v => Math.round(v*100) + '%';
+
+
+function ask(msg, onYes){
+  const m = document.getElementById('modal');
+  // 對話框的內容等到要用時才產生，網頁原始碼裡就不會有「取消」「確定」（LINE 等 App 抓預覽時才不會抓錯）
+  m.innerHTML = '<div class="box"><p id="modalMsg"></p><div class="row"><button class="btn alt" id="modalNo">取消</button><button class="btn" id="modalYes">確定</button></div></div>';
+  document.getElementById('modalMsg').textContent = msg;
+  m.hidden = false;
+  document.getElementById('modalNo').onclick = () => { m.hidden = true; };
+  document.getElementById('modalYes').onclick = () => { m.hidden = true; onYes(); };
+}
+
+const canSpeak = 'speechSynthesis' in window;
+/* 發音：只挑自然的人聲。蘋果裝置內建很多特效聲音（Bad News、Superstar、Zarvox…），聽起來像吶喊或唱歌，全部排除。 */
+const NOVELTY = /albert|bad ?news|bahh|bells|boing|bubbles|cellos|good ?news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|princess|deranged|hysterical|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|bruce|agnes|vicki|victoria/i;
+const PREFERRED = [/samantha/i, /\bava\b/i, /allison/i, /susan/i, /google us english/i, /microsoft (aria|jenny|ana|michelle|guy|christopher|eric).*natural/i,
+                   /microsoft (aria|jenny|zira|david|mark)/i, /\balex\b/i, /google uk english female/i, /karen|daniel|moira|tessa|serena/i];
+let voice = null;
+function englishVoices(){
+  if(!canSpeak) return [];
+  return speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang) && !NOVELTY.test(v.name));
+}
+function pickVoice(){
+  const vs = englishVoices();
+  if(S.voice){ const v = vs.find(x => x.name === S.voice); if(v) return v; }
+  for(const re of PREFERRED){ const v = vs.find(x => re.test(x.name) && /en[-_]US/i.test(x.lang)) || vs.find(x => re.test(x.name)); if(v) return v; }
+  return vs.find(x => /en[-_]US/i.test(x.lang) && x.localService) || vs.find(x => /en[-_]US/i.test(x.lang)) || vs[0] || null;
+}
+function speak(text){
+  if(!canSpeak) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if(!voice) voice = pickVoice();
+    if(voice){ u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
+    u.rate = 0.88; u.pitch = 1; u.volume = 1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- 音效：用 Web Audio 即時合成，不用下載音檔 ---------- */
+let AC = null, MASTER = null, NOISE = null;
+function audio(){
+  if(S.mute) return null;
+  try{
+    if(!AC){
+      const C = window.AudioContext || window.webkitAudioContext; if(!C) return null;
+      AC = new C(); MASTER = AC.createGain(); MASTER.gain.value = .45; MASTER.connect(AC.destination);
+      NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+      const d = NOISE.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2 - 1;
+    }
+    if(AC.state === 'suspended') AC.resume();
+    return AC;
+  }catch(e){ return null; }
+}
+function env(gn, t, vol, dur, attack){
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol, t + attack);
+  gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+}
+function tone(freq, dur, o = {}){
+  const t = AC.currentTime + (o.delay || 0), osc = AC.createOscillator(), gn = AC.createGain();
+  osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(freq, t);
+  if(o.slide) osc.frequency.linearRampToValueAtTime(Math.max(20, freq + o.slide), t + dur);
+  env(gn, t, o.vol || .3, dur, o.attack || .005);
+  osc.connect(gn); gn.connect(MASTER); osc.start(t); osc.stop(t + dur + .05);
+}
+function noise(dur, o = {}){
+  const t = AC.currentTime + (o.delay || 0), src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain();
+  src.buffer = NOISE; f.type = o.filter || 'bandpass'; f.frequency.setValueAtTime(o.freq || 1000, t); f.Q.value = o.q || 1;
+  if(o.slide) f.frequency.linearRampToValueAtTime(Math.max(40, (o.freq || 1000) + o.slide), t + dur);
+  env(gn, t, o.vol || .3, dur, o.attack || .004);
+  src.connect(f); f.connect(gn); gn.connect(MASTER); src.start(t, Math.random()*.5); src.stop(t + dur + .05);
+}
+const SFX = {
+  shoot(){ tone(330, .13, { type:'triangle', vol:.16, slide:-210 }); noise(.05, { vol:.12, filter:'highpass', freq:3000 }); },
+  hit(){ noise(.13, { vol:.32, filter:'lowpass', freq:700 }); tone(150, .13, { vol:.28, slide:-90 }); },
+  kill(){ SFX.hit(); tone(520, .09, { type:'triangle', vol:.08, delay:.06 }); tone(780, .12, { type:'triangle', vol:.08, delay:.12 }); },
+  miss(){ noise(.22, { vol:.1, freq:1400, q:.8, slide:-900 }); tone(95, .07, { vol:.16, delay:.2 }); noise(.05, { vol:.12, filter:'lowpass', freq:500, delay:.2 }); },
+  shield(){ [0,.045,.1].forEach((d,i) => noise(.08, { vol:.32, freq:1700 - i*350, q:4, delay:d })); tone(210, .16, { type:'square', vol:.05, slide:-130 }); },
+  newEnemy(){ tone(660, .1, { type:'triangle', vol:.13 }); tone(880, .16, { type:'triangle', vol:.13, delay:.11 }); },
+  boss(){
+    tone(98, 1.1, { type:'sawtooth', vol:.09, attack:.12 }); tone(147, 1.1, { type:'sawtooth', vol:.06, attack:.12 });
+    [0,.38,.76].forEach(d => { tone(62, .28, { vol:.42, slide:-30, delay:d }); noise(.09, { vol:.14, filter:'lowpass', freq:220, delay:d }); });
+  },
+  boulder(){ noise(.75, { vol:.1, freq:500, q:.6, slide:-350 }); tone(55, .45, { vol:.5, slide:-25, delay:.82 }); noise(.35, { vol:.3, filter:'lowpass', freq:320, delay:.82 }); },
+  combo(){ tone(784, .09, { type:'triangle', vol:.12 }); tone(1047, .14, { type:'triangle', vol:.12, delay:.08 }); },
+  wall(){ tone(72, .32, { vol:.5, slide:-32 }); noise(.22, { vol:.28, filter:'lowpass', freq:260 }); },
+  win(){ [523,659,784,1047].forEach((f,i) => tone(f, i === 3 ? .5 : .22, { type:'triangle', vol:.15, delay:i*.12 })); },
+  lose(){ [392,330,262,196].forEach((f,i) => tone(f, .34, { type:'triangle', vol:.13, delay:i*.18 })); },
+};
+// 大招專用音效
+Object.assign(SFX, {
+  charge(level){                                   // 每蓄一格：一格比一格高的叮聲＋閃光聲
+    const base = [523, 659, 784][Math.max(0, Math.min(2, level-1))];
+    tone(base, .18, { type:'triangle', vol:.16 }); tone(base*1.5, .22, { type:'triangle', vol:.1, delay:.07 });
+    tone(base*4, .25, { vol:.05, delay:.12 }); noise(.3, { vol:.05, filter:'highpass', freq:5000, delay:.05 });
+  },
+  ultCharge(){                                     // 集氣：能量往上衝
+    noise(.75, { vol:.16, freq:300, q:2.5, slide:3200, attack:.3 });
+    tone(110, .75, { type:'sawtooth', vol:.07, slide:330, attack:.3 });
+    tone(220, .75, { type:'sawtooth', vol:.05, slide:660, attack:.3 });
+    tone(440, .7, { vol:.06, slide:880, attack:.3 });
+    [0,.08,.16,.24,.32,.4,.48].forEach((d,i) => tone(1568 + i*120, .08, { vol:.035, delay:.25 + d }));
+  },
+  ultLaunch(){                                     // 發射：低沉轟聲＋破風
+    tone(90, .45, { vol:.55, slide:-50 }); tone(45, .5, { vol:.4, slide:-20 });
+    noise(.45, { vol:.24, filter:'highpass', freq:2600, slide:-2000 });
+    noise(.3, { vol:.18, freq:900, q:.7, slide:2000 });
+  },
+  ultImpact(){                                     // 命中：爆炸＋鈸聲＋勝利號角
+    tone(60, 1, { vol:.7, slide:-34 }); tone(120, .5, { type:'square', vol:.08, slide:-80 });
+    noise(.7, { vol:.5, filter:'lowpass', freq:500, slide:-300 });
+    noise(1.6, { vol:.14, filter:'highpass', freq:4000, attack:.01 });
+    [[262,330,392],[330,392,523]].forEach((ch,k) => ch.forEach(f => tone(f, k ? .9 : .3, { type:'sawtooth', vol:.05, delay:.35 + k*.28, attack:.02 })));
+    tone(1047, .9, { type:'triangle', vol:.12, delay:.63 });
+  },
+});
+function sfx(name, ...args){ try{ if(audio()) SFX[name](...args); }catch(e){} }
+
+/* ---------- 圖示（內嵌 SVG） ---------- */
+const IC = {
+  star:on => `<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="${on?'#c9932e':'none'}" stroke="${on?'#9c6f1c':'#9aa3a0'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  shield:on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6.2c0 4.8-3.4 8.2-8 9.8-4.6-1.6-8-5-8-9.8V5.5z" fill="${on?'#e9ece4':'none'}" stroke="${on?'#e9ece4':'#6b7a7a'}" stroke-width="1.8" stroke-linejoin="round"/>${on?'<path d="M12 6v12M7.5 10.5h9" stroke="#2f4a5e" stroke-width="1.8"/>':''}</svg>`,
+  gem:on => `<svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z" fill="${on?'#c9932e':'none'}" stroke="${on?'#c9932e':'#6b7a7a'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  soundOn:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/></svg>`,
+  soundOff:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>`,
+  speaker:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/></svg>`,
+  pause:`<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
+  play:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>`,
+  back:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`,
+  lock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>`,
+  book:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>`,
+  heart:on => `<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="${on?'#d9534a':'none'}" stroke="${on?'#d9534a':'#6b7a7a'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+  sword:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4H20v5.5L10 19.5 4.5 14z"/><path d="M7 16.5l-3 3M5.5 13l5.5 5.5"/></svg>`,
+};
+
+/* =========================================================
+   戰場繪圖（Canvas）：背景先畫進離屏畫布快取，每格只畫會動的東西。
+   ========================================================= */
+// 窄螢幕（手機）用較短的戰場，畫面放大、敵人看得清楚；速度依路長等比例調整。
+const W = (window.innerWidth || 720) < 560 ? 540 : 720, H = 300, GROUND = 238, WALL_X = 158, STOP_X = WALL_X + 18;
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const PATH_K = (W - 176) / (720 - 176);
+document.documentElement.style.setProperty('--ar', `${W}/${300}`);
+const THEMES = {
+  forest:{ sky:['#9dbfc4','#e4d8b9'], glow:'rgba(255,236,200,.55)', far:'#8eab9a', mid:'#6a8c6c', near:'#4e6d50',
+           ground:'#5b7a4f', groundD:'#4a6741', path:'#b7a079', pathD:'#8f7a56', stone:'#9aa09f', stoneL:'#aab0ae', stoneD:'#626a6b',
+           gate:'#4a3a2f', win:'#2b3134', banner:'#c9932e', ink:'#1c2428', tunic:'#3f6a5a', hood:'#2f4f44',
+           enemy:['#5a4a6e','#6e4c4a','#4a5a70'], eye:'#1c2428' },
+  ocean: { sky:['#9cc1d3','#ecdfc3'], glow:'rgba(255,240,210,.55)', far:'#93a3a1', sea:'#5c8fa2', seaL:'#a7c9d1', mid:'#7d8a80', near:'#6e7d62',
+           ground:'#7a8a63', groundD:'#667554', path:'#cbb88f', pathD:'#a08e66', stone:'#a3a49b', stoneL:'#b3b4ab', stoneD:'#6e7068',
+           gate:'#4a3a2f', win:'#2b3134', banner:'#a8463a', ink:'#1c2428', tunic:'#3d5a72', hood:'#2c4356',
+           enemy:['#4f3f5c','#3e5560','#62493a'], eye:'#1c2428' },
+  autumn:{ sky:['#d9a77e','#f1d9b2'], glow:'rgba(255,214,160,.6)', far:'#a48c84', mid:'#8a5f45', near:'#5f4a40',
+           ground:'#6e6a45', groundD:'#5b583a', path:'#c2a77c', pathD:'#987e58', stone:'#9c9a94', stoneL:'#acaaa3', stoneD:'#68665f',
+           gate:'#4a3a2f', win:'#2b3134', banner:'#a8463a', ink:'#1c2428', tunic:'#6a4a3a', hood:'#4a3328',
+           enemy:['#4b3f5c','#3f4f5e','#5e3f3f'], eye:'#1c2428' },
+  space: { sky:['#18213f','#4b4c78'], glow:'rgba(190,180,255,.22)', far:'#34406a', mid:'#2a3559', near:'#212b48',
+           ground:'#283350', groundD:'#1f2842', path:'#57566f', pathD:'#3f3e55', stone:'#6d7388', stoneL:'#7b8197', stoneD:'#454a5e',
+           gate:'#2a2230', win:'#f2c45a', banner:'#c9932e', ink:'#10141e', tunic:'#4a4f7a', hood:'#33375a',
+           enemy:['#7b5a92','#5d6aa0','#8a5a6e'], eye:'#f2c45a', night:true },
+};
+
+function rngFrom(str){
+  let h = 2166136261;
+  for(const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t>>>15, t|1); t ^= t + Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14)>>>0) / 4294967296; };
+}
+function circle(g,x,y,r){ g.beginPath(); g.arc(x,y,r,0,Math.PI*2); }
+function ell(g,x,y,rx,ry){ g.beginPath(); g.ellipse(x,y,rx,ry,0,0,Math.PI*2); }
+function ridge(g,r,base,amp,f,x0=0,x1=W){
+  const p1 = r()*6, p2 = r()*6;
+  g.beginPath(); g.moveTo(x0,H);
+  for(let x=x0; x<=x1+6; x+=6) g.lineTo(x, base + Math.sin(x*f+p1)*amp + Math.sin(x*f*2.7+p2)*amp*.35);
+  g.lineTo(x1,H); g.closePath(); g.fill();
+}
+function pine(g,x,y,h,col,shade){
+  g.fillStyle = col;
+  for(let k=0;k<3;k++){
+    const yy = y - k*h*.28, ww = h*(.42 - k*.1);
+    g.beginPath(); g.moveTo(x, yy - h*.5); g.lineTo(x+ww, yy); g.lineTo(x-ww, yy); g.closePath(); g.fill();
+    if(shade){ g.fillStyle = shade; g.beginPath(); g.moveTo(x, yy - h*.5); g.lineTo(x+ww, yy); g.lineTo(x, yy); g.closePath(); g.fill(); g.fillStyle = col; }
+  }
+}
+function cloud(g,x,y,s){
+  g.fillStyle = 'rgba(255,255,255,.5)';
+  [[0,0,26,9],[18,-6,18,10],[-16,-3,16,8],[34,2,16,6]].forEach(([dx,dy,rx,ry]) => { ell(g,x+dx*s,y+dy*s,rx*s,ry*s); g.fill(); });
+}
+function bricks(g,x,y,w,h,r,T){
+  g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip();
+  g.lineWidth = 1;
+  for(let row=0, yy=y; yy<y+h; row++, yy+=12){
+    let xx = x - (row%2 ? 12 : 2);
+    while(xx < x+w){
+      const bw = 18 + r()*12, v = r();
+      if(v < .22){ g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(xx,yy,bw,12); }
+      else if(v < .36){ g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(xx,yy,bw,12); }
+      g.strokeStyle = T.stoneD; g.globalAlpha = .55; g.strokeRect(xx+.5,yy+.5,bw,12); g.globalAlpha = 1;
+      xx += bw;
+    }
+  }
+  g.restore();
+}
+function drawCastle(g,T,r){
+  const base = GROUND + 8;
+  g.lineJoin = 'round'; g.strokeStyle = T.ink;
+  // 城牆
+  g.fillStyle = T.stone; g.fillRect(0,128,WALL_X,base-128);
+  bricks(g,0,128,WALL_X,base-128,r,T);
+  g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0,128,WALL_X,3);
+  g.lineWidth = 2; g.strokeRect(-2,128,WALL_X+2,base-128);
+  for(let x=98; x+10<=WALL_X; x+=16){ g.fillStyle = T.stone; g.fillRect(x,117,11,11); g.strokeRect(x,117,11,11); }
+  // 城門
+  g.beginPath(); g.moveTo(106,base); g.lineTo(106,200); g.arc(124,200,18,Math.PI,0); g.lineTo(142,base); g.closePath();
+  g.fillStyle = T.gate; g.fill(); g.lineWidth = 2; g.stroke();
+  g.save(); g.clip();
+  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1;
+  for(let x=112; x<142; x+=6){ g.beginPath(); g.moveTo(x,180); g.lineTo(x,base); g.stroke(); }
+  g.strokeStyle = '#2a2a2a'; g.lineWidth = 2.5;
+  [204,226].forEach(y => { g.beginPath(); g.moveTo(104,y); g.lineTo(144,y); g.stroke(); });
+  g.restore();
+  g.fillStyle = '#c9b48a'; circle(g,136,214,1.8); g.fill();
+  // 拱石
+  g.strokeStyle = T.stoneD; g.lineWidth = 1;
+  for(let a=Math.PI; a<=Math.PI*2+.01; a+=Math.PI/6){ g.beginPath(); g.moveTo(124+Math.cos(a)*18,200+Math.sin(a)*18); g.lineTo(124+Math.cos(a)*25,200+Math.sin(a)*25); g.stroke(); }
+  g.strokeStyle = T.ink; g.lineWidth = 2; g.beginPath(); g.arc(124,200,25,Math.PI,0); g.stroke();
+  // 塔樓
+  g.fillStyle = T.stoneL; g.fillRect(20,68,78,base-68);
+  bricks(g,20,68,78,base-68,r,T);
+  g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(20,68,11,base-68);
+  g.lineWidth = 2; g.strokeStyle = T.ink; g.strokeRect(20,68,78,base-68);
+  for(let x=20; x+12<=98; x+=16.5){ g.fillStyle = T.stoneL; g.fillRect(x,56,12,12); g.strokeRect(x,56,12,12); }
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(20,66,78,3);
+  // 窗
+  [[59,92],[59,152]].forEach(([cx,cy]) => {
+    g.beginPath(); g.moveTo(cx-5,cy+20); g.lineTo(cx-5,cy+5); g.arc(cx,cy+5,5,Math.PI,0); g.lineTo(cx+5,cy+20); g.closePath();
+    g.fillStyle = T.win; g.fill(); g.lineWidth = 1.8; g.stroke();
+    if(T.night){ const gl = g.createRadialGradient(cx,cy+10,2,cx,cy+10,26); gl.addColorStop(0,'rgba(242,196,90,.35)'); gl.addColorStop(1,'rgba(242,196,90,0)'); g.fillStyle = gl; g.fillRect(cx-28,cy-18,56,56); }
+  });
+  // 藤蔓（森林）／青苔
+  if(!T.night){
+    g.fillStyle = T === THEMES.forest ? '#4f7a4a' : '#6f7f5e';
+    for(let i=0;i<70;i++){ const x = 20 + r()*70, y = base - r()*r()*120; ell(g,x,y,2.2+r()*2,1.6+r()*1.4); g.fill(); }
+    for(let i=0;i<40;i++){ const x = r()*WALL_X, y = base - r()*r()*30; ell(g,x,y,2+r()*2,1.5); g.fill(); }
+  }
+}
+
+/* 塔內樓層：石牆、拱窗、火把、地毯，右邊是通往上一層的樓梯，左邊是勇者站的石台 */
+const TW = (o) => Object.assign({ interior:true, ink:'#1c2428', tunic:'#3f6a5a', hood:'#2f4f44', eye:'#1c2428', gate:'#4a3a2f', win:'#2b3134',
+  stone:'#7d8486', stoneL:'#8d9496', stoneD:'#2e3437', floor:'#6b4a2b', floorD:'#4a3320', enemy:['#5a4a6e','#6e4c4a','#4a5a70'] }, o);
+Object.assign(THEMES, {
+  tw1: TW({ wall:['#4b5053','#62676a'], sky:['#e9b98a','#f4dcb6'], path:'#7c2f2a', pathD:'#561e1a', banner:'#c9932e', glow:'rgba(255,190,90,' }),
+  tw2: TW({ wall:['#3a4552','#4f5a68'], sky:['#1b2545','#4b4c78'], path:'#2f4a6e', pathD:'#1f3350', banner:'#a8463a', glow:'rgba(255,200,120,', night:true, tunic:'#3d5a72', hood:'#2c4356' }),
+  tw3: TW({ wall:['#433a50','#574c65'], sky:['#2a1f45','#6a4c78'], path:'#4f3a6e', pathD:'#35264d', banner:'#c9932e', glow:'rgba(220,180,255,', night:true, tunic:'#4a4f7a', hood:'#33375a', enemy:['#7b5a92','#5d6aa0','#8a5a6e'] }),
+  tw4: TW({ wall:['#4a3a36','#604b45'], sky:['#3a1a1a','#8a3a2a'], path:'#6e2f2a', pathD:'#4a1d1a', banner:'#c9932e', glow:'rgba(255,170,90,', night:true, tunic:'#6a4a3a', hood:'#4a3328' }),
+  twTop: TW({ wall:['#2e2630','#463840'], sky:['#140f1e','#4a2a3a'], path:'#5a1f2a', pathD:'#3a1219', banner:'#a8463a', glow:'rgba(255,150,110,', night:true, storm:true, eye:'#f2c45a', enemy:['#4b3f5c','#3f4f5e','#5e3f3f'] }),
+});
+const TORCHES = () => [W*.3, W*.62];
+function drawInterior(g, T, r){
+  // 牆
+  let gr = g.createLinearGradient(0,0,0,GROUND); gr.addColorStop(0,T.wall[0]); gr.addColorStop(1,T.wall[1]);
+  g.fillStyle = gr; g.fillRect(0,0,W,H);
+  bricks(g,0,16,W,GROUND-30,r,{ stoneD:'rgba(10,14,18,.9)' });
+  // 天花板橫梁
+  g.fillStyle = '#2b2119'; g.fillRect(0,0,W,16); g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(0,13,W,2);
+  for(let x=40; x<W; x+=150){ g.fillStyle = '#231a13'; g.fillRect(x,0,12,22); }
+  // 拱窗
+  [W*.46, W*.79].forEach(x => {
+    const y = 64, w2 = 26;
+    g.save(); g.beginPath(); g.moveTo(x-w2,y+76); g.lineTo(x-w2,y); g.arc(x,y,w2,Math.PI,0); g.lineTo(x+w2,y+76); g.closePath();
+    const sk = g.createLinearGradient(0,y-w2,0,y+76); sk.addColorStop(0,T.sky[0]); sk.addColorStop(1,T.sky[1]); g.fillStyle = sk; g.fill(); g.clip();
+    if(T.night){ for(let i=0;i<16;i++){ g.fillStyle = `rgba(255,246,220,${.4+r()*.6})`; g.fillRect(x-w2+r()*w2*2, y-w2+r()*90, 1.3,1.3); } }
+    else { g.fillStyle = 'rgba(255,255,255,.55)'; ell(g,x-6,y+18,14,4); g.fill(); ell(g,x+10,y+40,10,3); g.fill(); }
+    if(T.storm){ g.strokeStyle = 'rgba(255,240,200,.85)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x+6,y-20); g.lineTo(x-2,y+10); g.lineTo(x+6,y+12); g.lineTo(x-6,y+50); g.stroke(); }
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x-w2,y+68,w2*2,8);
+    g.restore();
+    g.strokeStyle = T.ink; g.lineWidth = 3; g.beginPath(); g.moveTo(x-w2,y+76); g.lineTo(x-w2,y); g.arc(x,y,w2,Math.PI,0); g.lineTo(x+w2,y+76); g.stroke();
+    g.lineWidth = 2; g.beginPath(); g.moveTo(x,y-w2); g.lineTo(x,y+76); g.moveTo(x-w2,y+28); g.lineTo(x+w2,y+28); g.stroke();
+    g.fillStyle = '#6d7375'; g.fillRect(x-w2-5,y+76,w2*2+10,6); g.strokeRect(x-w2-5,y+76,w2*2+10,6);
+  });
+  // 掛旗
+  [W*.62 - 46, W*.3 + 46].forEach((x,i) => {
+    const y = 26, w2 = 15, h = 62;
+    g.fillStyle = '#3b2d22'; g.fillRect(x-w2-3,y-3,w2*2+6,4);
+    g.fillStyle = T.banner; g.beginPath(); g.moveTo(x-w2,y); g.lineTo(x+w2,y); g.lineTo(x+w2,y+h); g.lineTo(x,y+h-10); g.lineTo(x-w2,y+h); g.closePath(); g.fill();
+    g.strokeStyle = T.ink; g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(x+w2-5,y,5,h-3);
+    g.fillStyle = '#f3ecd8'; g.beginPath(); g.moveTo(x,y+14); g.lineTo(x+7,y+24); g.lineTo(x,y+34); g.lineTo(x-7,y+24); g.closePath(); g.fill(); g.stroke();
+  });
+  // 火把（火焰在 drawFlag 裡逐格畫，會晃動）
+  TORCHES().forEach(x => {
+    const gl = g.createRadialGradient(x,92,4,x,92,120); gl.addColorStop(0,T.glow+'.42)'); gl.addColorStop(1,T.glow+'0)');
+    g.fillStyle = gl; g.fillRect(x-130,0,260,GROUND);
+    g.fillStyle = '#3b2d22'; g.fillRect(x-3,100,6,24); g.strokeStyle = T.ink; g.lineWidth = 1.5; g.strokeRect(x-3,100,6,24);
+    g.fillStyle = '#5a4636'; g.fillRect(x-8,95,16,6); g.strokeRect(x-8,95,16,6);
+  });
+  // 往上一層的樓梯（右側）
+  const n = 7, sw = 15, sh = 20, sx = W - n*sw - 6;
+  for(let s=0; s<n; s++){
+    const x = sx + s*sw, y = GROUND - 12 - s*sh;
+    g.fillStyle = s%2 ? '#7d8285' : '#8a8f92'; g.fillRect(x,y-sh,W-x,sh);
+    g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(x,y-sh,W-x,2);
+    g.strokeStyle = T.ink; g.lineWidth = 1.4; g.strokeRect(x,y-sh,W-x+2,sh);
+  }
+  g.fillStyle = '#f2d58a'; g.font = '900 15px "Noto Serif TC", serif'; g.textAlign = 'center'; g.fillText('↑ 上樓', W - 46, GROUND - 12 - n*sh - 10);
+  // 木地板
+  g.fillStyle = T.floor; g.fillRect(0,GROUND-14,W,H);
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0,GROUND-14,W,3);
+  g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1;
+  for(let y=GROUND-2; y<H; y+=13){ g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); }
+  for(let i=0;i<60;i++){ const y = GROUND-2 + Math.floor(r()*5)*13, x = r()*W; g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+13); g.stroke(); }
+  // 地毯（怪物走的路）
+  g.fillStyle = T.path; g.fillRect(0,GROUND-6,W,24);
+  g.fillStyle = T.banner; g.globalAlpha = .7; g.fillRect(0,GROUND-4,W,2); g.fillRect(0,GROUND+14,W,2); g.globalAlpha = 1;
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0,GROUND+16,W,2);
+  drawLanding(g,T,r);
+}
+function drawLanding(g,T,r){
+  const top = 117, base = GROUND + 8;
+  // 後方石柱
+  g.fillStyle = T.stoneL; g.fillRect(14,16,52,base-16); bricks(g,14,16,52,base-16,r,T);
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(14,16,9,base-16);
+  g.strokeStyle = T.ink; g.lineWidth = 2; g.strokeRect(14,16,52,base-16);
+  // 石台
+  g.fillStyle = T.stone; g.fillRect(0,top,WALL_X,base-top); bricks(g,0,top,WALL_X,base-top,r,T);
+  g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(0,top,WALL_X,3);
+  g.strokeStyle = T.ink; g.lineWidth = 2; g.strokeRect(-2,top,WALL_X+2,base-top);
+  // 石欄杆
+  g.fillStyle = T.stoneL; g.fillRect(84,top-16,WALL_X-84,4); g.strokeRect(84,top-16,WALL_X-84,4);
+  for(let x=88; x<=WALL_X-6; x+=13){ g.fillStyle = T.stoneL; g.fillRect(x,top-12,5,12); g.strokeRect(x,top-12,5,12); }
+  // 青苔
+  g.fillStyle = 'rgba(79,122,74,.75)';
+  for(let i=0;i<30;i++){ const x = r()*WALL_X, y = base - r()*r()*40; ell(g,x,y,2+r()*2,1.5); g.fill(); }
+}
+// 火把火焰（每格重畫，會晃動）
+function drawTorchFlames(g,T,t){
+  TORCHES().forEach((x,i) => {
+    const f = Math.sin(t*9 + i*2)*1.6 + Math.sin(t*14 + i)*1.1, h = 24 + f;
+    g.fillStyle = '#f2a33a'; g.beginPath(); g.moveTo(x+f*.4,95-h); g.quadraticCurveTo(x+11,85,x+6,95); g.lineTo(x-6,95); g.quadraticCurveTo(x-11,85,x+f*.4,95-h); g.fill();
+    g.fillStyle = '#ffe08a'; g.beginPath(); g.moveTo(x+f*.3,95-h*.6); g.quadraticCurveTo(x+5,88,x+3,95); g.lineTo(x-3,95); g.quadraticCurveTo(x-5,88,x+f*.3,95-h*.6); g.fill();
+  });
+}
+
+const bgCache = {};
+function makeBg(theme){
+  if(bgCache[theme]) return bgCache[theme];
+  const c = document.createElement('canvas'); c.width = W*DPR; c.height = H*DPR;
+  const g = c.getContext('2d'); g.scale(DPR,DPR);
+  const T = THEMES[theme], r = rngFrom('bg-'+theme);
+  if(T.interior){ drawInterior(g,T,r); for(let i=0;i<2600;i++){ g.fillStyle = r()<.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.04)'; g.fillRect(r()*W, r()*H, 1.3, 1.3); }
+    const vg = g.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,W*.62); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.32)'); g.fillStyle = vg; g.fillRect(0,0,W,H);
+    bgCache[theme] = c; return c; }
+  let gr = g.createLinearGradient(0,0,0,GROUND); gr.addColorStop(0,T.sky[0]); gr.addColorStop(1,T.sky[1]);
+  g.fillStyle = gr; g.fillRect(0,0,W,H);
+  const gl = g.createRadialGradient(W*.75,170,10,W*.75,170,280); gl.addColorStop(0,T.glow); gl.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle = gl; g.fillRect(0,0,W,H);
+  if(T.night){
+    for(let i=0;i<120;i++){ const s = r()<.1 ? 2 : 1.1; g.fillStyle = `rgba(255,246,220,${.25+r()*.75})`; g.fillRect(r()*W, r()*175, s, s); }
+    const MX = W*.78; g.fillStyle = '#efe6cc'; circle(g,MX,62,19); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.08)'; circle(g,MX-7,58,5); g.fill(); circle(g,MX+6,69,3.5); g.fill(); circle(g,MX+2,52,2.5); g.fill();
+    const mg = g.createRadialGradient(MX,62,18,MX,62,70); mg.addColorStop(0,'rgba(239,230,204,.25)'); mg.addColorStop(1,'rgba(239,230,204,0)');
+    g.fillStyle = mg; g.fillRect(MX-80,0,160,140);
+  }else{
+    for(let i=0;i<4;i++) cloud(g, 230 + i*(W-260)/4 + r()*50, 32 + r()*60, .7 + r()*.6);
+  }
+  if(theme === 'ocean'){
+    g.fillStyle = T.far; ridge(g,r,152,9,.012,380,W);
+    g.fillStyle = T.sea; g.fillRect(0,166,W,H-166);
+    g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(0,166,W,2);
+    g.strokeStyle = T.seaL; g.lineWidth = 1.4; g.globalAlpha = .7;
+    for(let i=0;i<50;i++){ const x = r()*W, y = 174 + r()*44, w = 8 + r()*18; g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+w/2,y-3,x+w,y); g.stroke(); }
+    g.globalAlpha = 1;
+    // 帆船
+    g.fillStyle = '#3b4a52'; g.beginPath(); g.moveTo(452,182); g.lineTo(486,182); g.lineTo(480,188); g.lineTo(458,188); g.closePath(); g.fill();
+    g.fillStyle = '#efe7d3'; g.beginPath(); g.moveTo(468,180); g.lineTo(468,156); g.lineTo(482,180); g.closePath(); g.fill();
+    g.fillStyle = T.near; ridge(g,r,216,5,.02);
+  }else{
+    g.fillStyle = T.far; ridge(g,r,148,18,.008);
+    g.fillStyle = T.mid; ridge(g,r,184,11,.014);
+    if(theme === 'forest' || theme === 'autumn'){ for(let i=0;i<40;i++) pine(g, 170 + r()*560, 186 + r()*14, 18 + r()*18, T.mid, 'rgba(0,0,0,.12)'); }
+    else { for(let i=0;i<26;i++) pine(g, 180 + r()*540, 192 + r()*8, 14 + r()*14, T.near, 'rgba(0,0,0,.18)'); }
+    g.fillStyle = T.near; ridge(g,r,212,6,.02);
+  }
+  // 地面與小路
+  g.fillStyle = T.ground; g.fillRect(0,GROUND-14,W,H);
+  g.fillStyle = T.groundD; g.fillRect(0,GROUND+24,W,H);
+  g.beginPath(); g.moveTo(0,GROUND-6);
+  for(let x=0;x<=W;x+=12) g.lineTo(x, GROUND-6 + Math.sin(x*.03)*1.5);
+  for(let x=W;x>=0;x-=12) g.lineTo(x, GROUND+18 + Math.sin(x*.025+1)*2);
+  g.closePath(); g.fillStyle = T.path; g.fill();
+  g.strokeStyle = T.pathD; g.lineWidth = 1.5; g.globalAlpha = .6; g.stroke(); g.globalAlpha = 1;
+  for(let i=0;i<70;i++){ g.fillStyle = r()<.5 ? T.pathD : 'rgba(255,255,255,.18)'; ell(g, r()*W, GROUND-2 + r()*17, 1.5+r()*2.5, 1+r()*1.2); g.fill(); }
+  g.strokeStyle = T.groundD; g.lineWidth = 1.2;
+  for(let i=0;i<120;i++){ const x = r()*W, y = GROUND + 22 + r()*(H-GROUND-22), h = 3 + r()*5; g.beginPath(); g.moveTo(x-2,y-h); g.lineTo(x,y); g.lineTo(x+2,y-h*.8); g.stroke(); }
+  if(theme === 'forest'){ for(let i=0;i<26;i++){ g.fillStyle = r()<.5 ? '#e8d27a' : '#efe9dc'; circle(g, r()*W, GROUND+28 + r()*40, 1.6); g.fill(); } }
+  drawCastle(g,T,r);
+  // 紙張顆粒與暗角
+  for(let i=0;i<3200;i++){ g.fillStyle = r()<.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.05)'; g.fillRect(r()*W, r()*H, 1.3, 1.3); }
+  const vg = g.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,W*.62); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.22)');
+  g.fillStyle = vg; g.fillRect(0,0,W,H);
+  bgCache[theme] = c;
+  return c;
+}
+
+function drawFlag(g,T,t){
+  if(T.interior) return drawTorchFlames(g,T,t);
+  g.strokeStyle = T.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(59,57); g.lineTo(59,10); g.stroke();
+  g.fillStyle = T.ink; circle(g,59,9,2.6); g.fill();
+  const n = 10, L = 38, top = [], bot = [];
+  for(let i=0;i<=n;i++){ const k = i/n, w = Math.sin(t*3.2 - i*.7)*2.6*k; top.push([60+k*L, 13+w]); bot.push([60+k*L, 35+w]); }
+  g.beginPath(); top.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); for(let i=n;i>=0;i--) g.lineTo(bot[i][0], bot[i][1]); g.closePath();
+  g.fillStyle = T.banner; g.fill(); g.strokeStyle = T.ink; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); for(let i=0;i<=n;i++){ g[i?'lineTo':'moveTo'](bot[i][0], bot[i][1]-3); } for(let i=n;i>=0;i--) g.lineTo(bot[i][0],bot[i][1]); g.closePath(); g.fill();
+  // 旗上的書本紋章
+  const cx = top[5][0], cy = (top[5][1]+bot[5][1])/2;
+  g.fillStyle = '#f3ecd8'; g.strokeStyle = T.ink; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(cx,cy-4); g.lineTo(cx-8,cy-6); g.lineTo(cx-8,cy+4); g.lineTo(cx,cy+6); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(cx,cy-4); g.lineTo(cx+8,cy-6); g.lineTo(cx+8,cy+4); g.lineTo(cx,cy+6); g.closePath(); g.fill(); g.stroke();
+}
+function drawArcher(g,T,pull){
+  const x = 132, y = 117;
+  g.lineJoin = 'round'; g.strokeStyle = T.ink; g.lineWidth = 1.6;
+  g.fillStyle = '#3b3530'; g.fillRect(x-5,y-9,3.5,9); g.fillRect(x+1.5,y-9,3.5,9);
+  g.fillStyle = T.tunic; g.beginPath(); g.moveTo(x-8,y-7); g.lineTo(x+8,y-7); g.lineTo(x+5.5,y-25); g.lineTo(x-5.5,y-25); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#6b4a2b'; g.fillRect(x-7,y-14,14,2.6);
+  g.fillStyle = '#7a5634'; g.fillRect(x-11,y-27,4,15); g.strokeRect(x-11,y-27,4,15);   // 箭袋
+  g.strokeStyle = '#e9e1cc'; g.lineWidth = 1; [x-10,x-8.5].forEach(ax => { g.beginPath(); g.moveTo(ax,y-27); g.lineTo(ax-1,y-32); g.stroke(); });
+  g.strokeStyle = T.ink; g.lineWidth = 1.6;
+  g.fillStyle = '#e6c3a0'; circle(g,x+1,y-30,4.8); g.fill(); g.stroke();
+  g.fillStyle = T.hood; g.beginPath(); g.arc(x,y-30.5,6.2,Math.PI*.85,Math.PI*1.95); g.lineTo(x-3,y-25); g.lineTo(x-7,y-25); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = T.ink; circle(g,x+3.4,y-30,.9); g.fill();
+  const bx = x+6, by = y-22, R = 12;
+  const tx = bx + Math.cos(-1.15)*R, ty = by + Math.sin(-1.15)*R, btx = bx + Math.cos(1.15)*R, bty = by + Math.sin(1.15)*R;
+  const mx = Math.min(tx,btx) - pull*7;
+  g.strokeStyle = '#e9e1cc'; g.lineWidth = 1; g.beginPath(); g.moveTo(tx,ty); g.lineTo(mx,by); g.lineTo(btx,bty); g.stroke();
+  g.strokeStyle = '#6b4a2b'; g.lineWidth = 2.4; g.beginPath(); g.arc(bx,by,R,-1.15,1.15); g.stroke();
+  g.strokeStyle = T.ink; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x+3,y-21); g.lineTo(bx+R-1,by); g.stroke();
+  if(pull > .05){ g.strokeStyle = '#5b4026'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(mx,by); g.lineTo(bx+R+8,by); g.stroke(); }
+}
+function drawEnemy(g,e,T,target){
+  if(e.state === 'gone') return;
+  const s = e.scale, kind = e.kind || 'grunt';
+  let alpha = 1, rot = 0, dy = 0;
+  if(e.state === 'die'){ const p = Math.min(1, e.dt/.55); alpha = 1-p; rot = p*1.1; dy = -Math.sin(p*Math.PI)*12; }
+  if(e.state === 'attack' && e.dt > .7){ alpha = Math.max(0, 1-(e.dt-.7)/.25); }
+  g.save(); g.globalAlpha = alpha;
+  g.fillStyle = 'rgba(0,0,0,.25)'; ell(g, e.x, GROUND+8, 14*s, 3.5); g.fill();
+  if(target){
+    g.strokeStyle = '#e0aa3e'; g.lineWidth = 2.5; ell(g, e.x, GROUND+8, 19*s, 5); g.stroke();
+    const by = GROUND - 34*s - 14 + Math.sin(e.t*5)*2.5;
+    g.fillStyle = '#e0aa3e'; g.strokeStyle = T.ink; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(e.x-6,by-6); g.lineTo(e.x+6,by-6); g.lineTo(e.x,by+2); g.closePath(); g.fill(); g.stroke();
+  }
+  g.translate(e.x, GROUND+6+dy); g.rotate(rot);
+  const moving = e.state === 'walk' && e.stun <= 0;
+  const wk = moving ? e.t*(kind === 'runner' ? 14 : kind === 'boss' ? 6 : 9) : 0;
+  g.fillStyle = T.ink;
+  const fs = Math.max(1, s*.9);
+  ell(g, (-5 + Math.sin(wk)*3)*fs, 0, 4.6*fs, 2.6*fs); g.fill();
+  ell(g, ( 5 - Math.sin(wk)*3)*fs, 0, 4.6*fs, 2.6*fs); g.fill();
+  g.translate(0, -Math.abs(Math.sin(wk))*2 - 1);
+  if(kind === 'runner' && moving) g.rotate(-.13);
+  const h = 30*s, w = 13*s;
+  const bodyPath = () => { g.beginPath(); g.moveTo(0,-h); g.bezierCurveTo(w*1.25,-h, w*1.3,-3, w*.8,-2); g.quadraticCurveTo(0,1,-w*.8,-2); g.bezierCurveTo(-w*1.3,-3,-w*1.25,-h,0,-h); g.closePath(); };
+  // 魔王的披風（在身體後面）
+  if(kind === 'boss'){
+    const fl = Math.sin(e.t*3)*3;
+    g.beginPath(); g.moveTo(-w*.55,-h*.78); g.quadraticCurveTo(w*1.2,-h*.85, w*1.75+fl,-h*.05); g.lineTo(w*1.2+fl*.6,-1); g.quadraticCurveTo(w*.6,-h*.2, w*.1,-h*.55); g.closePath();
+    g.fillStyle = '#7a2b2b'; g.fill(); g.strokeStyle = T.ink; g.lineWidth = 2; g.stroke();
+  }
+  // 疾行鬼的圍巾（往後飄）
+  if(kind === 'runner'){
+    const f1 = Math.sin(e.t*13)*3, f2 = Math.sin(e.t*13+1.3)*4;
+    g.beginPath(); g.moveTo(w*.35,-h*.6); g.quadraticCurveTo(w*1.5,-h*.72+f1, w*2.5,-h*.55+f2); g.lineTo(w*2.35,-h*.4+f2);
+    g.quadraticCurveTo(w*1.4,-h*.48+f1, w*.4,-h*.45); g.closePath();
+    g.fillStyle = '#c9932e'; g.fill(); g.strokeStyle = T.ink; g.lineWidth = 1.5; g.stroke();
+  }
+  // 武器：棍棒（盾甲兵拿著盾時不拿棍棒；疾行鬼空手）
+  const hasShield = kind === 'shield' && e.hp >= 2;
+  if(!hasShield && kind !== 'runner'){
+    g.save(); g.translate(-w*.95, -h*.42);
+    const swing = e.state === 'attack' ? -1.3 + Math.sin(Math.min(e.dt,.6)/.6*Math.PI)*1.6 : -.45 + Math.sin(wk)*.15;
+    g.rotate(swing); const cs = Math.max(1, s*.85); g.scale(cs, cs);
+    g.fillStyle = '#7a5634'; g.strokeStyle = T.ink; g.lineWidth = 1.5;
+    g.fillRect(-1.6,-15,3.4,15); g.strokeRect(-1.6,-15,3.4,15);
+    ell(g,0,-17,4.2,5.6); g.fill(); g.stroke();
+    if(kind === 'boss'){ g.fillStyle = '#c9cfd2'; [[-3,-19],[3,-15],[-2,-13]].forEach(([x,y]) => { g.beginPath(); g.moveTo(x,y); g.lineTo(x-3*Math.sign(x||1),y-1.5); g.lineTo(x,y+2); g.closePath(); g.fill(); g.stroke(); }); }
+    g.restore();
+  }
+  // 身體
+  bodyPath(); g.fillStyle = e.color; g.fill();
+  g.strokeStyle = T.ink; g.lineWidth = 2; g.stroke();
+  g.save(); bodyPath(); g.clip(); g.fillStyle = 'rgba(0,0,0,.16)'; ell(g, w*.9, -h*.4, w*.6, h*.75); g.fill(); g.restore();
+  g.fillStyle = 'rgba(255,255,255,.14)'; ell(g, -1, -h*.28, w*.55, h*.2); g.fill();
+  if(kind === 'runner'){ g.fillStyle = '#c9932e'; g.strokeStyle = T.ink; g.lineWidth = 1.3; g.beginPath(); g.ellipse(0,-h*.5,w*.78,h*.08,0,0,Math.PI*2); g.fill(); g.stroke(); }
+  // 頭頂：盾甲兵戴頭盔，其他長角
+  g.strokeStyle = T.ink;
+  if(kind === 'shield'){
+    g.beginPath(); g.arc(0,-h*.8, w*.92, Math.PI*1.04, Math.PI*1.96); g.closePath();
+    g.fillStyle = '#8b959a'; g.fill(); g.lineWidth = 1.8; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(0,-h*.8, w*.7, Math.PI*1.2, Math.PI*1.45); g.lineTo(0,-h*.8); g.closePath(); g.fill();
+    g.fillStyle = '#6d777c'; g.fillRect(-w*.95,-h*.84,w*1.9,h*.07); g.strokeRect(-w*.95,-h*.84,w*1.9,h*.07);
+    g.fillStyle = '#8b959a'; g.beginPath(); g.moveTo(-2,-h*.8-w*.9); g.lineTo(0,-h*.8-w*.9-6); g.lineTo(2,-h*.8-w*.9); g.closePath(); g.fill(); g.stroke();
+  }else{
+    g.fillStyle = '#e8dfc9'; g.lineWidth = 1.5;
+    const horn = side => { g.beginPath(); g.moveTo(side*w*.32,-h*.9); g.quadraticCurveTo(side*w*.95,-h*1.05, side*w*.78,-h*1.32); g.quadraticCurveTo(side*w*.55,-h*1.08, side*w*.08,-h*.98); g.closePath(); g.fill(); g.stroke(); };
+    if(e.horn === 0){ horn(-1); horn(1); }
+    else if(e.horn === 1){ g.beginPath(); g.moveTo(-w*.25,-h*.97); g.quadraticCurveTo(-w*.1,-h*1.35, w*.18,-h*1.38); g.quadraticCurveTo(w*.05,-h*1.1, w*.25,-h*.97); g.closePath(); g.fill(); g.stroke(); }
+    else { g.fillStyle = e.color; [-1,1].forEach(sd => { ell(g, sd*w*.7, -h*.92, w*.32, h*.2); g.fill(); g.stroke(); }); }
+    if(kind === 'boss'){
+      g.beginPath(); g.moveTo(-w*.42,-h*.96); g.lineTo(-w*.48,-h*1.16); g.lineTo(-w*.22,-h*1.05); g.lineTo(0,-h*1.22); g.lineTo(w*.22,-h*1.05); g.lineTo(w*.48,-h*1.16); g.lineTo(w*.42,-h*.96); g.closePath();
+      g.fillStyle = '#d9a640'; g.fill(); g.lineWidth = 1.6; g.stroke();
+      g.fillStyle = '#a8463a'; circle(g,0,-h*1.03,1.8); g.fill();
+    }
+  }
+  // 眼睛（看向左邊的城堡）
+  const ey = -h*.62, ex = -w*.3, er = kind === 'boss' ? 1.35 : 1;
+  const stunned = e.stun > 0;
+  [[ex-4*er,3.3*er],[ex+4*er,3.6*er]].forEach(([cx,rr]) => {
+    g.fillStyle = kind === 'boss' ? '#f2d8a0' : '#f4efe2'; ell(g,cx,ey,rr,rr*1.12); g.fill(); g.strokeStyle = T.ink; g.lineWidth = 1.2; g.stroke();
+    if(stunned){ g.strokeStyle = T.ink; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx-1.8,ey-1.8); g.lineTo(cx+1.8,ey+1.8); g.moveTo(cx+1.8,ey-1.8); g.lineTo(cx-1.8,ey+1.8); g.stroke(); }
+    else { g.fillStyle = kind === 'boss' ? '#a8463a' : T.eye; circle(g,cx-1.1*er,ey+.3,1.7*er); g.fill(); }
+  });
+  g.strokeStyle = T.ink; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(ex-7*er,ey-5.5*er); g.lineTo(ex-1.5*er,ey-3.5*er); g.moveTo(ex+1.5*er,ey-3.5*er); g.lineTo(ex+7.5*er,ey-5.8*er); g.stroke();
+  g.lineWidth = 1.3; g.beginPath(); g.moveTo(ex-4*er,-h*.33); g.lineTo(ex-2*er,-h*.37); g.lineTo(ex,-h*.33); g.lineTo(ex+2*er,-h*.37); g.lineTo(ex+4*er,-h*.33); g.stroke();
+  // 盾牌（在最前面）
+  if(hasShield){
+    const sx = -w*1.02, sy = -h*.4, sr = w*.82;
+    g.fillStyle = '#8a5a34'; circle(g,sx,sy,sr); g.fill();
+    g.save(); circle(g,sx,sy,sr); g.clip(); g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1;
+    for(let k=-2;k<=2;k++){ g.beginPath(); g.moveTo(sx+k*sr*.4, sy-sr); g.lineTo(sx+k*sr*.4, sy+sr); g.stroke(); } g.restore();
+    g.strokeStyle = '#5d676c'; g.lineWidth = 3; circle(g,sx,sy,sr-1.5); g.stroke();
+    g.strokeStyle = T.ink; g.lineWidth = 1.3; circle(g,sx,sy,sr); g.stroke();
+    g.fillStyle = '#c9b48a'; circle(g,sx,sy,sr*.24); g.fill(); g.stroke();
+  }
+  if(e.flash > 0){ g.globalAlpha = alpha * Math.min(1, e.flash/.12) * .7; g.fillStyle = '#fff'; bodyPath(); g.fill(); }
+  g.restore();
+  // 還要答對幾次（多血量的敵人頭上顯示）
+  const isBoss = kind === 'boss' && e.words;
+  if((e.maxHp > 1 || isBoss) && e.state === 'walk'){
+    const py = GROUND - 34*s - (target ? 30 : 16), n = isBoss ? BOSS_WORDS : e.maxHp;
+    for(let k=0;k<n;k++){
+      const px = e.x + (k - (n-1)/2)*(isBoss ? 18 : 11), d = isBoss ? 1.5 : 1;
+      g.fillStyle = isBoss ? (k < e.charge ? '#e0aa3e' : 'rgba(255,255,255,.55)') : (k < e.hp ? '#a8463a' : 'rgba(255,255,255,.55)'); g.strokeStyle = T.ink; g.lineWidth = 1.3;
+      g.beginPath(); g.moveTo(px,py-5*d); g.lineTo(px+4.5*d,py); g.lineTo(px,py+5*d); g.lineTo(px-4.5*d,py); g.closePath(); g.fill(); g.stroke();
+    }
+  }
+  if(e.stun > 0){
+    g.fillStyle = '#e0aa3e';
+    for(let k=0;k<3;k++){ const a = e.t*6 + k*2.1; circle(g, e.x + Math.cos(a)*10*s, GROUND - 32*s - 4 + Math.sin(a)*3, 2); g.fill(); }
+  }
+}
+// 圖鑑用：在小畫布上畫一隻怪物
+function paintKind(cv, kind){
+  cv.width = 150*DPR; cv.height = 116*DPR;
+  const g = cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0);
+  const T = THEMES.forest, K = KINDS[kind];
+  g.fillStyle = '#e0e5dd'; g.fillRect(0,0,150,116);
+  g.fillStyle = '#c9d4c3'; g.fillRect(0,92,150,24);
+  const f = kind === 'boss' ? 1.12 : 1.75;
+  g.translate(kind === 'runner' ? 66 : 75, 96); g.scale(f, f); g.translate(0, -GROUND - 6);
+  drawEnemy(g, { x:0, kind, hp:K.hp, maxHp:K.hp, state:'show', t:1.3, stun:0, flash:0, scale:(K.scale[0]+K.scale[1])/2,
+                 horn: kind === 'boss' ? 0 : kind === 'runner' ? 1 : 0, color: kind === 'runner' ? '#3f7a6a' : kind === 'boss' ? '#4a2f45' : T.enemy[0] }, T, false);
+}
+function drawArrow(g,x,y,ang,T,big){
+  g.save(); g.translate(x,y); g.rotate(ang);
+  if(big){ g.scale(2.8,2.8); g.shadowColor = '#f2c45a'; g.shadowBlur = 18; g.fillStyle = 'rgba(242,196,90,.35)'; g.beginPath(); g.moveTo(9,0); g.lineTo(-40,-5); g.lineTo(-40,5); g.closePath(); g.fill(); }
+  g.strokeStyle = '#5b4026'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(-15,0); g.lineTo(5,0); g.stroke();
+  g.fillStyle = T.ink; g.beginPath(); g.moveTo(9,0); g.lineTo(3,-3); g.lineTo(3,3); g.closePath(); g.fill();
+  g.fillStyle = '#e9e1cc'; g.beginPath(); g.moveTo(-15,0); g.lineTo(-19,-3.5); g.lineTo(-12,0); g.lineTo(-19,3.5); g.closePath(); g.fill();
+  g.restore();
+}
+// 地圖卡片用：靜態的一格畫面
+function paintStill(cv, theme, opts={}){
+  cv.width = W*DPR; cv.height = H*DPR;
+  const g = cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0);
+  const T = THEMES[theme];
+  g.drawImage(makeBg(theme),0,0,W,H);
+  drawFlag(g,T,opts.t || .6);
+  drawArcher(g,T,0);
+  (opts.enemies || [{x:W*.6,horn:0,c:0,s:1},{x:W*.78,horn:2,c:1,s:.92},{x:W*.92,horn:1,c:2,s:1.05}]).forEach(o =>
+    { const K = KINDS[o.kind || 'grunt']; drawEnemy(g,{x:o.x,kind:o.kind || 'grunt',hp:K.hp,maxHp:K.hp,state:'walk',t:o.x*.01,stun:0,flash:0,scale:o.kind === 'boss' ? K.scale[0] : o.s,horn:o.horn,color:o.kind === 'boss' ? '#4a2f45' : o.kind === 'runner' ? '#3f7a6a' : T.enemy[o.c]},T,false); });
+}
+
+/* ---------- 出題 ---------- */
+const TYPES = ['en2zh','zh2en','fill'];
+const TYPE_LABEL = { en2zh:'看英文，選中文', zh2en:'看中文，選英文', listen:'聽發音，選單字', fill:'例句填空' };
+// 例句中譯換句話說、自動比對不到時，用這張表指定要標粗體的中文
+const KW = { crawl:['爬過'], hide:['躲在'], lay:['產下'], wild:['失控'], spot:['發現'], battle:['戰役'], behave:['守規矩'], crowd:['人群'], confused:['搞混'], delight:['高興'], stick:['伸進'], whisper:['低聲說','輕聲說','輕聲'], support:['支撐'], wise:['明智'], accept:['錄取'], arrange:['整理'], confident:['深信'], destroy:['摧毀'], disturb:['驚擾'], divide:['分給','分一下'], emotion:['情感'], greedy:['貪吃'], strike:['擊中'], chase:['追著'], create:['製作'], improve:['提升'], recognize:['認出','察覺'], unusual:['很少見'], bold:['勇敢地'], frightened:['害怕'], generous:['樂於'], wonderful:['愉快'], merry:['開心'], lead:['帶領'], male:['雄'], steady:['穩'], lift:['抬起'], manage:['設法'], messy:['很亂'], eager:['迫不及待'], assist:['幫','協助'], tease:['取笑','捉弄'], spread:['傳開'], replace:['換成','更換'], blind:['看不見'], deliver:['送到'], surface:['湖面'], grab:['抓起'], locate:['找到'], rescue:['救起來','營救'], inspire:['激勵'], cover:['遮住'], survive:['活下去'], remove:['脫','清除'], force:['只能'], freeze:['結冰'], signal:['信號','傳遞訊號'], blossom:['開'], communicate:['聯絡'], recall:['記得'], slippery:['很滑'], vivid:['生動'], attach:['附在'], separate:['分類'], gather:['收成','收集'], rush:['匆忙'], yell:['大聲喊叫'], fair:['科學展'], feed:['餵'], struggle:['吃力'], represent:['象徵'], treasure:['寶物'], invisible:['看不見'], dread:['恐懼'], release:['推出','野放'], area:['地區'], march:['行進'], soak:['泡'], peaceful:['寧靜'], swift:['迅速'], please:['取悅'], carve:['刻'], nest:['巢'], sneaky:['偷偷'], transfer:['轉乘'], wrap:['包好'], raise:['調高'], ignore:['忽視','無視'], amazing:['令人驚嘆'], field:['棒球場'], huge:['巨型'], glance:['看了一眼'], hardly:['幾乎沒有'], loose:['鬆了'], 'figure out':['想出'], predator:['掠食者'], bloom:['綻放'], detect:['察覺'], flock:['一大群鳥'], admire:['欽佩'], attempt:['試圖'], costume:['服裝'], entertain:['逗孩子們開心'], silence:['寂靜'], contribute:['提出'], responsibility:['負責'], vehicle:['電動車'], timid:['害羞'], resist:['抵擋','忍不住'], rate:['存活率'], scatter:['飛散'], desirable:['受到重視'], appreciate:['感謝'], rank:['軍階'], consume:['攝取'], injure:['傷了'], character:['主角'], mental:['身心'], bump:['撞到'], conceal:['躲過','藏在'], frown:['皺起了眉頭'], discourage:['使學生失去'], terror:['驚恐'], resign:['辭去職務'], dye:['染成'], penalty:['罰款'], tremble:['發抖'], temperature:['氣溫'], boast:['炫耀'], innocent:['並未犯下該罪行'], purchase:['購票'], district:['購物區'], cast:['投下'], spark:['激發'], kneel:['跪在'], gigantic:['巨樹'], adequate:['充足'], ladder:['高梯'], elderly:['長者'], faith:['信心'], hook:['魚鉤'], resolution:['新年新希望'], memorize:['記住'], inner:['內在'], pregnant:['孕婦'], changeable:['變化多端'], luxury:['享受'], massive:['嚴重'], various:['各種'], superior:['優異'], skip:['不吃'], sensitive:['敏銳'], significant:['顯著'], welfare:['福祉'], classify:['分成不同的類別'], shallow:['淺水區'], tight:['緊緊抓住'], tender:['軟嫩'], harmful:['傷害'], dig:['挖'], cub:['小熊'], seed:['南瓜籽'], trapped:['受困'], cruel:['惡作劇'], joyful:['喜悅'], prison:['越獄'], neglect:['疏於'], strengthen:['增強'], bite:['叮咬'], avalanche:['雪崩'], pure:['純'], suspicious:['起疑'], distract:['暫時忘記'], grumpy:['很不高興'], relieved:['鬆了一口氣'], allow:['允許遊客'], compete:['參加年度閱讀比賽'], focus:['專心'], repair:['修好'], invent:['創造'], continent:['大洲'], sniff:['嗅聞'] };
+// 在例句中譯裡找出這個單字對應的中文，標成粗體（找不到就不標）
+function zhMark(x){
+  const z = x.exZh, cands = [...(KW[x.w] || [])];
+  x.zh.split(/[；;、，,]/).forEach(c => {
+    c = c.trim(); if(!c) return;
+    cands.push(c, c.replace(/[的地]$/, ''), c.replace(/^(感到|令人|有)/, '').replace(/[的地]$/, ''));
+  });
+  let best = '';
+  cands.forEach(c => { if(c && z.includes(c) && c.length > best.length) best = c; });
+  if(!best){                                   // 退而求其次：最長的共同片段（至少 2 個字）
+    cands.forEach(c => { for(let i=0;i<c.length;i++) for(let j=c.length;j>=i+2;j--){ const sub = c.slice(i,j); if(sub.length > best.length && z.includes(sub)) best = sub; } });
+  }
+  if(!best) return esc(z);
+  const i = z.indexOf(best);
+  return esc(z.slice(0,i)) + '<b class="kw">' + esc(best) + '</b>' + esc(z.slice(i + best.length));
+}
+const blankRe = x => new RegExp('\\b' + x.w + '\\b');
+const canFill = x => blankRe(x).test(x.ex);
+function makeQuestion(x, pool, avoid){
+  let types = TYPES.filter(t => t !== avoid && (t !== 'listen' || canSpeak) && (t !== 'fill' || canFill(x)));
+  const type = types[Math.floor(Math.random()*types.length)];
+  if(pool.length < 4) pool = allWords;
+  const seenW = new Set([x.w]), seenZ = new Set([x.zh]), others = [];
+  for(const y of shuffle(pool.length >= 4 ? pool : allWords)){
+    if(others.length === 3) break;
+    if(seenW.has(y.w) || seenZ.has(y.zh)) continue;
+    seenW.add(y.w); seenZ.add(y.zh); others.push(y);
+  }
+  const opts = shuffle([x, ...others]);
+  return { word:x, type, opts, answer:x.w, labels: opts.map(o => type === 'en2zh' ? o.zh : o.w) };
+}
+
+/* =========================================================
+   遊戲主體
+   ========================================================= */
+let G = null;
+function stopGame(){ if(G){ G.dead = true; cancelAnimationFrame(G.raf); } }
+
+function startGame(cfg){
+  stopGame();
+  const T = THEMES[cfg.theme];
+  cfg = Object.assign({}, cfg, { speed: cfg.speed * PATH_K });
+  G = { cfg, T, bg:makeBg(cfg.theme), pool:cfg.pool, queue:(ws => {
+          const withBoss = !!cfg.boss && ws.length >= BOSS_WORDS + 3, n = withBoss ? ws.length - BOSS_WORDS : ws.length;
+          const ks = planKinds(n, cfg.tier || 0, false), q = [];
+          for(let i=0; i<n; i++){
+            if(ks[i] === 'shield' && i+1 < n){ q.push({ kind:'shield', words:[ws[i], ws[i+1]] }); i++; }   // 盾甲兵帶 2 個不同的字
+            else q.push({ w:ws[i], kind: ks[i] === 'shield' ? 'grunt' : ks[i] });
+          }
+          if(withBoss) q.push({ kind:'boss', words:ws.slice(n) });
+          return q; })(shuffle(cfg.words)),
+        total:0,
+        enemies:[], arrows:[], stuck:[], parts:[], cracks:[], waves:[], boulder:null, banner:null, ult:null, flash:0, freezeUntil:0, bigWin:false,
+        hp:MAX_HP, right:0, killed:0, breached:0, streak:0, missed:new Set(),
+        time:0, spawnT:1.2, slowUntil:0, lock:0, cur:null, panel:'', pull:0, shake:0, paused:false, over:false, dead:false, last:0 };
+  G.total = G.queue.length;
+  $app.innerHTML = `
+    <div class="topbar">
+      <button class="tbtn" id="back">${IC.back}撤退</button>
+      <b>${esc(cfg.title)}</b>
+      <span class="tgrp"><button class="tbtn" id="mute" aria-label="音效開關">${S.mute ? IC.soundOff : IC.soundOn}</button><button class="tbtn" id="pause">${IC.pause}暫停</button></span>
+    </div>
+    <div class="field"><canvas id="cv" width="${W*DPR}" height="${H*DPR}" aria-label="塔內戰鬥畫面"></canvas></div>
+    <div class="hud">
+      <div class="grp">勇者生命 <span class="pips" id="hpP"></span></div>
+      <div class="grp">連擊 <span class="pips" id="cbP"></span></div>
+      <div class="grp">本層怪物 <span class="num" id="left"></span></div>
+    </div>
+    <div class="qp" id="qp"></div>`;
+  G.cv = document.getElementById('cv'); G.g = G.cv.getContext('2d');
+  audio();   // 在按下開始的那一下解鎖音效（手機瀏覽器規定要使用者點擊後才能出聲）
+  document.getElementById('mute').onclick = () => {
+    S.mute = !S.mute; save();
+    const b = document.getElementById('mute'); b.innerHTML = S.mute ? IC.soundOff : IC.soundOn;
+    b.setAttribute('aria-pressed', S.mute ? 'true' : 'false');
+    if(!S.mute) sfx('combo');
+  };
+  document.getElementById('back').onclick = () => { const was = G.paused; G.paused = true; ask('確定要撤退嗎？這一場的進度不會保留。', () => { stopGame(); const st = STAGES[G.cfg.stage]; st ? showTower(TOWERS.indexOf(st.tower)) : showMap(); }); document.getElementById('modalNo').onclick = () => { document.getElementById('modal').hidden = true; G.paused = was; syncPause(); }; };
+  document.getElementById('pause').onclick = () => { G.paused = !G.paused; syncPause(); };
+  hud(); renderWait();
+  G.raf = requestAnimationFrame(loop);
+  scrollTo(0,0);
+}
+function syncPause(){
+  const b = document.getElementById('pause'); if(!b) return;
+  b.innerHTML = G.paused ? `${IC.play}繼續` : `${IC.pause}暫停`;
+}
+function hud(){
+  if(!G || G.dead) return;
+  const left = G.queue.length + G.enemies.filter(e => e.state === 'walk').length;
+  document.getElementById('hpP').innerHTML = Array.from({length:MAX_HP}, (_,i) => IC.heart(i < G.hp)).join('');
+  document.getElementById('cbP').innerHTML = Array.from({length:COMBO}, (_,i) => IC.gem(i < G.streak % COMBO)).join('');
+  document.getElementById('left').textContent = `${left} / ${G.total}`;
+}
+
+function spawn(){
+  const item = G.queue.shift(), kind = item.kind, K = KINDS[kind];
+  const words = item.words || null, w = words ? words[0] : item.w;
+  const color = kind === 'runner' ? ['#3f7a6a','#4f6f86'][Math.floor(Math.random()*2)] : kind === 'boss' ? '#4a2f45' : G.T.enemy[Math.floor(Math.random()*G.T.enemy.length)];
+  G.enemies.push({ w, kind, hp:K.hp, maxHp:K.hp, spd:K.spd, dmg:K.dmg, x:kind === 'boss' ? W - 40 : W + 24, words, charge:0, state:'walk', t:Math.random()*3, dt:0, stun:0, flash:0, doomed:false, lastType:null,
+                   scale:K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]), horn: kind === 'boss' ? 0 : kind === 'runner' ? 1 : Math.floor(Math.random()*3), color });
+  if(kind !== 'grunt' && !S.seen[kind]){ S.seen[kind] = true; save(); G.banner = { text:`新怪物：${K.name}　${K.short}`, t:2.8 }; sfx(kind === 'boss' ? 'boss' : 'newEnemy'); }
+  else if(kind === 'boss'){ G.banner = { text:`魔王登場　${K.short}`, t:2.6 }; sfx('boss'); }
+  hud();
+}
+function ink(x,y,col,n=14,spd=120){
+  for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = spd*(.3+Math.random()*.8);
+    G.parts.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 60, life:.6 + Math.random()*.4, max:1, r:1.5 + Math.random()*3, col }); }
+}
+// 大招命中：爆炸、衝擊波、光芒、碎片、彩帶
+function bossBlast(x, y){
+  sfx('ultImpact');
+  G.shake = .95; G.flash = 1; G.ult = { phase:'boom', t:0, x, y };
+  G.waves.push({ x, y, t:0, dur:.6, r:220, w:10 }, { x, y, t:-.12, dur:.75, r:300, w:5 });
+  ink(x, y, '#f2c45a', 40, 260); ink(x, y, '#ffffff', 20, 200); ink(x, y, '#a8463a', 14, 180); ink(x, GROUND, G.T.pathD, 18, 140);
+  const cols = ['#f2c45a','#a8463a','#3f7a6a','#efe9dc','#4f6f86'];
+  for(let k=0;k<70;k++) G.parts.push({ x: 120 + Math.random()*(W-140), y: -10 - Math.random()*80, vx:(Math.random()-.5)*40, vy: 30 + Math.random()*50,
+    life: 1.8 + Math.random()*.8, r: 2 + Math.random()*2, col: cols[k % cols.length], confetti:true, rot: Math.random()*6, vr:(Math.random()-.5)*10, delay: .25 + Math.random()*.5 });
+  G.banner = { text:'打倒魔王', t:2 };
+  G.bigWin = true;
+}
+function addCrack(){
+  const pts = []; let x = 60 + Math.random()*90, y = 140 + Math.random()*80;
+  pts.push([x,y]); for(let k=0;k<5;k++){ x += (Math.random()-.5)*16; y += 5 + Math.random()*9; pts.push([x,y]); }
+  G.cracks.push(pts);
+}
+
+function update(dt){
+  G.time += dt;
+  const slow = G.time < G.slowUntil ? .35 : 1;
+  G.spawnT -= dt;
+  const walkers = G.enemies.filter(e => e.state === 'walk');
+  const nextBoss = G.queue.length && G.queue[0].kind === 'boss';
+  if(G.queue.length && (nextBoss ? walkers.length === 0 && !G.arrows.length : walkers.length < 4 && (G.spawnT <= 0 || walkers.length === 0))){ spawn(); G.spawnT = G.cfg.every; }
+  for(const e of G.enemies){
+    e.t += dt; if(e.flash > 0) e.flash -= dt;
+    if(e.state === 'walk'){
+      if(G.time < (G.freezeUntil || 0)) { /* 大招演出中，時間暫停 */ }
+      else if(e.stun > 0) e.stun -= dt;
+      else { e.x -= G.cfg.speed * e.spd * slow * dt; if(e.x <= STOP_X){ e.x = STOP_X; e.state = 'attack'; e.dt = 0; } }
+    }else if(e.state === 'attack'){
+      e.dt += dt;
+      if(e.dt > .45 && !e.hitDone){
+        e.hitDone = true; G.hp = Math.max(0, G.hp - e.dmg); G.breached++; G.shake = .4 + .2*(e.dmg-1); for(let c=0;c<e.dmg;c++) addCrack(); sfx('wall');
+        (e.words ? e.words.slice(e.kind === 'boss' ? e.charge : (e.idx || 0)) : [e.w]).forEach(x => { G.missed.add(x.w); S.wrong[x.w] = (S.wrong[x.w] || 0) + 1; }); save();
+        ink(STOP_X-6, GROUND-14, '#8a8f8c', 10, 90); hud();
+      }
+      if(e.dt > .95){ e.state = 'gone'; ink(e.x, GROUND-10, 'rgba(60,60,60,.6)', 8, 60); hud(); }
+    }else if(e.state === 'die'){ e.dt += dt; if(e.dt > .55) e.state = 'gone'; }
+  }
+  if(G.ult){
+    const u = G.ult; u.t += dt;
+    if(u.phase === 'charge'){
+      if(Math.random() < .9) for(let k=0;k<3;k++){ const a = Math.random()*Math.PI*2, r = 60 + Math.random()*50;   // 火花被吸進去
+        G.parts.push({ x:150 + Math.cos(a)*r, y:95 + Math.sin(a)*r, vx:-Math.cos(a)*r*2.6, vy:-Math.sin(a)*r*2.6, life:.36, r:1.2 + Math.random()*1.8, col: Math.random()<.5 ? '#fff3c4' : '#f2c45a', nograv:true }); }
+      if(u.t >= .75){
+        const e = u.e;                               // 演出期間魔王停住，直接瞄準牠
+        G.arrows.push({ x0:142, y0:96, x1:e.x, y1:GROUND - 18*e.scale, t:0, dur:.5, arc:36, hit:true, big:true, e });
+        u.phase = 'fly'; G.flash = 1; G.shake = .35; G.pull = 1; sfx('ultLaunch');
+      }
+    }
+  }
+  for(const a of G.arrows){
+    a.t += dt;
+    if(a.big && !a.done){                             // 巨箭拖尾火花
+      const q = Math.min(1, a.t/a.dur), x = a.x0 + (a.x1-a.x0)*q, y = a.y0 + (a.y1-a.y0)*q - a.arc*Math.sin(Math.PI*q);
+      for(let k=0;k<4;k++) G.parts.push({ x:x + (Math.random()-.5)*6, y:y + (Math.random()-.5)*6, vx:(Math.random()-.5)*60 - 40, vy:(Math.random()-.5)*60, life:.35 + Math.random()*.3, r:1.5 + Math.random()*2.5, col: Math.random()<.4 ? '#ffffff' : Math.random()<.5 ? '#fff3c4' : '#f2c45a', nograv:true });
+    }
+    if(a.t >= a.dur && !a.done){
+      a.done = true;
+      if(a.hit && a.e.state !== 'gone'){
+        const e = a.e; e.hp--; e.flash = .15;
+        if(e.hp <= 0){ sfx('kill'); e.state = 'die'; e.dt = 0; G.killed++; ink(e.x, GROUND-14*e.scale, e.color, 16 + 10*(e.maxHp-1), 140); ink(e.x, GROUND-14, G.T.ink, 6, 100);
+          if(e.kind === 'boss'){ bossBlast(e.x, GROUND - 22*e.scale); } }
+        else {
+          e.doomed = false; e.x = Math.min(W-10, e.x + 18);
+          sfx(e.kind === 'shield' && e.hp === 1 ? 'shield' : 'hit');
+          if(e.kind === 'shield' && e.hp === 1) ink(e.x - 14*e.scale, GROUND-14*e.scale, '#8a5a34', 18, 150);
+          else ink(e.x, GROUND-18*e.scale, e.color, 8, 110);
+        }
+        hud();
+      }
+      else if(!a.hit){ sfx('miss'); G.stuck.push({ x:a.x1, y:a.y1, ang:a.endAng, life:3 }); ink(a.x1, a.y1, G.T.pathD, 6, 50); }
+    }
+  }
+  G.arrows = G.arrows.filter(a => !a.done);
+  G.stuck.forEach(s => s.life -= dt); G.stuck = G.stuck.filter(s => s.life > 0);
+  if(G.boulder){
+    const b = G.boulder; b.t += dt;
+    if(b.t >= b.dur){
+      G.shake = .3; ink(b.x1, GROUND, G.T.pathD, 22, 160);
+      G.enemies.filter(e => e.state === 'walk').forEach(e => { const k = e.kind === 'boss' ? .5 : 1; e.x = Math.min(W-10, e.x + 70*k); e.stun = 1.8*k; e.flash = .12; });
+      G.boulder = null;
+    }
+  }
+  for(const p of G.parts){
+    if(p.delay > 0){ p.delay -= dt; continue; }
+    p.life -= dt;
+    if(p.confetti){ p.vy += 40*dt; p.vx += Math.sin(G.time*3 + p.rot)*30*dt; p.rot += p.vr*dt; }
+    else if(!p.nograv) p.vy += 320*dt;
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    if(!p.nograv && !p.confetti && p.y > GROUND+20){ p.y = GROUND+20; p.vy *= -.3; p.vx *= .6; }
+  }
+  G.waves.forEach(w => w.t += dt); G.waves = G.waves.filter(w => w.t < w.dur);
+  if(G.flash > 0) G.flash -= dt*3.5;
+  if(G.ult && G.ult.phase === 'boom'){ G.ult.t += dt; if(G.ult.t > .7) G.ult = null; }
+  G.parts = G.parts.filter(p => p.life > 0);
+  if(G.shake > 0) G.shake -= dt;
+  if(G.pull > 0) G.pull -= dt*3;
+  if(G.chargeFx > 0) G.chargeFx -= dt*2.5;
+  if(G.banner){ G.banner.t -= dt; if(G.banner.t <= 0) G.banner = null; }
+  if(!G.over){
+    if(G.hp <= 0) finish(false);
+    else if(!G.queue.length && G.enemies.every(e => e.state === 'gone') && !G.arrows.length) finish(true);
+  }
+  if(!G.over) ensureQuestion();
+}
+
+function draw(){
+  const g = G.g, T = G.T;
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.save();
+  if(G.shake > 0){ const k = G.shake/.4; g.translate((Math.random()-.5)*7*k, (Math.random()-.5)*4*k); }
+  g.drawImage(G.bg,0,0,W,H);
+  g.strokeStyle = T.ink; g.lineWidth = 1.6; g.lineJoin = 'round';
+  G.cracks.forEach(c => { g.beginPath(); c.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.stroke(); });
+  drawFlag(g,T,G.time);
+  drawArcher(g,T,Math.max(0,G.pull));
+  const bossE = G.enemies.find(z => z.kind === 'boss' && z.words && z.state === 'walk');
+  // 集氣：畫面變暗、光環往弓箭手收縮
+  if(G.ult && G.ult.phase === 'charge'){
+    const u = G.ult, p = Math.min(1, u.t/.75);
+    g.fillStyle = `rgba(10,14,22,${.58*p})`; g.fillRect(-20,-20,W+40,H+40);
+    for(let k=0;k<3;k++){ const q = (u.t*1.8 + k/3) % 1, r = (1-q)*90 + 6;
+      g.strokeStyle = `rgba(242,196,90,${.85*q})`; g.lineWidth = 2 + 3*q; circle(g,150,95,r); g.stroke(); }
+    const rays = 10;
+    for(let k=0;k<rays;k++){ const a = k/rays*Math.PI*2 + u.t*2.5, len = 30 + 40*p;
+      g.strokeStyle = `rgba(255,243,196,${.35*p})`; g.lineWidth = 2; g.beginPath(); g.moveTo(150 + Math.cos(a)*10, 95 + Math.sin(a)*10); g.lineTo(150 + Math.cos(a)*len, 95 + Math.sin(a)*len); g.stroke(); }
+    drawArcher(g,T,Math.max(0,G.pull));
+  }
+  if(bossE && bossE.charge > 0){
+    const r = 4 + bossE.charge*3 + Math.sin(G.time*8)*1.2 + (G.chargeFx > 0 ? G.chargeFx*6 : 0) + (G.ult && G.ult.phase === 'charge' ? G.ult.t*14 : 0);
+    const gl = g.createRadialGradient(150,95,1,150,95,r*2.4); gl.addColorStop(0,'rgba(255,236,170,.95)'); gl.addColorStop(.45,'rgba(242,196,90,.6)'); gl.addColorStop(1,'rgba(242,196,90,0)');
+    g.fillStyle = gl; circle(g,150,95,r*2.4); g.fill();
+  }
+  G.stuck.forEach(s => { g.globalAlpha = Math.min(1, s.life); drawArrow(g,s.x,s.y,s.ang,T); g.globalAlpha = 1; });
+  const tgt = G.cur && G.cur.enemy;
+  [...G.enemies].sort((a,b) => b.x - a.x).forEach(e => drawEnemy(g,e,T,e === tgt && e.state === 'walk'));
+  for(const a of G.arrows){
+    const p = Math.min(1, a.t/a.dur), arc = a.arc;
+    const pos = q => [a.x0 + (a.x1-a.x0)*q, a.y0 + (a.y1-a.y0)*q - arc*Math.sin(Math.PI*q)];
+    const [x,y] = pos(p), [x2,y2] = pos(Math.min(1,p+.02)), [x0,y0] = pos(Math.max(0,p-.02));
+    a.endAng = Math.atan2(y2-y0, x2-x0);
+    drawArrow(g,x,y,a.endAng,T,a.big);
+  }
+  if(G.boulder){
+    const b = G.boulder, p = Math.min(1, b.t/b.dur);
+    const x = b.x0 + (b.x1-b.x0)*p, y = b.y0 + (b.y1-b.y0)*p - 120*Math.sin(Math.PI*p);
+    g.save(); g.translate(x,y); g.rotate(p*8);
+    g.fillStyle = T.stone; circle(g,0,0,8); g.fill(); g.strokeStyle = T.ink; g.lineWidth = 2; g.stroke();
+    g.lineWidth = 1; g.beginPath(); g.moveTo(-4,-2); g.lineTo(1,1); g.lineTo(4,-3); g.stroke();
+    g.restore();
+  }
+  // 爆炸光芒與衝擊波
+  if(G.ult && G.ult.phase === 'boom'){
+    const u = G.ult, p = u.t/.7;
+    g.save(); g.translate(u.x,u.y); g.rotate(u.t*1.2);
+    for(let k=0;k<14;k++){ const a = k/14*Math.PI*2, len = 80 + 180*p;
+      g.fillStyle = `rgba(255,236,170,${.55*(1-p)})`; g.beginPath(); g.moveTo(0,0);
+      g.lineTo(Math.cos(a-.07)*len, Math.sin(a-.07)*len); g.lineTo(Math.cos(a+.07)*len, Math.sin(a+.07)*len); g.closePath(); g.fill(); }
+    g.restore();
+    const core = g.createRadialGradient(u.x,u.y,2,u.x,u.y,70*(1-p*.5)); core.addColorStop(0,`rgba(255,255,255,${1-p})`); core.addColorStop(.4,`rgba(255,226,140,${.8*(1-p)})`); core.addColorStop(1,'rgba(242,196,90,0)');
+    g.fillStyle = core; circle(g,u.x,u.y,70); g.fill();
+  }
+  G.waves.forEach(w => { if(w.t < 0) return; const p = w.t/w.dur;
+    g.strokeStyle = `rgba(255,226,140,${1-p})`; g.lineWidth = w.w*(1-p) + 1; ell(g, w.x, w.y, w.r*p, w.r*p*.55); g.stroke(); });
+  for(const p of G.parts){
+    if(p.delay > 0) continue;
+    g.globalAlpha = Math.max(0, Math.min(1, p.life/.4)); g.fillStyle = p.col;
+    if(p.confetti){ g.save(); g.translate(p.x,p.y); g.rotate(p.rot); g.fillRect(-p.r, -p.r*.5, p.r*2, p.r); g.restore(); }
+    else { circle(g,p.x,p.y,p.r); g.fill(); }
+  }
+  g.globalAlpha = 1;
+  g.restore();
+  if(G.flash > 0){ g.fillStyle = `rgba(255,250,230,${Math.min(.75, G.flash*.75)})`; g.fillRect(0,0,W,H); }
+  if(G.banner){
+    const a = Math.min(1, G.banner.t/.3);
+    g.globalAlpha = a;
+    g.font = '900 20px "Noto Serif TC", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tw = g.measureText(G.banner.text).width + 36;
+    g.fillStyle = 'rgba(238,240,234,.94)'; g.strokeStyle = T.ink; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(W/2 + 60 - tw/2, 26, tw, 40, 6); g.fill(); g.stroke();
+    g.fillStyle = '#1c2428'; g.fillText(G.banner.text, W/2 + 60, 47);
+    g.globalAlpha = 1;
+  }
+  if(G.paused && !G.over){
+    g.fillStyle = 'rgba(12,17,20,.55)'; g.fillRect(0,0,W,H);
+    g.fillStyle = '#e9ece4'; g.font = '900 28px "Noto Serif TC", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('暫停中', W/2, H/2);
+  }
+}
+
+function loop(ts){
+  if(!G || G.dead) return;
+  const now = ts/1000, dt = Math.min(.05, G.last ? now - G.last : 0);
+  G.last = now;
+  if(!G.paused && !(G.over && G.endIn <= 0)){
+    update(dt);
+    if(G.over){ G.endIn -= dt; if(G.endIn <= 0){ const w = G.won; stopGame(); showResult(w); return; } }
+  }
+  draw();
+  G.raf = requestAnimationFrame(loop);
+}
+document.addEventListener('visibilitychange', () => { if(document.hidden && G && !G.dead && !G.over){ G.paused = true; syncPause(); } });
+
+/* ---------- 題目板 ---------- */
+function ensureQuestion(){
+  if(G.time < G.lock) return;
+  const target = G.enemies.filter(e => e.state === 'walk' && !e.doomed).sort((a,b) => a.x - b.x)[0];
+  if(!target){ G.cur = null; if(G.panel !== 'wait') renderWait(); return; }
+  if(!G.cur || G.cur.enemy !== target || G.cur.stale){
+    const q = makeQuestion(target.w, G.pool, target.lastType);
+    target.lastType = q.type;
+    G.cur = { enemy:target, q };
+    renderQ();
+  }
+}
+function renderWait(){
+  G.panel = 'wait';
+  document.getElementById('qp').innerHTML = `<div class="wait"><div><b>怪物正從樓梯走下來</b><br>一出現就會出題，答對讓勇者射箭攻擊</div></div>`;
+}
+function renderQ(){
+  G.panel = 'q';
+  const q = G.cur.q, x = q.word;
+  let p;
+  if(q.type === 'en2zh') p = `<div class="prompt w">${esc(x.w)}</div>${canSpeak ? `<button class="say" data-say="${esc(x.w)}">${IC.speaker}發音</button>` : ''}`;
+  else if(q.type === 'zh2en') p = `<div class="prompt zh">${esc(x.zh)}<span class="pos">${esc(x.pos)}</span></div>`;
+  else if(q.type === 'listen') p = `<button class="bigsay" data-say="${esc(x.w)}">${IC.speaker}再聽一次</button>`;
+  else { const m = x.ex.match(blankRe(x)); p = `<div class="prompt sent">${esc(x.ex.slice(0,m.index))}<span class="blank"></span>${esc(x.ex.slice(m.index + x.w.length))}</div><div class="trans">${zhMark(x)}</div>`; }
+  const latin = q.type !== 'en2zh';
+  document.getElementById('qp').innerHTML = `
+    <div class="qlabel">${TYPE_LABEL[q.type]}</div>
+    ${p}
+    <div class="opts">${q.labels.map((l,j) => `<button class="opt ${latin?'latin':''}" data-j="${j}"><span class="k">${j+1}</span>${esc(l)}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div>`;
+  bindSay();
+  document.querySelectorAll('#qp .opt').forEach(b => b.onclick = () => answer(+b.dataset.j));
+  if(q.type === 'listen') setTimeout(() => speak(x.w), 200);
+}
+function bindSay(){ document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say)); }
+document.addEventListener('keydown', e => {
+  if(!G || G.dead || G.over || G.paused || G.panel !== 'q') return;
+  const n = parseInt(e.key, 10); if(n >= 1 && n <= 4) answer(n-1);
+});
+
+function answer(j){
+  if(!G || !G.cur || G.over || G.paused || G.time < G.lock || G.cur.answered) return;
+  const { enemy:e, q } = G.cur, x = q.word;
+  G.cur.answered = true;
+  const ok = q.opts[j].w === q.answer;
+  const btns = document.querySelectorAll('#qp .opt');
+  btns.forEach((b,n) => { b.disabled = true; if(q.opts[n].w === q.answer) b.classList.add('ok'); });
+  const fb = document.getElementById('fb');
+  G.pull = 1;
+  if(ok){
+    const lead = e.stun > 0 ? 0 : G.cfg.speed*e.spd*.45;
+    let left = e.hp - 1, more = '';
+    if(e.kind === 'boss'){
+      e.charge++; left = BOSS_WORDS - e.charge;
+      G.right++; G.streak++;
+      if(left > 0){                                 // 還沒蓄滿：不射箭，換魔王身上的下一個字
+        e.w = e.words[e.charge]; e.flash = .12; G.chargeFx = 1; sfx('charge', e.charge);
+        for(let k=0;k<14;k++){ const a = Math.random()*Math.PI*2, r = 40 + Math.random()*30;   // 金色光點往弓箭手聚集
+          G.parts.push({ x:150 + Math.cos(a)*r, y:95 + Math.sin(a)*r, vx:-Math.cos(a)*r*2.2, vy:-Math.sin(a)*r*2.2, life:.45, r:1.5 + Math.random()*1.5, col:'#f2c45a', nograv:true }); }
+        more = `<br><span class="good">蓄力 ${e.charge}／${BOSS_WORDS}，再答對 ${left} 題就能發動攻擊</span>`;
+      }else{                                        // 蓄滿：射出金色巨箭
+        e.doomed = true; G.chargeFx = 1;
+        G.ult = { phase:'charge', t:0, e };           // 集氣 0.75 秒後才發射（見 update）
+        G.freezeUntil = G.time + 1.4;                  // 演出期間敵人停住
+        G.banner = { text:'蓄力完成　必殺一擊', t:1.2 };
+        sfx('ultCharge');
+        more = `<br><span class="good">蓄力完成，發動攻擊</span>`;
+      }
+    }else{
+      e.doomed = true;
+      G.arrows.push({ x0:142, y0:96, x1:e.x - lead, y1:GROUND - 14*e.scale, t:0, dur:.45, arc:34, hit:true, e });
+      G.right++; G.streak++; sfx('shoot');
+      if(e.words){ e.idx = (e.idx || 0) + 1; if(e.idx < e.words.length) e.w = e.words[e.idx]; }   // 換身上的下一個字
+      if(left > 0) more = e.kind === 'shield' ? '<br><span class="good">盾牌碎了，再答對下一個字就能打倒牠</span>' : `<br><span class="good">${KINDS[e.kind].name}還要再答對 ${left} 次</span>`;
+    }
+    if(S.wrong[x.w]){ S.wrong[x.w]--; if(S.wrong[x.w] <= 0) delete S.wrong[x.w]; }
+    fb.innerHTML = `<span class="good">${e.kind === 'boss' && left > 0 ? '答對' : '命中'}</span>　<b>${esc(x.w)}</b> <span class="ipa">[${esc(x.ipa)}]</span>　${esc(x.pos)} ${esc(x.zh)}${more}`;
+    G.lock = G.time + (left > 0 ? 1.1 : e.kind === 'boss' ? 1.6 : .8);
+    if(left > 0) G.cur.stale = true;
+    if(G.streak % COMBO === 0 && !(e.kind === 'boss' && left <= 0)){   // 大招時不觸發連擊，免得蓋掉大招字幕
+      const ws = G.enemies.filter(z => z.state === 'walk' && z !== e);
+      if(ws.length){
+        const mid = ws.reduce((s,z) => s + z.x, 0) / ws.length;
+        G.boulder = { x0:70, y0:60, x1:mid, y1:GROUND, t:0, dur:.85 }; sfx('boulder');
+        G.banner = { text:`連擊 ${G.streak}　落石擊退`, t:1.6 };
+      }else { G.banner = { text:`連擊 ${G.streak}`, t:1.2 }; sfx('combo'); }
+    }
+  }else{
+    btns[j].classList.add('no'); sfx('shoot');
+    G.arrows.push({ x0:142, y0:96, x1:e.x + 26 + Math.random()*30, y1:GROUND+6, t:0, dur:.5, arc:30, hit:false, e });
+    e.x = Math.max(STOP_X, e.x - 24);
+    G.streak = 0;
+    G.missed.add(x.w); S.wrong[x.w] = (S.wrong[x.w] || 0) + 1;
+    fb.innerHTML = `<span class="bad">射偏了</span>　正確答案是 <b>${esc(x.w)}</b> <span class="ipa">[${esc(x.ipa)}]</span>　${esc(x.pos)} ${esc(x.zh)}<br><span class="trans latin" style="font-size:16px">${esc(x.ex)}</span><br><span class="trans">${zhMark(x)}</span>`;
+    G.lock = G.time + 2.2; G.slowUntil = G.lock;
+    G.cur.stale = true;
+  }
+  save(); hud();
+  if(q.type !== 'listen') speak(x.w);
+}
+
+function finish(won){
+  sfx(won ? 'win' : 'lose');
+  G.over = true; G.won = won; G.endIn = G.bigWin && won ? 2.6 : 1.3; G.cur = null;
+  const total = G.cfg.words.length, acc = total ? (total - G.cfg.words.filter(x => G.missed.has(x.w)).length) / total : 0;
+  if(!won) G.banner = { text:'勇者倒下了', t:1.3 };
+  else if(acc < PASS) G.banner = { text:`答對率 ${pct(acc)}　未達 80%`, t:1.6 };
+  else G.banner = G.bigWin ? { text:'打倒魔王　登上塔頂', t:2.6 } : { text:'樓梯打開了', t:1.3 };
+}
+
+
+/* ---------- 畫面：首頁（四座塔） ---------- */
+const TOWER_MONS = [[{x:.62,horn:0,c:0,s:1},{x:.8,horn:2,c:1,s:.95}], [{x:.66,horn:1,c:1,s:.9},{x:.84,horn:1,c:2,s:.85}], [{x:.62,horn:2,c:2,s:1.1},{x:.82,horn:0,c:0,s:1}], [{x:.7,horn:1,c:0,s:1.2}]];
+function showMap(){
+  stopGame();
+  const wrongN = Object.keys(S.wrong).length;
+  $app.innerHTML = `
+    <header class="brand">
+      <div><span class="en">GEPT Word Tower</span><h1>英檢登塔挑戰</h1></div>
+      <p>答對單字打倒怪物，一層一層爬上塔頂</p>
+    </header>
+    <div class="trial">試玩版：目前開放初級塔，單字為暫定，正式版會換成老師提供的英檢字表。</div>
+    <div class="stages">
+      ${TOWERS.map((t,i) => {
+        const fl = floorsOf(t), n = clearedN(t), open = towerOpen(i) && fl.length, done = towerDone(t);
+        const status = !fl.length ? (towerOpen(i) ? '正式版開放' : `${TOWERS[i-1].name}塔全部破關後開放`) : !towerOpen(i) ? `${TOWERS[i-1].name}塔全部破關後開放` : done ? '整座塔全部破關' : `目前在 ${n+1}F`;
+        return `<article class="stage ${open ? '' : 'locked'}">
+          <canvas data-tw="${i}" aria-hidden="true"></canvas>
+          <div class="body">
+            <div class="head"><span class="no">TOWER ${i+1}</span><h2>${esc(t.name)}塔</h2><span class="pill">${esc(t.en)}</span></div>
+            ${fl.length ? `<div class="bar"><i style="width:${n/fl.length*100}%"></i></div>` : ''}
+            <div class="meta"><span>${open ? '' : IC.lock}${esc(status)}</span>${fl.length ? `<span class="num" style="color:var(--ink)">${n} / ${fl.length} 層</span>` : ''}</div>
+            ${open ? `<button class="btn ${done ? 'alt' : 'gold'}" data-tower="${i}">${IC.sword}${done ? '回到塔內' : n ? `繼續挑戰 ${n+1}F` : '進入塔內'}</button>` : ''}
+          </div>
+        </article>`; }).join('')}
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn quiet" id="toCard">進度卡</button>
+      <button class="btn quiet" id="toWrong">錯題本（${wrongN}）</button>
+      <button class="btn quiet" id="toHelp">玩法說明</button>
+      <button class="btn quiet" id="toInfo">相關資訊</button>
+    </div>`;
+  document.querySelectorAll('[data-tw]').forEach(cv => { const i = +cv.dataset.tw;
+    paintStill(cv, TOWERS[i].theme, { enemies: TOWER_MONS[i].map(o => Object.assign({}, o, { x:o.x*W, kind: i === 3 ? 'boss' : i === 2 ? 'shield' : i === 1 ? 'runner' : 'grunt' })) }); });
+  document.querySelectorAll('[data-tower]').forEach(b => b.onclick = () => showTower(+b.dataset.tower));
+  document.getElementById('toCard').onclick = showCard;
+  document.getElementById('toWrong').onclick = showWrong;
+  document.getElementById('toHelp').onclick = showHelp;
+  document.getElementById('toInfo').onclick = showInfo;
+  scrollTo(0,0);
+}
+
+/* ---------- 畫面：塔內樓層（由上往下排，越上面越難） ---------- */
+function showTower(i){
+  stopGame();
+  const t = TOWERS[i], fl = floorsOf(t), n = clearedN(t);
+  $app.innerHTML = `${topbar(`${t.name}塔`)}
+    <p class="lead">從 1F 開始往上爬。每一層答對率達到 <b>80%</b>，樓梯才會打開；${fl.length}F 是塔頂魔王。</p>
+    <div class="floors">${fl.slice().reverse().map(st => {
+      const open = stageOpen(st), ok = passed(st), cur = open && !ok, b = S.best[st.id];
+      return `<div class="fl ${open ? '' : 'locked'} ${cur ? 'cur' : ''} ${st.top ? 'top' : ''}">
+        <span class="fno">${st.floor}F</span>
+        <div class="finfo"><b>${st.top ? '塔頂魔王' : esc(st.unit.zh)}</b><span class="tag t${st.tier}">${TIER_NAME[st.tier]}</span>
+          <div class="fsub">${st.top ? `從整座塔隨機抽 ${st.n} 個字` : `${st.words.length} 個單字`}${b !== undefined ? `　最佳 <b class="${ok ? 'okc' : ''}">${pct(b)}</b>` : ''}${ok ? '　✓' : ''}</div></div>
+        ${open ? `<div class="fbtn">${st.top ? '' : `<button class="btn alt sm" data-learn="${STAGES.indexOf(st)}" aria-label="預習 ${st.floor}F">${IC.book}</button>`}<button class="btn sm ${cur ? 'gold' : ''}" data-play="${STAGES.indexOf(st)}">${IC.sword}${ok ? '再挑戰' : '挑戰'}</button></div>`
+               : `<span class="lockline">${IC.lock}</span>`}
+      </div>`; }).join('')}</div>`;
+  document.querySelectorAll('[data-learn]').forEach(b => b.onclick = () => showLearn(+b.dataset.learn));
+  document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => playStage(+b.dataset.play));
+  const c = document.querySelector('.fl.cur'); if(c && n > 2) setTimeout(() => c.scrollIntoView({ block:'center' }), 0); else scrollTo(0,0);
+}
+function playStage(i){
+  const st = STAGES[i];
+  const words = st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words;
+  const pool = st.tower.floors.flatMap(f => f.words);
+  startGame({ title:st.title, theme:st.theme, words, pool, speed:st.speed, every:st.every, stage:i, tier:st.tier, boss:!!st.boss });
+}
+
+function topbar(title, back = showMap){
+  setTimeout(() => { const b = document.getElementById('back'); if(b) b.onclick = back; });
+  return `<div class="topbar"><button class="tbtn" id="back">${IC.back}返回</button><b>${esc(title)}</b><span style="width:72px"></span></div>`;
+}
+function wordRow(x, extra=''){
+  return `<div class="word">
+    <div style="min-width:0">
+      <div><span class="en">${esc(x.w)}</span> <span class="ipa">[${esc(x.ipa)}]</span><span class="pos">${esc(x.pos)}</span>　<span class="zh">${esc(x.zh)}</span>${extra}</div>
+      <div class="ex">${esc(x.ex)}</div><div class="exz">${zhMark(x)}</div>
+    </div>
+    ${canSpeak ? `<button class="say" data-say="${esc(x.w)}" aria-label="播放 ${esc(x.w)} 的發音">${IC.speaker}</button>` : ''}
+  </div>`;
+}
+
+/* ---------- 畫面：預習 ---------- */
+function showLearn(i){
+  const st = STAGES[i], ti = TOWERS.indexOf(st.tower);
+  $app.innerHTML = `${topbar(`${st.tower.name}塔　${st.floor}F　${st.unit.zh}`, () => showTower(ti))}
+    <p class="lead">這一層有 ${st.words.length} 個字，每隻怪物帶一個。先把字記熟再上樓。</p>
+    <div class="sheet">${st.words.map(x => wordRow(x)).join('')}</div>
+    <button class="btn full gold" id="go">${IC.sword}挑戰 ${st.floor}F</button>`;
+  document.getElementById('go').onclick = () => playStage(i);
+  bindSay(); scrollTo(0,0);
+}
+
+/* ---------- 畫面：結果 ---------- */
+function showResult(won){
+  const cfg = G ? G.cfg : null; if(!cfg) return showMap();
+  const isStage = cfg.stage !== undefined, st = isStage ? STAGES[cfg.stage] : null;
+  const total = cfg.words.length, wrong = cfg.words.filter(x => G.missed.has(x.w)).length, acc = total ? (total - wrong)/total : 0;
+  const ok = won && acc >= PASS;
+  let note = '', next = null, ti = -1;
+  if(st){
+    ti = TOWERS.indexOf(st.tower);
+    S.plays[st.id] = (S.plays[st.id] || 0) + 1;
+    const prev = S.best[st.id];
+    if(won && (prev === undefined || acc > prev)){ S.best[st.id] = acc; if(prev !== undefined && ok) note = '刷新最佳紀錄'; }
+    if(!won && prev === undefined) S.best[st.id] = acc;
+    save();
+    const fl = floorsOf(st.tower);
+    if(ok && st.floor < fl.length) next = fl[st.floor];
+    if(ok && st.top){ const nt = TOWERS[ti+1]; note = nt ? (nt.floors.length ? `整座${st.tower.name}塔全部破關，${nt.name}塔開放了！` : `整座${st.tower.name}塔全部破關！${nt.name}塔會在正式版開放`) : '四座塔全部破關，恭喜成為英檢單字王！'; }
+  }
+  const title = ok ? (st && st.top ? '打倒魔王，登上塔頂！' : st ? `突破 ${st.floor}F！` : '特訓完成') : won ? '答對率還差一點' : '勇者倒下了';
+  const sub = !st ? '' : ok ? (next ? `樓梯打開了，可以前往 ${next.floor}F` : '') : `答對率要到 80% 才能上樓，再挑戰一次吧`;
+  const missed = [...G.missed].map(findWord).filter(Boolean);
+  $app.innerHTML = `
+    <section class="result">
+      <canvas id="still" aria-hidden="true"></canvas>
+      <div class="body">
+        <h2>${title}</h2>
+        <div class="acc ${ok ? 'okc' : 'noc'}">${pct(acc)}</div>
+        <div class="trans">本層答對率　答對 ${total - wrong}／${total} 個字</div>
+        <div class="bar big"><i style="width:${acc*100}%;background:${ok ? 'var(--moss)' : 'var(--brick)'}"></i><span class="line" style="left:${PASS*100}%"></span></div>
+        <div class="trans" style="text-align:right;margin-top:2px">過關線 80%</div>
+        ${sub ? `<p style="margin:8px 0 0;font-weight:700">${sub}</p>` : ''}
+        ${note ? `<p style="margin:6px 0 0;color:var(--moss);font-weight:700">${esc(note)}</p>` : ''}
+        <div class="stats">
+          <div><div class="n">${G.killed}</div><div class="l">打倒怪物</div></div>
+          <div><div class="n">${G.breached}</div><div class="l">衝到勇者面前</div></div>
+          <div><div class="n">${G.right}</div><div class="l">答對題數</div></div>
+        </div>
+      </div>
+    </section>
+    ${missed.length ? `<div class="sheet"><h3>這一場要再複習的字</h3>${missed.map(x => wordRow(x)).join('')}</div>` : ''}
+    <div class="row">
+      <button class="btn alt" id="again">再挑戰一次</button>
+      ${next ? `<button class="btn gold" id="next">前往 ${next.floor}F</button>` : `<button class="btn" id="map">${st ? '回到塔內' : '回到首頁'}</button>`}
+    </div>`;
+  paintStill(document.getElementById('still'), cfg.theme, { enemies: won ? [] : [{x:200,horn:0,c:0,s:1},{x:240,horn:1,c:1,s:.95}] });
+  bindSay();
+  document.getElementById('again').onclick = () => st ? playStage(cfg.stage) : startGame(Object.assign({}, cfg, { speed:cfg.speed/PATH_K }));
+  const n = document.getElementById('next'); if(n) n.onclick = () => playStage(STAGES.indexOf(next));
+  const m = document.getElementById('map'); if(m) m.onclick = () => st ? showTower(ti) : showMap();
+  scrollTo(0,0);
+}
+
+/* ---------- 畫面：錯題本 ---------- */
+function showWrong(){
+  const list = Object.entries(S.wrong).sort((a,b) => b[1]-a[1]).map(([w,n]) => [findWord(w), n]).filter(([x]) => x);
+  $app.innerHTML = `${topbar('錯題本')}
+    ${list.length
+      ? `<p class="lead">答錯或讓怪物衝到面前的字會記在這裡。之後答對一次，次數就減 1，減到 0 就會移出錯題本。</p>
+         <div class="sheet">${list.map(([x,n]) => wordRow(x, `<span class="cnt">錯 ${n} 次</span>`)).join('')}</div>
+         <button class="btn full" id="drill">${IC.sword}錯題特訓（${Math.min(list.length,10)} 隻怪物）</button>`
+      : `<div class="sheet" style="padding:24px 16px;text-align:center">目前沒有錯題。</div>`}`;
+  bindSay();
+  const d = document.getElementById('drill');
+  if(d) d.onclick = () => {
+    const words = list.slice(0,10).map(([x]) => x);
+    startGame({ title:'錯題特訓', theme:words[0].area || 'tw1', words, pool:allWords, speed:22, every:9 });
+  };
+  scrollTo(0,0);
+}
+
+/* ---------- 畫面：進度卡（學生可截圖給老師） ---------- */
+function showCard(){
+  const played = STAGES.filter(st => S.best[st.id] !== undefined);
+  const learned = STAGES.filter(st => !st.top && passed(st)).reduce((s,st) => s + st.words.length, 0);
+  const avg = played.length ? played.reduce((s,st) => s + S.best[st.id], 0) / played.length : 0;
+  const tries = Object.values(S.plays).reduce((s,n) => s + n, 0);
+  const cur = TOWERS.findIndex((t,i) => towerOpen(i) && t.floors.length && !towerDone(t));
+  const d = new Date();
+  $app.innerHTML = `${topbar('進度卡')}
+    <p class="lead">把這張卡截圖傳給老師，老師就知道你爬到哪裡了。</p>
+    <div class="card">
+      <div class="chead"><div><span class="en">GEPT Word Tower</span><b>英檢登塔挑戰　進度卡</b></div><span class="num">${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</span></div>
+      <div class="cnow">${cur >= 0 ? `目前在 <b>${TOWERS[cur].name}塔 ${clearedN(TOWERS[cur])+1}F</b>` : TOWERS.every(towerDone) ? '<b>四座塔全部破關</b>' : '<b>初級塔全部破關</b>'}</div>
+      ${TOWERS.map((t,i) => { const fl = floorsOf(t), n = clearedN(t);
+        return `<div class="crow"><span class="cn">${esc(t.name)}塔</span><div class="bar"><i style="width:${fl.length ? n/fl.length*100 : 0}%"></i></div><span class="num">${fl.length ? `${n} / ${fl.length}` : '—'}</span></div>`; }).join('')}
+      <div class="stats">
+        <div><div class="n">${learned}</div><div class="l">已學會單字</div></div>
+        <div><div class="n">${played.length ? pct(avg) : '—'}</div><div class="l">平均答對率</div></div>
+        <div><div class="n">${tries}</div><div class="l">挑戰次數</div></div>
+      </div>
+    </div>`;
+  scrollTo(0,0);
+}
+
+const INFO_LINKS = [
+  { title:'多元入學私中 LINE 群清單', url:'https://linktr.ee/privateschooleducation', color:'#06c755',
+    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>' },
+  { title:'廖柏州老師臉書粉專', url:'https://www.facebook.com/rexliaoenglish', color:'#1877f2',
+    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>' },
+  { title:'衛曉明多元入學', url:'https://www.facebook.com/share/g/1J9mr4LRLL/', color:'#1877f2',
+    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>' },
+  { title:'郝強數學烏日明道專門校', url:'https://www.facebook.com/MingDaoHCMath', color:'#1877f2',
+    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>' },
+  { title:'郝強數學 數學好強', url:'https://www.facebook.com/TaichungHCMath', color:'#1877f2',
+    icon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>' },
+];
+function showInfo(){
+  $app.innerHTML = `${topbar('相關資訊')}
+    <div class="links">${INFO_LINKS.map(l => `<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="ico" style="background:${l.color}">${l.icon}</span>
+      <span style="min-width:0"><span class="t">${esc(l.title)}</span><br><span class="d">${esc(l.url.replace(/^https:\/\/(www\.)?/, ''))}</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>`).join('')}</div>`;
+  scrollTo(0,0);
+}
+
+function fillVoices(sel){
+  const vs = englishVoices(), cur = pickVoice();
+  sel.innerHTML = vs.length
+    ? vs.map(v => `<option value="${esc(v.name)}" ${cur && v.name === cur.name ? 'selected' : ''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')
+    : '<option>這台裝置沒有英文發音</option>';
+}
+
+
+/* ---------- 畫面：說明 ---------- */
+function showHelp(){
+  $app.innerHTML = `${topbar('玩法說明')}
+    <div class="sheet help">
+      <p>四座塔對應英檢<b>初級、中級、中高級、高級</b>。<b>整座塔全部破關，才會開放下一座塔</b>。</p>
+      <p>每座塔從 1F 開始往上爬。怪物從樓梯走下來，每隻怪物身上帶著一個單字，最前面那隻腳下會出現<b>金色圈</b>，題目就是牠的單字。答對，勇者就射箭打倒牠；答錯，箭會射偏，還會顯示正確答案。</p>
+      <p>這一層打完後計算<b>答對率</b>，達到 <b>80%</b> 樓梯才會打開，可以前往下一層。沒到 80% 就再挑戰一次，可以先按 ${IC.book.replace('<svg','<svg style="width:16px;height:16px;vertical-align:-3px"')} 預習這一層的字。</p>
+      <p>連續答對 ${COMBO} 題會觸發<b>落石</b>，把所有怪物往後擊退並暈眩一下。怪物衝到勇者面前會扣生命，勇者有 ${MAX_HP} 點生命，全部用完就失敗。</p>
+      <p>越往上怪物越強：<span class="tag t0">入門</span>1–3F 只有墨角兵，<span class="tag t1">進階</span>4–6F 加入疾行鬼，<span class="tag t2">挑戰</span>7–9F 再加入盾甲兵，<span class="tag t3">魔王</span>塔頂從整座塔隨機抽 ${TOP.n} 個字，最後由塔頂魔王登場。</p>
+      <p><b>塔頂魔王</b>身上帶著 3 個單字，頭上有 3 個金色格子。每答對 1 題，勇者就蓄力一格；3 題都答對，才能射出金色巨箭打倒魔王。</p>
+      <p>題型有三種：看英文選中文、看中文選英文、例句填空。用電腦玩可以按鍵盤 1～4 作答。進度會自動存在這台裝置，下次打開會接著玩；首頁的<b>進度卡</b>可以截圖給老師看。</p>
+    </div>
+    <h3 class="lead" style="font-family:var(--display);font-weight:900;color:var(--onDark);font-size:18px;letter-spacing:.08em;margin:6px 0 10px">怪物圖鑑</h3>
+    <div class="bestiary">${Object.entries(KINDS).map(([k,K]) => `<div class="beast"><canvas data-kind="${k}" aria-hidden="true"></canvas><div><b>${K.name}</b><p>${K.desc}</p></div></div>`).join('')}</div>
+    ${canSpeak ? `<h3 class="lead" style="font-family:var(--display);font-weight:900;color:var(--onDark);font-size:18px;letter-spacing:.08em;margin:6px 0 10px">發音設定</h3>
+    <div class="sheet" style="padding:14px 16px;margin-bottom:14px">
+      <p style="margin:0 0 10px;font-size:15px">會自動選擇最自然的英文聲音。如果這台裝置的發音聽起來怪怪的，可以在這裡換一個，再按試聽確認。</p>
+      <div class="row" style="align-items:center">
+        <select id="voiceSel" aria-label="選擇發音聲音" style="flex:1 1 200px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;padding:0 10px"></select>
+        <button class="btn alt sm" id="voiceTry">${IC.speaker}試聽</button>
+      </div>
+    </div>` : ''}
+    <button class="btn quiet full" id="reset">清除這台裝置的進度</button>`;
+  const sel = document.getElementById('voiceSel');
+  if(sel){
+    fillVoices(sel);
+    sel.onchange = () => { S.voice = sel.value; save(); voice = null; speak('I enjoy reading English books.'); };
+    document.getElementById('voiceTry').onclick = () => speak('I enjoy reading English books.');
+  }
+  document.querySelectorAll('[data-kind]').forEach(cv => paintKind(cv, cv.dataset.kind));
+  document.getElementById('reset').onclick = () => ask('確定要清除所有闖關進度和錯題紀錄嗎？', () => { S.best = {}; S.plays = {}; S.wrong = {}; S.seen = {}; save(); showMap(); });
+  scrollTo(0,0);
+}
+
+if(canSpeak) speechSynthesis.onvoiceschanged = () => { voice = null; const sel = document.getElementById('voiceSel'); if(sel) fillVoices(sel); };
+showMap();
+</script>
+</body>
+</html>
