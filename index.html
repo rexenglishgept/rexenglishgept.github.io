@@ -188,6 +188,26 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .modal .box{background:var(--panel);color:var(--ink);border-radius:10px;padding:18px;max-width:360px;width:100%}
 .modal p{margin:0 0 14px;font-weight:700}
 @media (max-width:420px){ .prompt.w{font-size:32px} .opt.latin{font-size:20px} .brand h1{font-size:30px} }
+.recruit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-2px 0 12px}
+.rbtn{display:grid;gap:0;padding:8px 4px;border-radius:9px;background:var(--steel);color:var(--onDark);box-shadow:inset 0 -3px 0 var(--steelD);min-height:54px}
+.rbtn b{font-family:var(--display);font-size:17px;letter-spacing:.06em}
+.rbtn span{font-size:13px;color:#f2d58a;font-weight:700}
+.rbtn:disabled{background:#3a474f;color:var(--onDarkMuted);box-shadow:none;cursor:default}
+.rbtn:disabled span{color:var(--onDarkMuted)}
+.pts{color:#f2c45a!important;font-size:18px}
+.tip{background:var(--page2);border-left:3px solid var(--ochre);border-radius:8px;padding:8px 12px;margin:-4px 0 10px;font-size:14.5px;color:var(--onDark);min-height:40px;display:flex;align-items:center}
+.tip b{color:#f2d58a}
+.tip.warn{border-left-color:#d9534a;background:#4a2f30;animation:tipPulse .9s ease-in-out infinite alternate}
+@keyframes tipPulse{from{background:#4a2f30}to{background:#5e3436}}
+.rbtn.ready{animation:ready 1.1s ease-in-out infinite}
+@keyframes ready{0%,100%{box-shadow:inset 0 -3px 0 var(--steelD),0 0 0 0 rgba(242,196,90,0)}50%{box-shadow:inset 0 -3px 0 var(--steelD),0 0 0 3px rgba(242,196,90,.75)}}
+@media (prefers-reduced-motion:reduce){.tip.warn,.rbtn.ready{animation:none}}
+.lvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.lvtab{padding:8px 4px;border-radius:9px;background:var(--page2);color:var(--onDarkMuted);font-family:var(--display);font-weight:900;font-size:16px;letter-spacing:.06em;display:grid;gap:2px;border:1px solid #ffffff1a}
+.lvtab small{font-family:var(--sans,inherit);font-weight:500;font-size:12px;letter-spacing:0}
+.lvtab.on{background:var(--ochre);color:#1c2428;border-color:transparent}
+.lvpow .st{color:#c9932e;letter-spacing:.1em}.lvpow .st.bad{color:#c0504a}
+
 /* 登塔 */
 .brand .sub2{display:block;font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.3em;color:var(--ochre);margin-top:6px}
 @media (max-width:420px){ .brand h1{font-size:26px!important;letter-spacing:.06em} }
@@ -358,6 +378,47 @@ const TOWERS = [
   { id:'t4', name:'高級', en:'Advanced', theme:'tw4', floors:[] },
 ];
 
+/* 英雄小隊試玩關（中級／中高級／高級各一組，暫定單字，正式版換成老師字表） */
+const SQUAD_WORDS = {
+  t2: [
+    {w:"environment", ipa:"ɪnˈvaɪrənmənt", pos:"n.", zh:"環境", ex:"We should protect the environment for our children.", exZh:"我們應該為了下一代保護環境。"},
+    {w:"opinion", ipa:"əˈpɪnjən", pos:"n.", zh:"意見；看法", ex:"In my opinion, the movie was too long.", exZh:"依我的看法，這部電影太長了。"},
+    {w:"traffic", ipa:"ˈtræfɪk", pos:"n.", zh:"交通", ex:"The traffic is very heavy in the morning.", exZh:"早上的交通非常擁擠。"},
+    {w:"schedule", ipa:"ˈskɛdʒʊl", pos:"n.", zh:"時間表；行程", ex:"My schedule is full this week.", exZh:"我這週的行程排滿了。"},
+    {w:"journey", ipa:"ˈdʒɝnɪ", pos:"n.", zh:"旅程", ex:"The journey to the mountain took five hours.", exZh:"到山上的旅程花了五個小時。"},
+    {w:"recently", ipa:"ˈrisntlɪ", pos:"adv.", zh:"最近", ex:"I have been very busy recently.", exZh:"我最近非常忙。"},
+    {w:"compare", ipa:"kəmˈpɛr", pos:"v.", zh:"比較", ex:"Don't compare yourself with other people.", exZh:"不要拿自己和別人比較。"},
+    {w:"improve", ipa:"ɪmˈpruv", pos:"v.", zh:"改善；進步", ex:"Reading every day can improve your English.", exZh:"每天閱讀可以讓你的英文進步。"},
+    {w:"polite", ipa:"pəˈlaɪt", pos:"adj.", zh:"有禮貌的", ex:"It is polite to say thank you.", exZh:"說謝謝是有禮貌的。"},
+    {w:"convenient", ipa:"kənˈvinjənt", pos:"adj.", zh:"方便的", ex:"The MRT is a convenient way to travel.", exZh:"捷運是很方便的交通方式。"},
+  ],
+  t3: [
+    {w:"contribute", ipa:"kənˈtrɪbjut", pos:"v.", zh:"貢獻；捐助", ex:"Everyone can contribute ideas to the project.", exZh:"每個人都可以為這個計畫貢獻想法。"},
+    {w:"efficient", ipa:"ɪˈfɪʃənt", pos:"adj.", zh:"有效率的", ex:"This new machine is more efficient than the old one.", exZh:"這台新機器比舊的更有效率。"},
+    {w:"frequently", ipa:"ˈfrikwəntlɪ", pos:"adv.", zh:"經常地", ex:"She frequently travels abroad for work.", exZh:"她經常因為工作出國。"},
+    {w:"considerable", ipa:"kənˈsɪdərəbl", pos:"adj.", zh:"相當大的", ex:"The storm caused considerable damage to the town.", exZh:"暴風雨對小鎮造成相當大的損害。"},
+    {w:"perspective", ipa:"pɚˈspɛktɪv", pos:"n.", zh:"觀點；角度", ex:"Try to see the problem from a different perspective.", exZh:"試著從不同的角度看這個問題。"},
+    {w:"emphasize", ipa:"ˈɛmfəˌsaɪz", pos:"v.", zh:"強調", ex:"The teacher likes to emphasize the importance of practice.", exZh:"老師喜歡強調練習的重要。"},
+    {w:"reluctant", ipa:"rɪˈlʌktənt", pos:"adj.", zh:"不情願的", ex:"He was reluctant to tell us the truth.", exZh:"他不情願告訴我們真相。"},
+    {w:"investigate", ipa:"ɪnˈvɛstəˌget", pos:"v.", zh:"調查", ex:"The police will investigate the accident.", exZh:"警方會調查這起意外。"},
+    {w:"inevitable", ipa:"ɪnˈɛvətəbl", pos:"adj.", zh:"不可避免的", ex:"Change is inevitable in life.", exZh:"改變在人生中是不可避免的。"},
+    {w:"sufficient", ipa:"səˈfɪʃənt", pos:"adj.", zh:"足夠的", ex:"We have sufficient food for the trip.", exZh:"我們有足夠的食物可以去旅行。"},
+  ],
+  t4: [
+    {w:"ambiguous", ipa:"æmˈbɪgjʊəs", pos:"adj.", zh:"模稜兩可的", ex:"His answer was ambiguous, so nobody understood it.", exZh:"他的回答模稜兩可，所以沒有人聽懂。"},
+    {w:"meticulous", ipa:"məˈtɪkjələs", pos:"adj.", zh:"一絲不苟的", ex:"She is meticulous about every detail of her work.", exZh:"她對工作的每個細節都一絲不苟。"},
+    {w:"alleviate", ipa:"əˈlivɪˌet", pos:"v.", zh:"減輕；緩和", ex:"This medicine can alleviate the pain.", exZh:"這種藥可以減輕疼痛。"},
+    {w:"unprecedented", ipa:"ʌnˈprɛsəˌdɛntɪd", pos:"adj.", zh:"前所未有的", ex:"The city faced an unprecedented heat wave.", exZh:"這座城市遇到了前所未有的熱浪。"},
+    {w:"scrutinize", ipa:"ˈskrutnˌaɪz", pos:"v.", zh:"仔細檢查", ex:"The editor will scrutinize every page before printing.", exZh:"編輯在印刷前會仔細檢查每一頁。"},
+    {w:"resilient", ipa:"rɪˈzɪlɪənt", pos:"adj.", zh:"有韌性的；能快速恢復的", ex:"Children are often more resilient than adults think.", exZh:"孩子常常比大人想的更有韌性。"},
+    {w:"pragmatic", ipa:"prægˈmætɪk", pos:"adj.", zh:"務實的", ex:"We need a pragmatic solution to this problem.", exZh:"我們需要一個務實的方法來解決這個問題。"},
+    {w:"eloquent", ipa:"ˈɛləkwənt", pos:"adj.", zh:"口才好的；有說服力的", ex:"The eloquent speaker moved the whole audience.", exZh:"這位口才好的講者打動了全場觀眾。"},
+    {w:"exacerbate", ipa:"ɪgˈzæsɚˌbet", pos:"v.", zh:"使惡化", ex:"Stress can exacerbate health problems.", exZh:"壓力會使健康問題惡化。"},
+    {w:"ubiquitous", ipa:"juˈbɪkwətəs", pos:"adj.", zh:"無所不在的", ex:"Smartphones have become ubiquitous in modern life.", exZh:"智慧型手機在現代生活中已經無所不在。"},
+  ],
+};
+Object.entries(SQUAD_WORDS).forEach(([k,a]) => a.forEach(x => { x.area = 'tw' + k[1]; }));
+
 const PASS = 0.8;                                 // 本層答對率要到 80% 才能上樓
 const SPEED = 24, EVERY = 8.5;                    // 一般樓層：怪物速度、幾秒出一隻
 const TOP = { n:15, speed:28, every:7.5 };        // 塔頂魔王層：從整座塔隨機抽 n 個字
@@ -423,7 +484,7 @@ const $app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const pick = (a,n) => shuffle(a).slice(0,n);
-const allWords = TOWERS.flatMap(t => t.floors.flatMap(f => f.words));
+const allWords = TOWERS.flatMap(t => t.floors.flatMap(f => f.words)).concat(Object.values(SQUAD_WORDS).flat());
 const findWord = w => allWords.find(x => x.w === w);
 const pct = v => Math.round(v*100) + '%';
 
@@ -1238,6 +1299,11 @@ function drawHero(g,T,h,t){
   const fl = Math.sin(t*3.4)*1.5 + (walk ? Math.sin(wk)*2 : 0);
   g.save();
   g.fillStyle = 'rgba(0,0,0,.25)'; ell(g, x, GROUND + 8 + (h.y || 0), 14*s, 3.5); g.fill();
+  if(h.glow && !(h.fall > 0)){                                    // 高級英雄：身後的光環
+    const gr = g.createRadialGradient(x, y - 20*s, 2, x, y - 20*s, 36*s);
+    gr.addColorStop(0, h.glow); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.globalAlpha = .55 + Math.sin(t*4)*.15; g.fillStyle = gr; circle(g, x, y - 20*s, 36*s); g.fill(); g.globalAlpha = 1;
+  }
   g.translate(x, y);
   if(h.fall > 0) g.rotate(-h.fall*1.3);
   g.scale(s, s);
@@ -1279,12 +1345,17 @@ function drawHero(g,T,h,t){
     g.beginPath(); g.moveTo(-Wd*.6,-H*.98); g.quadraticCurveTo(-Wd*1.3,-H*1.12,-Wd*1.55-fl*.5,-H*.96); g.quadraticCurveTo(-Wd*1.1,-H*.92,-Wd*.9,-H*.86); g.closePath(); g.fill(); g.stroke();
   }else{
     g.beginPath(); g.arc(0,-H*.8, Wd*.94, Math.PI*1.04, Math.PI*1.96); g.closePath();
-    g.fillStyle = '#9aa4a9'; g.fill(); g.stroke();
+    g.fillStyle = h.helm || '#9aa4a9'; g.fill(); g.stroke();
     g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.arc(0,-H*.8, Wd*.72, Math.PI*1.22, Math.PI*1.45); g.lineTo(0,-H*.8); g.closePath(); g.fill();
-    g.fillStyle = '#727d82'; g.fillRect(-Wd*.98,-H*.84,Wd*1.96,H*.075); g.strokeRect(-Wd*.98,-H*.84,Wd*1.96,H*.075);
+    g.fillStyle = h.band || '#727d82'; g.fillRect(-Wd*.98,-H*.84,Wd*1.96,H*.075); g.strokeRect(-Wd*.98,-H*.84,Wd*1.96,H*.075);
+    if(h.wings){                                                   // 高級英雄：頭盔兩側的小翅膀
+      const fw = Math.sin(t*5)*.08;
+      [[-1,1],[1,.75]].forEach(([side,k]) => { g.save(); g.translate(side*Wd*.78, -H*.86); g.scale(side*k, k); g.rotate(-.25 + fw);
+        g.fillStyle = h.wings; g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(6,-14, 16,-17); g.quadraticCurveTo(13,-10, 15,-8); g.quadraticCurveTo(10,-5, 12,-2); g.quadraticCurveTo(6,0, 0,3); g.closePath(); g.fill(); g.stroke(); g.restore(); });
+    }
     if(h.tower){                                                   // 盾衛：頭盔上的紅色冠
       g.fillStyle = PL; g.beginPath(); g.moveTo(-Wd*.5,-H*.8-Wd*.82); g.quadraticCurveTo(0,-H*.8-Wd*1.35, Wd*.5,-H*.8-Wd*.82); g.closePath(); g.fill(); g.stroke();
-    }else{                                                         // 羽飾往後飄
+    }else if(!h.wings){                                            // 羽飾往後飄
       g.fillStyle = PL; g.beginPath(); g.moveTo(Wd*.05,-H*.8-Wd*.9); g.quadraticCurveTo(-Wd*.5,-H*1.32, -Wd*1.35-fl*.6,-H*1.1);
       g.quadraticCurveTo(-Wd*.8,-H*1.08, -Wd*1.05-fl*.5,-H*.94); g.quadraticCurveTo(-Wd*.45,-H*1, -Wd*.15,-H*.8-Wd*.75); g.closePath(); g.fill(); g.stroke();
     }
@@ -1322,23 +1393,23 @@ function drawHero(g,T,h,t){
   if(h.weapon === 'bow'){
     g.rotate(-.12);
     const pull = sl >= 0 && sl < .2 ? Math.sin(sl/.2*Math.PI)*5 : 0;
-    g.strokeStyle = '#7a5634'; g.lineWidth = 3/s; g.beginPath(); g.arc(-2,0,12,-1.2,1.2); g.stroke();
+    g.strokeStyle = h.bowCol || '#7a5634'; if(h.bladeGlow){ g.shadowColor = h.bladeGlow; g.shadowBlur = 10; } g.lineWidth = 3/s; g.beginPath(); g.arc(-2,0,12,-1.2,1.2); g.stroke(); g.shadowBlur = 0;
     g.strokeStyle = INK; g.lineWidth = 1/s; g.beginPath(); g.arc(-2,0,13.4,-1.2,1.2); g.stroke();
     const bx = -2 + Math.cos(1.2)*12, by = Math.sin(1.2)*12;
     g.strokeStyle = '#efe7d3'; g.lineWidth = .8/s; g.beginPath(); g.moveTo(bx,-by); g.lineTo(-1 - pull,0); g.lineTo(bx,by); g.stroke();
-    if(sl < .2){ g.strokeStyle = '#5b4026'; g.lineWidth = 1.4/s; g.beginPath(); g.moveTo(-1 - pull,0); g.lineTo(14,0); g.stroke(); g.fillStyle = INK; g.beginPath(); g.moveTo(16.5,0); g.lineTo(13,-2); g.lineTo(13,2); g.closePath(); g.fill(); }
+    if(sl < .2){ g.strokeStyle = h.bladeGlow || '#5b4026'; g.lineWidth = 1.4/s; g.beginPath(); g.moveTo(-1 - pull,0); g.lineTo(14,0); g.stroke(); g.fillStyle = INK; g.beginPath(); g.moveTo(16.5,0); g.lineTo(13,-2); g.lineTo(13,2); g.closePath(); g.fill(); }
     g.fillStyle = '#efdcbc'; g.strokeStyle = INK; g.lineWidth = LW*.7; circle(g,-1,0,2.6); g.fill(); g.stroke();
   }else if(h.weapon === 'spear'){
-    g.rotate(sl >= 0 ? a*.5 - .2 : -.7 + (walk ? Math.sin(wk)*.06 : 0));
+    g.rotate(a + .35);
     g.fillStyle = '#7a5634'; g.fillRect(-10,-1.3,40,2.6); g.lineWidth = 1.2/s; g.strokeRect(-10,-1.3,40,2.6);
-    g.fillStyle = '#d6dcdf'; g.beginPath(); g.moveTo(29,-3.4); g.lineTo(38,0); g.lineTo(29,3.4); g.closePath(); g.fill(); g.stroke();
+    if(h.bladeGlow){ g.shadowColor = h.bladeGlow; g.shadowBlur = 12; } g.fillStyle = h.blade || '#d6dcdf'; g.beginPath(); g.moveTo(29,-3.4); g.lineTo(38,0); g.lineTo(29,3.4); g.closePath(); g.fill(); g.shadowBlur = 0; g.stroke();
     g.fillStyle = '#efdcbc'; g.lineWidth = LW*.7; circle(g,0,0,2.6); g.fill(); g.stroke();
   }else{
     g.rotate(a);
     g.fillStyle = '#7a5634'; g.fillRect(-1,-1.6,6,3.2); g.lineWidth = 1.2/s; g.strokeRect(-1,-1.6,6,3.2);
     g.fillStyle = '#c9932e'; g.beginPath(); g.roundRect(5,-4.4,2.6,8.8,1.2); g.fill(); g.stroke();
-    if(h.charge){ g.shadowColor = '#f2c45a'; g.shadowBlur = 14; }
-    g.fillStyle = h.charge ? '#fff3c4' : '#dde3e6'; g.beginPath(); g.moveTo(7.6,-2.2); g.lineTo(24,-2.2); g.lineTo(28.5,0); g.lineTo(24,2.2); g.lineTo(7.6,2.2); g.closePath(); g.fill(); g.shadowBlur = 0; g.stroke();
+    if(h.charge || h.bladeGlow){ g.shadowColor = h.bladeGlow || '#f2c45a'; g.shadowBlur = 14; }
+    g.fillStyle = h.charge ? '#fff3c4' : h.blade || '#dde3e6'; g.beginPath(); g.moveTo(7.6,-2.2); g.lineTo(24,-2.2); g.lineTo(28.5,0); g.lineTo(24,2.2); g.lineTo(7.6,2.2); g.closePath(); g.fill(); g.shadowBlur = 0; g.stroke();
     g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(9,-1.4,13,1);
     g.fillStyle = '#efdcbc'; g.lineWidth = LW*.7; circle(g,1,0,2.6); g.fill(); g.stroke();
   }
@@ -1346,8 +1417,8 @@ function drawHero(g,T,h,t){
   // 盾衛：前面的大木盾（跟盾甲兵的盾同一種畫法）
   if(h.tower){
     const sx = Wd*1.05, sy = -H*.4, sr = Wd*.85;
-    g.fillStyle = '#4f6f86'; circle(g,sx,sy,sr); g.fill();
-    g.strokeStyle = '#c9932e'; g.lineWidth = 2.4/s; circle(g,sx,sy,sr-1.4); g.stroke();
+    g.fillStyle = h.shieldCol || '#4f6f86'; circle(g,sx,sy,sr); g.fill();
+    g.strokeStyle = h.trim || '#c9932e'; g.lineWidth = 2.4/s; circle(g,sx,sy,sr-1.4); g.stroke();
     g.strokeStyle = INK; g.lineWidth = LW*.75; circle(g,sx,sy,sr); g.stroke();
     g.fillStyle = '#c9932e'; g.beginPath(); g.moveTo(sx,sy-4); g.lineTo(sx+3,sy); g.lineTo(sx,sy+4); g.lineTo(sx-3,sy); g.closePath(); g.fill(); g.stroke();
   }
@@ -1561,25 +1632,25 @@ function finish(won){
 /* ---------- 畫面：首頁（四座塔） ---------- */
 const TOWER_MONS = [[{x:.62,horn:0,c:0,s:1},{x:.8,horn:2,c:1,s:.95}], [{x:.66,horn:1,c:1,s:.9},{x:.84,horn:1,c:2,s:.85}], [{x:.62,horn:2,c:2,s:1.1},{x:.82,horn:0,c:0,s:1}], [{x:.7,horn:1,c:0,s:1.2}]];
 function showMap(){
-  stopGame();
+  stopGame(); stopSquad();
   const wrongN = Object.keys(S.wrong).length;
   $app.innerHTML = `
     <header class="brand">
       <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔 —</span></div>
       <p>答對單字主動出擊，一層一層冒險爬上塔頂</p>
     </header>
-    <div class="trial">試玩版：目前開放初級塔，單字為暫定，正式版會換成老師提供的英檢字表。</div>
+    <div class="trial">試玩版：初級塔是勇者冒險，可以完整試玩；中級以上換成<b>英雄小隊</b>，先開放示範關。單字為暫定，正式版會換成老師提供的英檢字表。</div>
     <div class="stages">
       ${TOWERS.map((t,i) => {
-        const fl = floorsOf(t), n = clearedN(t), open = towerOpen(i) && fl.length, done = towerDone(t);
-        const status = !fl.length ? (towerOpen(i) ? '正式版開放' : `${TOWERS[i-1].name}塔全部破關後開放`) : !towerOpen(i) ? `${TOWERS[i-1].name}塔全部破關後開放` : done ? '整座塔全部破關' : `目前在 ${n+1}F`;
+        const fl = floorsOf(t), n = clearedN(t), demo = !fl.length && typeof SQUAD_WORDS !== 'undefined' && SQUAD_WORDS[t.id], open = (towerOpen(i) && fl.length) || demo, done = towerDone(t);
+        const status = demo ? `英雄小隊　${SQUAD_LV[lvOf(i)].team}（試玩示範關）` : !fl.length ? (towerOpen(i) ? '正式版開放' : `${TOWERS[i-1].name}塔全部破關後開放`) : !towerOpen(i) ? `${TOWERS[i-1].name}塔全部破關後開放` : done ? '整座塔全部破關' : `目前在 ${n+1}F`;
         return `<article class="stage ${open ? '' : 'locked'}">
           <canvas data-tw="${i}" aria-hidden="true"></canvas>
           <div class="body">
             <div class="head"><span class="no">TOWER ${i+1}</span><h2>${esc(t.name)}塔</h2><span class="pill">${esc(t.en)}</span></div>
             ${fl.length ? `<div class="bar"><i style="width:${n/fl.length*100}%"></i></div>` : ''}
             <div class="meta"><span>${open ? '' : IC.lock}${esc(status)}</span>${fl.length ? `<span class="num" style="color:var(--ink)">${n} / ${fl.length} 層</span>` : ''}</div>
-            ${open ? `<button class="btn ${done ? 'alt' : 'gold'}" data-tower="${i}">${IC.sword}${done ? '回到塔內' : n ? `繼續挑戰 ${n+1}F` : '進入塔內'}</button>` : ''}
+            ${demo ? `<button class="btn gold" data-squad="${lvOf(i)}">${IC.sword}試玩英雄小隊</button>` : open ? `<button class="btn ${done ? 'alt' : 'gold'}" data-tower="${i}">${IC.sword}${done ? '回到塔內' : n ? `繼續挑戰 ${n+1}F` : '進入塔內'}</button>` : ''}
           </div>
         </article>`; }).join('')}
     </div>
@@ -1592,6 +1663,7 @@ function showMap(){
   document.querySelectorAll('[data-tw]').forEach(cv => { const i = +cv.dataset.tw;
     paintStill(cv, TOWERS[i].theme, { enemies: TOWER_MONS[i].map(o => Object.assign({}, o, { x:o.x*W, kind: i === 3 ? 'boss' : i === 2 ? 'shield' : i === 1 ? 'runner' : 'grunt' })) }); });
   document.querySelectorAll('[data-tower]').forEach(b => b.onclick = () => showTower(+b.dataset.tower));
+  document.querySelectorAll('[data-squad]').forEach(b => b.onclick = () => showSquadIntro(+b.dataset.squad));
   document.getElementById('toCard').onclick = showCard;
   document.getElementById('toWrong').onclick = showWrong;
   document.getElementById('toHelp').onclick = showHelp;
@@ -1741,6 +1813,416 @@ function showCard(){
         <div><div class="n">${tries}</div><div class="l">挑戰次數</div></div>
       </div>
     </div>`;
+  scrollTo(0,0);
+}
+
+/* ---------- 玩家：站在小隊最後面的法師（跟怪物同一套畫法），面向右邊 ----------
+   m.cast > 0 時舉起法杖放魔法；robe／hat／orb 依塔的等級換顏色 */
+function drawMage(g,T,m,t){
+  let x = m.x; const y = GROUND + 6, s = m.s || 1.25, INK = T.ink, LW = 2/s;
+  if(m.hurt > 0) x -= Math.sin((1 - m.hurt/.5)*Math.PI) * 10;
+  const walk = m.walking, wk = walk ? t*9 : 0, cast = m.cast > 0, hurt = m.hurt > 0;
+  const RB = m.robe || '#4b3f7a', HT = m.hat || RB, ORB = m.orb || '#8fd3ff';
+  const fl = Math.sin(t*3)*1.5 + (walk ? Math.sin(wk)*2 : 0);
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,.25)'; ell(g, x, GROUND + 8, 14*s, 3.5); g.fill();
+  // 法杖寶珠的光（施法時變大）
+  const ox = x + 15*s, oy = y - (cast ? 62 : 50)*s, glow = cast ? 34 : 18 + Math.sin(t*3)*3;
+  const gr = g.createRadialGradient(ox, oy, 1, ox, oy, glow*s); gr.addColorStop(0, ORB); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.globalAlpha = cast ? .85 : .45; g.fillStyle = gr; circle(g, ox, oy, glow*s); g.fill(); g.globalAlpha = 1;
+  g.translate(x, y);
+  if(m.fall > 0) g.rotate(-m.fall*1.3);
+  g.scale(s, s);
+  g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = LW;
+  g.fillStyle = INK;
+  ell(g, -4.5 + Math.sin(wk)*3, 0, 4.4, 2.5); g.fill();
+  ell(g,  4.5 - Math.sin(wk)*3, 0, 4.4, 2.5); g.fill();
+  g.translate(0, -Math.abs(Math.sin(wk))*2 - 1 + (walk ? 0 : Math.sin(t*2.4)*.4));
+  const H = 30, Wd = 12.5;
+  const body = () => { g.beginPath(); g.moveTo(0,-H); g.bezierCurveTo(Wd*1.25,-H, Wd*1.3,-3, Wd*.8,-2); g.quadraticCurveTo(0,1,-Wd*.8,-2); g.bezierCurveTo(-Wd*1.3,-3,-Wd*1.25,-H,0,-H); g.closePath(); };
+  // 斗篷
+  g.beginPath(); g.moveTo(Wd*.4,-H*.82); g.quadraticCurveTo(-Wd*1.3,-H*.85, -Wd*1.6-fl,-H*.02); g.lineTo(-Wd*1.05-fl*.6,0); g.quadraticCurveTo(-Wd*.6,-H*.2, -Wd*.1,-H*.55); g.closePath();
+  g.fillStyle = HT; g.fill(); g.stroke();
+  // 身體：臉是米色，下面是長袍
+  body(); g.fillStyle = '#efdcbc'; g.fill();
+  g.save(); body(); g.clip();
+  g.fillStyle = RB; g.fillRect(-Wd*2, -H*.47, Wd*4, H);
+  g.fillStyle = m.trim || '#f2c45a'; g.fillRect(-Wd*2, -H*.47, Wd*4, 2.4); g.fillRect(-1.2, -H*.47, 2.4, H);
+  g.fillStyle = 'rgba(0,0,0,.14)'; ell(g, -Wd*.9, -H*.4, Wd*.6, H*.75); g.fill();
+  g.restore();
+  body(); g.stroke();
+  // 白鬍子（只有大法師以上）
+  if(m.beard){ g.fillStyle = '#f4efe2'; g.beginPath(); g.moveTo(Wd*.05,-H*.42); g.quadraticCurveTo(Wd*.55,-H*.05, Wd*.35,-H*.08); g.quadraticCurveTo(Wd*.7,-H*.2, Wd*.95,-H*.42); g.closePath(); g.fill(); g.lineWidth = 1.2/s; g.stroke(); g.lineWidth = LW; }
+  // 尖帽子（帽尖往後彎）
+  g.beginPath(); g.moveTo(-Wd*1.15,-H*.74); g.quadraticCurveTo(0,-H*.66, Wd*1.15,-H*.76); g.quadraticCurveTo(Wd*.4,-H*.92, Wd*.2,-H*1.15);
+  g.quadraticCurveTo(-Wd*.2,-H*1.5, -Wd*1.25-fl*.4,-H*1.62); g.quadraticCurveTo(-Wd*.55,-H*1.2, -Wd*.65,-H*.9); g.closePath();
+  g.fillStyle = HT; g.fill(); g.stroke();
+  g.fillStyle = m.trim || '#f2c45a'; g.beginPath(); g.moveTo(-Wd*1.1,-H*.76); g.quadraticCurveTo(0,-H*.69, Wd*1.1,-H*.78); g.lineTo(Wd*.9,-H*.86); g.quadraticCurveTo(0,-H*.8,-Wd*.85,-H*.86); g.closePath(); g.fill(); g.stroke();
+  // 帽子上的星星
+  g.save(); g.translate(-Wd*.15,-H*1.1); g.rotate(t*.8); g.fillStyle = m.trim || '#f2c45a'; g.beginPath();
+  for(let i=0;i<10;i++){ const r = i % 2 ? 1.6 : 3.8, a = i*Math.PI/5 - Math.PI/2; g.lineTo(Math.cos(a)*r, Math.sin(a)*r); } g.closePath(); g.fill(); g.lineWidth = 1/s; g.stroke(); g.restore(); g.lineWidth = LW;
+  // 眼睛、眉毛、嘴巴
+  const ey = -H*.58, ex = Wd*.32, fierce = cast;
+  [[ex-4,3.2],[ex+4,3.5]].forEach(([cx,rr]) => {
+    g.fillStyle = '#f4efe2'; ell(g,cx,ey,rr,rr*1.12); g.fill(); g.lineWidth = 1.2/s; g.stroke();
+    if(hurt){ g.beginPath(); g.moveTo(cx-1.6,ey-1.6); g.lineTo(cx+1.6,ey+1.6); g.moveTo(cx+1.6,ey-1.6); g.lineTo(cx-1.6,ey+1.6); g.stroke(); }
+    else { g.fillStyle = INK; circle(g,cx+1.1,ey+.3,1.7); g.fill(); g.fillStyle = '#fff'; circle(g,cx+1.6,ey-.4,.5); g.fill(); }
+  });
+  g.lineWidth = 1.5/s; g.beginPath();
+  if(fierce){ g.moveTo(ex-7,ey-5.8); g.lineTo(ex-1.5,ey-3.8); g.moveTo(ex+1.5,ey-3.8); g.lineTo(ex+7.5,ey-5.4); }
+  else { g.moveTo(ex-6.5,ey-5); g.quadraticCurveTo(ex-4,ey-6.2,ex-1.5,ey-5); g.moveTo(ex+1.5,ey-5.2); g.quadraticCurveTo(ex+4.5,ey-6.4,ex+7,ey-5.2); }
+  g.stroke();
+  g.fillStyle = 'rgba(224,128,110,.45)'; ell(g, ex+7.4, ey+3.6, 2, 1.1); g.fill();
+  if(!m.beard){ g.lineWidth = 1.3/s; g.beginPath();
+    if(fierce || hurt){ g.fillStyle = '#7a2b2b'; g.ellipse(ex+1.5,-H*.36,1.8,1.4,0,0,Math.PI*2); g.fill(); g.stroke(); }
+    else { g.moveTo(ex-.6,-H*.37); g.quadraticCurveTo(ex+1.6,-H*.32,ex+3.6,-H*.38); g.stroke(); } }
+  g.lineWidth = LW;
+  // 法杖（施法時舉高）
+  g.save(); g.translate(Wd*.95, -H*.4); g.rotate(cast ? -.55 : -.12 + Math.sin(t*2)*.04);
+  g.fillStyle = '#7a5634'; g.fillRect(-1.4,-22,2.8,34); g.lineWidth = 1.2/s; g.strokeRect(-1.4,-22,2.8,34);
+  g.fillStyle = m.trim || '#f2c45a'; g.beginPath(); g.moveTo(-4,-22); g.quadraticCurveTo(0,-19,4,-22); g.lineTo(3,-25); g.lineTo(-3,-25); g.closePath(); g.fill(); g.stroke();
+  g.shadowColor = ORB; g.shadowBlur = cast ? 18 : 8; g.fillStyle = ORB; circle(g,0,-28.5,4.6); g.fill(); g.shadowBlur = 0; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.8)'; circle(g,-1.4,-30,1.4); g.fill();
+  g.fillStyle = '#efdcbc'; g.lineWidth = LW*.7; circle(g,0,0,2.6); g.fill(); g.stroke();
+  g.restore();
+  if(hurt){ g.globalAlpha = Math.min(1, m.hurt/.2)*.55; g.fillStyle = '#fff'; body(); g.fill(); g.globalAlpha = 1; }
+  g.restore();
+}
+
+/* =========================================================
+   英雄小隊：中級、中高級、高級塔的玩法
+   玩家是站在最後面的法師：答對單字 → 法師放魔法打最前面的怪物，同時賺勇氣點；
+   用勇氣點召喚英雄小隊往樓梯推進。塔越高，英雄越帥越強，怪物也越強。
+   ========================================================= */
+const SQUAD_LV = [
+  { tower:1, name:'中級', team:'見習小隊', theme:'tw2', stars:1, every:8,
+    mage:{ name:'見習法師', dmg:3, storm:4, look:{ robe:'#4b3f7a', hat:'#4b3f7a', orb:'#8fd3ff', s:1.2 } },
+    mon:{ hp:1, atk:1, spd:1, scale:1, colors:null, aura:null },
+    wave:['grunt','grunt','runner','grunt','shield','runner','grunt','shield','runner','boss'],
+    units:{
+      sword: { name:'劍士', cost:3, hp:7,  atk:2,   range:24,  spd:44, cd:.8,  desc:'近戰，攻擊快', look:{ tunic:'#3d5a72', cape:'#2c4356', plume:'#c9932e', s:1 } },
+      archer:{ name:'弓手', cost:4, hp:4,  atk:1.6, range:150, spd:38, cd:1.1, shots:1, desc:'遠距離射箭', look:{ tunic:'#3f6a5a', cape:'#4f7a4a', s:.95, hood:true, weapon:'bow' } },
+      guard: { name:'盾衛', cost:5, hp:18, atk:1,   range:30,  spd:30, cd:1.2, desc:'血量厚，擋在前面', look:{ tunic:'#7a4a3a', cape:'#4a3328', plume:'#a8463a', s:1.1, weapon:'spear', tower:true } },
+    } },
+  { tower:2, name:'中高級', team:'騎士團', theme:'tw3', stars:2, every:5.5,
+    mage:{ name:'大法師', dmg:2.8, storm:4, look:{ robe:'#2f3f8a', hat:'#1f2a66', orb:'#c3a2ff', trim:'#e0e6ea', beard:true, s:1.3 } },
+    mon:{ hp:1.9, atk:1.6, spd:1.08, scale:1.12, colors:['#5a3a6e','#3a4a7a','#6e3a4a'], aura:null },
+    wave:['grunt','runner','grunt','shield','runner','runner','grunt','shield','grunt','runner','shield','boss'],
+    units:{
+      sword: { name:'騎士',   cost:3, hp:12, atk:3.4, range:24,  spd:48, cd:.75, desc:'銀色鎧甲，攻擊又快又重', look:{ tunic:'#2f4f8a', cape:'#1f3566', helm:'#d3dade', band:'#c9932e', plume:'#eef1f3', blade:'#f4f8fa', s:1.08 } },
+      archer:{ name:'遊俠',   cost:4, hp:7,  atk:2.4, range:170, spd:40, cd:1,   shots:2, desc:'一次射出 2 支箭', look:{ tunic:'#2f6a4a', cape:'#25503a', s:1.02, hood:true, weapon:'bow', bowCol:'#5b3a22' } },
+      guard: { name:'重盾衛', cost:5, hp:30, atk:1.8, range:30,  spd:32, cd:1.1, desc:'紅色大盾，非常耐打', look:{ tunic:'#6a2f2f', cape:'#3a2020', helm:'#d3dade', band:'#c9932e', plume:'#c9932e', s:1.18, weapon:'spear', tower:true, shieldCol:'#8a2f2f', trim:'#e0e6ea' } },
+    } },
+  { tower:3, name:'高級', team:'聖光英雄', theme:'tw4', stars:3, every:4.6,
+    mage:{ name:'大賢者', dmg:5, storm:7, look:{ robe:'#efe6cc', hat:'#efe6cc', orb:'#fff09a', trim:'#d9a93a', beard:true, s:1.4 } },
+    mon:{ hp:4.8, atk:3, spd:1.2, scale:1.24, colors:['#3a2450','#5a1f30','#1f3a4a'], aura:'rgba(220,40,80,.9)' },
+    wave:['runner','grunt','shield','runner','runner','grunt','shield','runner','shield','grunt','runner','shield','runner','boss'],
+    units:{
+      sword: { name:'聖騎士',   cost:3, hp:20, atk:5.6, range:26,  spd:52, cd:.7, desc:'金色翼盔，發光聖劍', look:{ tunic:'#3a3f7a', cape:'#efe6cc', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', blade:'#e4f8ff', bladeGlow:'#7fd8ff', glow:'rgba(255,226,130,.95)', s:1.15 } },
+      archer:{ name:'精靈弓手', cost:4, hp:11, atk:4,   range:190, spd:42, cd:.95, shots:2, splash:.5, desc:'魔法箭會炸到旁邊的怪', look:{ tunic:'#2f7a6a', cape:'#9fd8b8', s:1.08, hood:true, weapon:'bow', bowCol:'#e0c060', bladeGlow:'#9ff5c8', glow:'rgba(160,255,200,.9)' } },
+      guard: { name:'聖盾守衛', cost:5, hp:50, atk:3,   range:30,  spd:34, cd:1,  desc:'金色聖盾，幾乎打不倒', look:{ tunic:'#efe6cc', cape:'#3a5a9a', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', s:1.25, weapon:'spear', tower:true, blade:'#fff3c4', bladeGlow:'#f2c45a', shieldCol:'#e3b84a', trim:'#ffffff', glow:'rgba(255,226,130,.9)' } },
+    } },
+];
+const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:60, atk:3, spd:13, cd:1.4 } };
+const SQ = { cap:6, start:3, gain:2, comboGain:2, max:20, first:4 };
+let Q = null;
+function stopSquad(){ if(Q){ Q.dead = true; cancelAnimationFrame(Q.raf); } }
+const lvOf = tower => Math.max(0, SQUAD_LV.findIndex(L => L.tower === tower));
+
+function showSquadIntro(li = 0){
+  stopSquad(); if(typeof stopGame === 'function') stopGame();
+  const L = SQUAD_LV[li], star = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+  $app.innerHTML = `
+    ${topbar(`${L.name}塔　英雄小隊`)}
+    <div class="lvtabs" role="tablist">${SQUAD_LV.map((x,i) => `<button class="lvtab ${i === li ? 'on' : ''}" data-lv="${i}" role="tab" aria-selected="${i === li}">${x.name}<small>${x.team}</small></button>`).join('')}</div>
+    <div class="trial">試玩版：這一關是英雄小隊示範關，單字為暫定。正式版每座塔一樣有 10 層。</div>
+    <div class="sheet help">
+      <p>你是站在最後面的<b>${L.mage.name}</b>。<b>答對單字</b>就會放魔法打最前面的怪物，同時賺 ${SQ.gain} 點勇氣點；連續答對 3 題會放出<b>全體雷擊</b>，再加 ${SQ.comboGain} 點。</p>
+      <p>用勇氣點<b>召喚英雄</b>（同時最多 ${SQ.cap} 位），英雄會自己往前衝。怪物衝到法師面前會扣生命。</p>
+      <p>打倒全部 ${L.wave.length} 隻怪物（最後一隻是魔王）就能上樓。</p>
+      <p class="lvpow">英雄強度 <b class="st">${star(L.stars)}</b>　怪物強度 <b class="st bad">${star(L.stars)}</b></p>
+    </div>
+    <div class="bestiary">
+      <div class="beast"><canvas data-mage="1" aria-hidden="true"></canvas><div><b>${L.mage.name}（你）</b><p>每答對 1 題放一次魔法</p></div></div>
+      ${Object.entries(L.units).map(([k,U]) => `<div class="beast"><canvas data-unit="${k}" aria-hidden="true"></canvas><div><b>${U.name}　${U.cost} 點</b><p>${U.desc}</p></div></div>`).join('')}
+    </div>
+    <button class="btn gold full" id="go">${IC.sword}開始示範關卡</button>`;
+  const T = THEMES[L.theme];
+  const prep = cv => { cv.width = 150*DPR; cv.height = 116*DPR; const g = cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0);
+    g.fillStyle = '#e0e5dd'; g.fillRect(0,0,150,116); g.fillStyle = '#c9d4c3'; g.fillRect(0,92,150,24); g.translate(0, 96 - GROUND - 6); return g; };
+  document.querySelectorAll('[data-unit]').forEach(cv => { const g = prep(cv), U = L.units[cv.dataset.unit];
+    drawHero(g, T, Object.assign({ x:56, y:0, slash:-1, dash:0, hurt:0, fall:0, walking:false }, U.look, { s:U.look.s*1.45 }), 1); });
+  document.querySelectorAll('[data-mage]').forEach(cv => { const g = prep(cv);
+    drawMage(g, T, Object.assign({ x:68, hurt:0, fall:0, walking:false, cast:0 }, L.mage.look, { s:1.55 }), 1); });
+  document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => showSquadIntro(+b.dataset.lv));
+  document.getElementById('go').onclick = () => startSquad(li);
+  scrollTo(0,0);
+}
+
+function startSquad(li = 0){
+  stopSquad();
+  const L = SQUAD_LV[li], words = SQUAD_WORDS[TOWERS[L.tower].id];
+  Q = { li, L, T:THEMES[L.theme], bg:makeBg(L.theme), words, pool:words, deck:[], pts:SQ.start, hp:MAX_HP, streak:0, right:0, asked:0, killed:0,
+        units:[], mons:[], arrows:[], bolts:[], zaps:[], parts:[], slashes:[], wave:L.wave.slice(), spawnT:SQ.first, banner:{ text:`${L.mage.name}，召喚${L.team}一起往上衝！`, t:2.2 },
+        hero:Object.assign({ x:HERO0 - 14, hurt:0, fall:0, walking:false, cast:0 }, L.mage.look), tipKey:'', hurtAt:-9, bossAt:-9, sent:0, time:0, cur:null, over:false, dead:false, paused:false, last:0, shake:0 };
+  $app.innerHTML = `
+    <div class="topbar"><button class="tbtn" id="back">${IC.back}撤退</button><b>${L.name}塔　英雄小隊</b>
+      <span class="tgrp"><button class="tbtn" id="mute" aria-label="音效開關">${S.mute ? IC.soundOff : IC.soundOn}</button><button class="tbtn" id="pause">${IC.pause}暫停</button></span></div>
+    <div class="field"><canvas id="cv" width="${W*DPR}" height="${H*DPR}" aria-label="英雄小隊戰鬥畫面"></canvas></div>
+    <div class="hud">
+      <div class="grp">法師生命 <span class="pips" id="hpP"></span></div>
+      <div class="grp">勇氣點 <span class="num pts" id="pts"></span></div>
+      <div class="grp">怪物 <span class="num" id="left"></span></div>
+    </div>
+    <div class="tip" id="tip"></div>
+    <div class="recruit">${Object.entries(L.units).map(([k,U]) => `<button class="rbtn" data-r="${k}"><b>${U.name}</b><span>${U.cost} 點</span></button>`).join('')}</div>
+    <div class="qp" id="qp"></div>`;
+  Q.cv = document.getElementById('cv'); Q.g = Q.cv.getContext('2d');
+  audio();
+  document.getElementById('mute').onclick = () => { S.mute = !S.mute; save(); document.getElementById('mute').innerHTML = S.mute ? IC.soundOff : IC.soundOn; };
+  document.getElementById('pause').onclick = () => { Q.paused = !Q.paused; document.getElementById('pause').innerHTML = Q.paused ? `${IC.play}繼續` : `${IC.pause}暫停`; };
+  document.getElementById('back').onclick = () => { Q.paused = true; ask('確定要撤退嗎？', () => showSquadIntro(li)); document.getElementById('modalNo').onclick = () => { document.getElementById('modal').hidden = true; Q.paused = false; }; };
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => recruit(b.dataset.r));
+  sqHud(); nextQ();
+  Q.raf = requestAnimationFrame(sqLoop);
+  scrollTo(0,0);
+}
+function sqHud(){
+  document.getElementById('hpP').innerHTML = Array.from({length:MAX_HP}, (_,i) => IC.heart(i < Q.hp)).join('');
+  document.getElementById('pts').textContent = Q.pts;
+  document.getElementById('left').textContent = `${Q.L.wave.length - Q.killed} / ${Q.L.wave.length}`;
+  const full = Q.units.filter(u => u.hp > 0).length >= SQ.cap;
+  document.querySelectorAll('[data-r]').forEach(b => { b.disabled = Q.pts < Q.L.units[b.dataset.r].cost || Q.over || full; b.classList.toggle('ready', !b.disabled); });
+}
+function recruit(k){
+  const U = Q && Q.L.units[k];
+  if(!Q || Q.over || Q.paused || Q.pts < U.cost) return;
+  if(Q.units.filter(u => u.hp > 0).length >= SQ.cap){ Q.banner = { text:`隊伍最多 ${SQ.cap} 位英雄`, t:1.2 }; return; }
+  Q.pts -= U.cost; sfx('combo'); Q.sent++;
+  Q.units.push(Object.assign({ kind:k, x:Q.hero.x + 10, y:0, hp:U.hp, maxHp:U.hp, cdT:0, slash:-1, dash:0, hurt:0, fall:0, walking:true, dying:0, t:Math.random()*3 }, U.look));
+  sqInk(Q.hero.x + 14, GROUND - 20, Q.L.mage.look.orb, 10, 90);
+  sqHud();
+}
+function nextQ(){
+  if(!Q.deck.length) Q.deck = shuffle(Q.words);
+  const x = Q.deck.shift(), q = makeQuestion(x, Q.pool, Q.cur && Q.cur.q.type);
+  Q.cur = { q, answered:false };
+  const p = q.type === 'en2zh' ? `<div class="prompt w">${esc(x.w)}</div>` : q.type === 'zh2en' ? `<div class="prompt zh">${esc(x.zh)}<span class="pos">${esc(x.pos)}</span></div>`
+    : (() => { const m = x.ex.match(blankRe(x)); return `<div class="prompt sent">${esc(x.ex.slice(0,m.index))}<span class="blank"></span>${esc(x.ex.slice(m.index + x.w.length))}</div><div class="trans">${zhMark(x)}</div>`; })();
+  document.getElementById('qp').innerHTML = `<div class="qhead"><span class="qlabel">${TYPE_LABEL[q.type]}</span><span class="tlab">答對：放魔法 ＋${SQ.gain} 勇氣點</span></div>${p}
+    <div class="opts">${q.labels.map((l,j) => `<button class="opt ${q.type !== 'en2zh' ? 'latin' : ''}" data-j="${j}"><span class="k">${j+1}</span>${esc(l)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  document.querySelectorAll('#qp .opt').forEach(b => b.onclick = () => sqAnswer(+b.dataset.j));
+}
+/* 法師的魔法：一般是飛向最前面怪物的魔法彈；連擊時是打全部怪物的雷擊 */
+function castSpell(combo){
+  const live = Q.mons.filter(m => m.state === 'walk'), h = Q.hero, M = Q.L.mage;
+  h.cast = .45;
+  if(!live.length) return;
+  if(combo){
+    live.forEach(m => Q.zaps.push({ m, x:m.x, t:0 }));
+    setTimeout(() => { if(!Q || Q.dead) return; live.forEach(m => { if(m.state === 'walk'){ hitMon(m, M.storm); sqInk(m.x, GROUND - 20, M.look.orb, 8, 120); } }); Q.shake = .3; sfx('boss'); }, 140);
+    Q.banner = { text:'全體雷擊！', t:1 };
+  }else{
+    const tgt = live.slice().sort((a,b) => a.x - b.x)[0];
+    Q.bolts.push({ x0:h.x + 18*(h.s||1.2), y0:GROUND - 56*(h.s||1.2), m:tgt, t:0, dur:Math.max(.22, (tgt.x - h.x)/600), dmg:M.dmg });
+    sfx('shoot');
+  }
+}
+function sqAnswer(j){
+  if(!Q || Q.over || Q.paused || !Q.cur || Q.cur.answered) return;
+  const q = Q.cur.q, x = q.word, ok = q.opts[j].w === q.answer;
+  Q.cur.answered = true; Q.asked++;
+  document.querySelectorAll('#qp .opt').forEach((b,n) => { b.disabled = true; if(q.opts[n].w === q.answer) b.classList.add('ok'); });
+  const fb = document.getElementById('fb');
+  if(ok){
+    Q.right++; Q.streak++;
+    const combo = Q.streak % 3 === 0;
+    let g = SQ.gain; if(combo) g += SQ.comboGain;
+    Q.pts = Math.min(SQ.max, Q.pts + g);
+    Q.parts.push({ text:`+${g}`, x:Q.hero.x, y:GROUND - 84, life:1, float:true });
+    castSpell(combo);
+    fb.innerHTML = `<span class="good">答對！${combo ? '全體雷擊，' : ''}+${g} 勇氣點</span>　<b>${esc(x.w)}</b>　${esc(x.pos)} ${esc(x.zh)}`;
+    sfx('charge', 1);
+    if(S.wrong[x.w]){ S.wrong[x.w]--; if(S.wrong[x.w] <= 0) delete S.wrong[x.w]; }
+    setTimeout(() => { if(Q && !Q.dead && !Q.over) nextQ(); }, 650);
+  }else{
+    Q.streak = 0; document.querySelectorAll('#qp .opt')[j].classList.add('no'); sfx('miss');
+    S.wrong[x.w] = (S.wrong[x.w] || 0) + 1;
+    fb.innerHTML = `<span class="bad">答錯了，魔法失敗</span>　正確答案是 <b>${esc(x.w)}</b>　${esc(x.pos)} ${esc(x.zh)}<br><span class="trans latin" style="font-size:16px">${esc(x.ex)}</span>`;
+    setTimeout(() => { if(Q && !Q.dead && !Q.over) nextQ(); }, 2200);
+  }
+  save(); sqHud(); speak(x.w);
+}
+document.addEventListener('keydown', e => { if(!Q || Q.dead || Q.over) return; const n = parseInt(e.key,10); if(n >= 1 && n <= 4) sqAnswer(n-1); });
+
+function sqSpawn(){
+  const k = Q.wave.shift(), B = MON[k], K = KINDS[k], Lm = Q.L.mon;
+  const M = { hp:B.hp*Lm.hp, atk:B.atk*Lm.atk, spd:B.spd*Lm.spd, cd:B.cd };
+  const cols = Lm.colors || Q.T.enemy;
+  Q.mons.push({ kind:k, w:null, hp:M.hp, maxHp:M.hp, sq:M, x:W - 30, cdT:0, atkAnim:0, state:'walk', t:Math.random()*3, dt:0, stun:0, flash:0, moving:true,
+                scale:(K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]))*Lm.scale, horn: k === 'boss' ? 0 : k === 'runner' ? 1 : Math.floor(Math.random()*3),
+                color: k === 'runner' ? (Lm.colors ? '#2f5a5a' : '#3f7a6a') : k === 'boss' ? (Lm.colors ? '#2a1830' : '#4a2f45') : cols[Math.floor(Math.random()*cols.length)] });
+  if(k === 'boss'){ Q.bossAt = Q.time; Q.banner = { text:'魔王從樓梯下來了！', t:2.2 }; sfx('boss'); }
+}
+function hitMon(m, dmg){
+  if(m.state !== 'walk') return;
+  m.hp -= dmg; m.flash = .12;
+  if(m.hp <= 0){ m.state = 'die'; m.dt = 0; Q.killed++; sfx('kill'); sqInk(m.x, GROUND - 14*m.scale, m.color, 16, 140);
+    if(m.kind === 'boss'){ Q.shake = .8; sqInk(m.x, GROUND - 30, '#f2c45a', 40, 240); Q.banner = { text:'打倒魔王！', t:2 }; } sqHud(); }
+}
+function sqInk(x,y,col,n,spd){ for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = spd*(.3+Math.random()*.8); Q.parts.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 60, life:.6 + Math.random()*.4, r:1.5 + Math.random()*3, col }); } }
+
+function sqUpdate(dt){
+  Q.time += dt;
+  const live = Q.mons.filter(m => m.state === 'walk'), team = Q.units.filter(u => u.hp > 0);
+  // 出怪
+  Q.spawnT -= dt;
+  if(Q.wave.length && Q.spawnT <= 0 && !(Q.wave[0] === 'boss' && live.length > 1)){ sqSpawn(); Q.spawnT = Q.L.every; }
+  // 英雄
+  for(const u of Q.units){
+    u.t += dt; if(u.slash >= 0){ u.slash += dt; if(u.slash > .32) u.slash = -1; } if(u.dash > 0) u.dash -= dt; if(u.hurt > 0) u.hurt -= dt;
+    if(u.hp <= 0){ u.dying += dt; u.fall = Math.min(1, u.dying*2.5); continue; }
+    const U = Q.L.units[u.kind];
+    const ahead2 = live.filter(m => m.x > u.x - 6).sort((a,b) => a.x - b.x), tgt = ahead2[0];
+    const d = tgt ? tgt.x - u.x : Infinity;
+    if(d <= U.range){
+      u.walking = false; u.cdT -= dt;
+      if(u.cdT <= 0){ u.cdT = U.cd; u.slash = 0;
+        if(u.kind === 'archer'){
+          for(let n = 0; n < U.shots; n++){ const m = ahead2[Math.min(n, ahead2.length-1)];
+            Q.arrows.push({ x0:u.x + 18, y0:GROUND - 32 - n*6, m, t:-n*.08, dur:Math.max(.18, (m.x - u.x)/420), dmg:U.atk, splash:U.splash || 0, magic:!!u.bladeGlow, col:u.bladeGlow }); }
+          sfx('shoot');
+        }
+        else { u.dash = .3; setTimeout(() => { if(Q && !Q.dead && tgt.state === 'walk'){ hitMon(tgt, U.atk); Q.slashes.push({ x:tgt.x, y:GROUND - 16*tgt.scale, t:0, col:u.bladeGlow }); sfx('hit'); } }, 110); }
+      }
+    }else{
+      const ahead = team.filter(o => o !== u && o.x >= u.x && o.kind !== 'archer').sort((a,b) => a.x - b.x)[0];   // 不要疊在同一個位置
+      const lim = Math.min(W*.68, ahead && u.kind !== 'archer' ? ahead.x - 26 : ahead ? ahead.x - 30 : Infinity);
+      u.walking = u.x < lim - .5; if(u.walking) u.x = Math.min(lim, u.x + U.spd*dt);
+    }
+  }
+  const n0 = Q.units.length; Q.units = Q.units.filter(u => u.hp > 0 || u.dying < .7); if(Q.units.length !== n0) sqHud();
+  // 箭
+  for(const a of Q.arrows){ a.t += dt; if(a.t >= a.dur && !a.done){ a.done = true;
+    if(a.m.state === 'walk') hitMon(a.m, a.dmg);
+    if(a.splash){ Q.mons.forEach(o => { if(o !== a.m && o.state === 'walk' && Math.abs(o.x - a.m.x) < 46) hitMon(o, a.dmg*a.splash); }); sqInk(a.m.x, GROUND - 18, a.col || '#9ff5c8', 8, 110); } } }
+  Q.arrows = Q.arrows.filter(a => !a.done);
+  // 法師的魔法彈
+  for(const b of Q.bolts){ b.t += dt; if(b.t >= b.dur && !b.done){ b.done = true; if(b.m.state === 'walk'){ hitMon(b.m, b.dmg); sqInk(b.m.x, GROUND - 20, Q.L.mage.look.orb, 10, 120); sfx('hit'); } } }
+  Q.bolts = Q.bolts.filter(b => !b.done);
+  Q.zaps.forEach(z => z.t += dt); Q.zaps = Q.zaps.filter(z => z.t < .45);
+  // 怪物
+  for(const m of Q.mons){
+    m.t += dt; if(m.flash > 0) m.flash -= dt; if(m.atkAnim > 0) m.atkAnim -= dt;
+    if(m.state === 'die'){ m.dt += dt; if(m.dt > .55) m.state = 'gone'; continue; }
+    if(m.state !== 'walk') continue;
+    const foe = Q.units.filter(u => u.hp > 0 && u.x < m.x + 6).sort((a,b) => b.x - a.x)[0];
+    const near = foe && m.x - foe.x < 26;
+    const atHero = !near && m.x - Q.hero.x < 30;
+    if(near || atHero){
+      m.moving = false; m.cdT -= dt;
+      if(m.cdT <= 0){ m.cdT = m.sq.cd; m.atkAnim = .6;
+        if(near){ foe.hp -= m.sq.atk; foe.hurt = .4; sqInk(foe.x, GROUND - 24, '#d9534a', 6, 80); }
+        else { Q.hp = Math.max(0, Q.hp - (m.kind === 'boss' ? 2 : 1)); Q.hero.hurt = .5; Q.shake = .4; Q.hurtAt = Q.time; sfx('wall'); sqHud(); }
+      }
+    }else{ m.moving = true; m.x -= m.sq.spd*dt; }
+  }
+  // 法師跟在小隊最後面
+  const back = team.length ? Math.min(...team.map(u => u.x)) : Q.hero.x;
+  const want = Math.max(HERO0 - 14, Math.min(back - 72, W - 230));
+  const h = Q.hero; h.walking = false;
+  if(h.x < want - 1 && !live.some(m => m.x - h.x < 70)){ h.x += 40*dt; h.walking = true; }
+  if(h.hurt > 0) h.hurt -= dt; if(h.cast > 0) h.cast -= dt;
+  // 特效
+  Q.slashes.forEach(s => s.t += dt); Q.slashes = Q.slashes.filter(s => s.t < .35);
+  for(const p of Q.parts){ p.life -= dt; if(p.float){ p.y -= 30*dt; continue; } p.vy += 320*dt; p.x += p.vx*dt; p.y += p.vy*dt; if(p.y > GROUND + 20){ p.y = GROUND + 20; p.vy *= -.3; p.vx *= .6; } }
+  Q.parts = Q.parts.filter(p => p.life > 0);
+  if(Q.shake > 0) Q.shake -= dt;
+  if(Q.banner){ Q.banner.t -= dt; if(Q.banner.t <= 0) Q.banner = null; }
+  if(!Q.over){
+    if(Q.hp <= 0) sqFinish(false);
+    else if(!Q.wave.length && Q.mons.every(m => m.state === 'gone')) sqFinish(true);
+  }
+}
+/* 遊戲中的提示：依照當下狀況，告訴學生下一步該做什麼 */
+function sqTip(){
+  const live = Q.mons.filter(m => m.state === 'walk'), team = Q.units.filter(u => u.hp > 0), U = Q.L.units;
+  const near = live.some(m => m.x - Q.hero.x < 150), cheap = Math.min(...Object.values(U).map(u => u.cost));
+  let k, t;
+  if(Q.over) k = '';
+  else if(Q.time - Q.bossAt < 6) { k = 'boss'; t = `👑 魔王血很厚！派<b>${U.guard.name}</b>擋在前面，<b>${U.archer.name}</b>從後面射`; }
+  else if(Q.time - Q.hurtAt < 3 && !team.length) { k = 'hurt'; t = '💥 法師被打到了！快召喚英雄擋住怪物'; }
+  else if(near && !team.length && Q.pts >= cheap) { k = 'danger'; t = '⚠️ 怪物靠近了！點下面的按鈕召喚英雄'; }
+  else if(near && !team.length) { k = 'danger2'; t = '⚠️ 怪物靠近了！快答對題目，用魔法打牠'; }
+  else if(team.length >= SQ.cap) { k = 'full'; t = '🛡️ 隊伍滿了，繼續答題放魔法、存點數'; }
+  else if(!Q.sent && Q.pts >= cheap) { k = 'first'; t = `👇 點數夠了！點「<b>${U.sword.name}</b>」召喚第一位英雄`; }
+  else if(!Q.sent) { k = 'start'; t = `✏️ 答對題目會放魔法，還能賺<b>勇氣點</b>，${cheap} 點就能召喚英雄`; }
+  else if(Q.pts >= U.guard.cost && live.some(m => m.kind === 'shield' || m.kind === 'boss')) { k = 'guard'; t = `💡 盾甲兵很硬，派<b>${U.guard.name}</b>頂在前面最穩`; }
+  else if(Q.streak >= 2 && Q.streak % 3 === 2) { k = 'combo'; t = '🔥 再答對 1 題就會放出<b>全體雷擊</b>！'; }
+  else { k = 'go'; t = '⚔️ 繼續答題放魔法，看準時機召喚英雄'; }
+  if(k === Q.tipKey) return;
+  Q.tipKey = k; const el = document.getElementById('tip'); if(!el) return;
+  el.innerHTML = t || ''; el.classList.toggle('warn', /danger|hurt|boss/.test(k)); el.hidden = !t;
+}
+function sqFinish(won){
+  Q.over = true; Q.won = won; Q.endIn = 2; sfx(won ? 'win' : 'lose'); if(!won) Q.hero.fall = 1;
+  Q.banner = { text: won ? `${Q.L.team}登上下一層！` : '法師倒下了', t:2 };
+  sqHud();
+}
+function bar(g,x,y,v,col){ g.fillStyle = 'rgba(28,36,40,.7)'; g.fillRect(x-12,y,24,4); g.fillStyle = col; g.fillRect(x-12,y,24*Math.max(0,v),4); }
+function glowDot(g,x,y,r,col){ const gr = g.createRadialGradient(x,y,0,x,y,r*2.4); gr.addColorStop(0,'#fff'); gr.addColorStop(.35,col); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = gr; circle(g,x,y,r*2.4); g.fill(); }
+function sqDraw(){
+  const g = Q.g, T = Q.T;
+  g.setTransform(DPR,0,0,DPR,0,0); g.save();
+  if(Q.shake > 0){ const k = Q.shake/.4; g.translate((Math.random()-.5)*7*k, (Math.random()-.5)*4*k); }
+  g.drawImage(Q.bg,0,0,W,H); drawFlag(g,T,Q.time);
+  [...Q.mons].sort((a,b) => b.x - a.x).forEach(m => {
+    const lunge = m.atkAnim > 0 ? Math.sin((.6 - m.atkAnim)/.6*Math.PI)*16 : 0;
+    if(Q.L.mon.aura && m.state === 'walk'){                       // 高級塔：怪物身上的暗紅色邪氣
+      const cx = m.x - lunge, cy = GROUND - 16*m.scale, r = 38*m.scale, gr = g.createRadialGradient(cx,cy,2,cx,cy,r);
+      gr.addColorStop(0, Q.L.mon.aura); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .7 + Math.sin(m.t*5)*.2; g.fillStyle = gr; circle(g,cx,cy,r); g.fill(); g.globalAlpha = 1; }
+    drawEnemy(g, Object.assign({}, m, { x:m.x - lunge, maxHp:1 }), T, false);   // 血量改用血條顯示
+    if(m.state === 'walk') bar(g, m.x, GROUND - 40*m.scale - 10, m.hp/m.maxHp, '#d9534a');
+  });
+  drawMage(g,T,Q.hero,Q.time);
+  [...Q.units].sort((a,b) => a.x - b.x).forEach(u => { drawHero(g,T,u,u.t); if(u.hp > 0) bar(g, u.x, GROUND - 46*u.s - 10, u.hp/u.maxHp, '#7fc27a'); });
+  Q.arrows.forEach(a => { if(a.t < 0) return; const p = Math.min(1, a.t/a.dur), x = a.x0 + (a.m.x - a.x0)*p, y = a.y0 + (GROUND - 16 - a.y0)*p - 14*Math.sin(Math.PI*p);
+    if(a.magic) glowDot(g, x, y, 3.5, a.col); else drawArrow(g,x,y,.05,T); });
+  Q.bolts.forEach(b => { const p = Math.min(1, b.t/b.dur), x = b.x0 + (b.m.x - b.x0)*p, y = b.y0 + (GROUND - 20 - b.y0)*p - 22*Math.sin(Math.PI*p), r = 4 + Q.li*1.5;
+    for(let k = 1; k <= 3; k++){ const q = Math.max(0, p - k*.06); g.globalAlpha = .35/k; glowDot(g, b.x0 + (b.m.x - b.x0)*q, b.y0 + (GROUND - 20 - b.y0)*q - 22*Math.sin(Math.PI*q), r*.8, Q.L.mage.look.orb); }
+    g.globalAlpha = 1; glowDot(g, x, y, r, Q.L.mage.look.orb); });
+  Q.zaps.forEach(z => { const a = 1 - z.t/.45, x = z.m.state === 'walk' ? z.m.x : z.x; g.globalAlpha = a; g.strokeStyle = Q.L.mage.look.orb; g.shadowColor = Q.L.mage.look.orb; g.shadowBlur = 16; g.lineWidth = 4;
+    g.beginPath(); let yy = 0, xx = x + 6; g.moveTo(xx, yy); while(yy < GROUND - 20){ yy += 24; xx = x + (Math.random()-.5)*18; g.lineTo(xx, yy); } g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); g.shadowBlur = 0; g.globalAlpha = 1; });
+  Q.slashes.forEach(s => { const p = s.t/.35; g.strokeStyle = s.col ? s.col : `rgba(255,255,255,${1-p})`; g.globalAlpha = s.col ? 1 - p : 1; g.lineWidth = 5*(1-p) + 1; g.beginPath(); g.arc(s.x - 12, s.y, 18 + 6*p, -1.1, 1.1); g.stroke(); g.globalAlpha = 1; });
+  for(const p of Q.parts){
+    g.globalAlpha = Math.max(0, Math.min(1, p.life/.4));
+    if(p.float){ g.font = '900 18px "Alegreya", serif'; g.textAlign = 'center'; g.fillStyle = '#f2c45a'; g.strokeStyle = '#1c2428'; g.lineWidth = 3; g.strokeText(p.text, p.x, p.y); g.fillText(p.text, p.x, p.y); }
+    else { g.fillStyle = p.col; circle(g,p.x,p.y,p.r); g.fill(); }
+  }
+  g.globalAlpha = 1; g.restore();
+  if(Q.banner){ const a = Math.min(1, Q.banner.t/.3); g.globalAlpha = a; g.font = '900 20px "Noto Serif TC", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tw = g.measureText(Q.banner.text).width + 36; g.fillStyle = 'rgba(238,240,234,.94)'; g.strokeStyle = T.ink; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(W/2 - tw/2, 30, tw, 40, 6); g.fill(); g.stroke(); g.fillStyle = '#1c2428'; g.fillText(Q.banner.text, W/2, 51); g.globalAlpha = 1; }
+  if(Q.paused && !Q.over){ g.fillStyle = 'rgba(12,17,20,.55)'; g.fillRect(0,0,W,H); g.fillStyle = '#e9ece4'; g.font = '900 28px "Noto Serif TC", serif'; g.textAlign = 'center'; g.fillText('暫停中', W/2, H/2); }
+}
+function sqLoop(ts){
+  if(!Q || Q.dead) return;
+  const now = ts/1000, dt = Math.min(.05, Q.last ? now - Q.last : 0); Q.last = now;
+  if(!Q.paused){ sqUpdate(dt); if(Q.over){ Q.endIn -= dt; if(Q.endIn <= 0){ stopSquad(); return sqResult(); } } }
+  sqDraw(); sqTip();
+  Q.raf = requestAnimationFrame(sqLoop);
+}
+function sqResult(){
+  const acc = Q.asked ? Q.right/Q.asked : 0, li = Q.li;
+  $app.innerHTML = `<section class="result"><canvas id="still" aria-hidden="true"></canvas><div class="body">
+      <h2>${Q.won ? `${Q.L.team}登上下一層！` : '法師倒下了'}</h2>
+      <div class="acc ${acc >= PASS ? 'okc' : 'noc'}">${pct(acc)}</div><div class="trans">答對率　答對 ${Q.right}／${Q.asked} 題</div>
+      <div class="stats"><div><div class="n">${Q.asked}</div><div class="l">作答題數</div></div><div><div class="n">${Q.killed}</div><div class="l">打倒怪物</div></div><div><div class="n">${MAX_HP - Q.hp}</div><div class="l">被怪物打中</div></div></div>
+    </div></section>
+    <div class="row"><button class="btn alt" id="again">再玩一次</button><button class="btn" id="intro">回到說明</button></div>`;
+  paintStill(document.getElementById('still'), Q.L.theme, { enemies:[] });
+  document.getElementById('again').onclick = () => startSquad(li); document.getElementById('intro').onclick = () => showSquadIntro(li);
   scrollTo(0,0);
 }
 
