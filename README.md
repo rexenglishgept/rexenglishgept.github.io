@@ -1,4 +1,4 @@
-# 英檢登塔挑戰
+# GEPT英檢字彙王—英雄鬥塔
 
 https://rexenglishgept.github.io/
 

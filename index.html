@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>英檢登塔挑戰</title>
+<title>GEPT英檢字彙王—英雄鬥塔</title>
 <meta name="description" content="英檢單字登塔遊戲：初級、中級、中高級、高級四座塔，答對單字主動出擊，一層一層冒險爬上塔頂。手機、平板、電腦都能玩，不用登入。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="英檢登塔挑戰">
-<meta property="og:title" content="英檢登塔挑戰">
+<meta property="og:site_name" content="GEPT英檢字彙王—英雄鬥塔">
+<meta property="og:title" content="GEPT英檢字彙王—英雄鬥塔">
 <meta property="og:description" content="英檢單字登塔遊戲：答對單字主動出擊，一層一層冒險爬上塔頂。手機、平板、電腦都能玩。">
 <meta property="og:url" content="https://rexenglishgept.github.io/">
 <meta property="og:image" content="https://rexenglishgept.github.io/og-image.png">
@@ -189,6 +189,8 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .modal p{margin:0 0 14px;font-weight:700}
 @media (max-width:420px){ .prompt.w{font-size:32px} .opt.latin{font-size:20px} .brand h1{font-size:30px} }
 /* 登塔 */
+.brand .sub2{display:block;font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.3em;color:var(--ochre);margin-top:6px}
+@media (max-width:420px){ .brand h1{font-size:26px!important;letter-spacing:.06em} }
 .trial{background:var(--page2);border-left:3px solid var(--ochre);border-radius:6px;padding:8px 12px;font-size:13.5px;color:var(--onDarkMuted);margin:-4px 0 14px}
 .bar{position:relative;height:8px;background:var(--line);border-radius:99px;overflow:visible}
 .bar i{display:block;height:100%;background:var(--moss);border-radius:99px}
@@ -1563,7 +1565,7 @@ function showMap(){
   const wrongN = Object.keys(S.wrong).length;
   $app.innerHTML = `
     <header class="brand">
-      <div><span class="en">GEPT Word Tower</span><h1>英檢登塔挑戰</h1></div>
+      <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔 —</span></div>
       <p>答對單字主動出擊，一層一層冒險爬上塔頂</p>
     </header>
     <div class="trial">試玩版：目前開放初級塔，單字為暫定，正式版會換成老師提供的英檢字表。</div>
@@ -1729,7 +1731,7 @@ function showCard(){
   $app.innerHTML = `${topbar('進度卡')}
     <p class="lead">把這張卡截圖傳給老師，老師就知道你爬到哪裡了。</p>
     <div class="card">
-      <div class="chead"><div><span class="en">GEPT Word Tower</span><b>英檢登塔挑戰　進度卡</b></div><span class="num">${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</span></div>
+      <div class="chead"><div><span class="en">GEPT Vocabulary King · Hero Tower</span><b>英檢字彙王—英雄鬥塔　進度卡</b></div><span class="num">${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</span></div>
       <div class="cnow">${cur >= 0 ? `目前在 <b>${TOWERS[cur].name}塔 ${clearedN(TOWERS[cur])+1}F</b>` : TOWERS.every(towerDone) ? '<b>四座塔全部破關</b>' : '<b>初級塔全部破關</b>'}</div>
       ${TOWERS.map((t,i) => { const fl = floorsOf(t), n = clearedN(t);
         return `<div class="crow"><span class="cn">${esc(t.name)}塔</span><div class="bar"><i style="width:${fl.length ? n/fl.length*100 : 0}%"></i></div><span class="num">${fl.length ? `${n} / ${fl.length}` : '—'}</span></div>`; }).join('')}

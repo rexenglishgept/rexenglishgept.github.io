@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="英檢單字登塔遊戲：初級、中級、中高級、高級四座塔，答對單字主動出擊，一層一層冒險爬上塔頂。手機、平板、電腦都能玩，不用登入。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="英檢登塔挑戰">
-<meta property="og:title" content="英檢登塔挑戰">
+<meta property="og:site_name" content="GEPT英檢字彙王—英雄鬥塔">
+<meta property="og:title" content="GEPT英檢字彙王—英雄鬥塔">
 <meta property="og:description" content="英檢單字登塔遊戲：答對單字主動出擊，一層一層冒險爬上塔頂。手機、平板、電腦都能玩。">
 <meta property="og:url" content="https://rexenglishgept.github.io/">
 <meta property="og:image" content="https://rexenglishgept.github.io/og-image.png">
@@ -190,6 +190,8 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .modal p{margin:0 0 14px;font-weight:700}
 @media (max-width:420px){ .prompt.w{font-size:32px} .opt.latin{font-size:20px} .brand h1{font-size:30px} }
 /* 登塔 */
+.brand .sub2{display:block;font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.3em;color:var(--ochre);margin-top:6px}
+@media (max-width:420px){ .brand h1{font-size:26px!important;letter-spacing:.06em} }
 .trial{background:var(--page2);border-left:3px solid var(--ochre);border-radius:6px;padding:8px 12px;font-size:13.5px;color:var(--onDarkMuted);margin:-4px 0 14px}
 .bar{position:relative;height:8px;background:var(--line);border-radius:99px;overflow:visible}
 .bar i{display:block;height:100%;background:var(--moss);border-radius:99px}
@@ -1578,7 +1580,7 @@ function showMap(){
   const wrongN = Object.keys(S.wrong).length;
   $app.innerHTML = `
     <header class="brand">
-      <div><span class="en">GEPT Word Tower</span><h1>英檢登塔挑戰</h1></div>
+      <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔 —</span></div>
       <p>答對單字主動出擊，一層一層冒險爬上塔頂</p>
     </header>
     <div class="trial">試玩版：目前開放初級塔，單字為暫定，正式版會換成老師提供的英檢字表。</div>
@@ -1744,7 +1746,7 @@ function showCard(){
   $app.innerHTML = `${topbar('進度卡')}
     <p class="lead">把這張卡截圖傳給老師，老師就知道你爬到哪裡了。</p>
     <div class="card">
-      <div class="chead"><div><span class="en">GEPT Word Tower</span><b>英檢登塔挑戰　進度卡</b></div><span class="num">${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</span></div>
+      <div class="chead"><div><span class="en">GEPT Vocabulary King · Hero Tower</span><b>英檢字彙王—英雄鬥塔　進度卡</b></div><span class="num">${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}</span></div>
       <div class="cnow">${cur >= 0 ? `目前在 <b>${TOWERS[cur].name}塔 ${clearedN(TOWERS[cur])+1}F</b>` : TOWERS.every(towerDone) ? '<b>四座塔全部破關</b>' : '<b>初級塔全部破關</b>'}</div>
       ${TOWERS.map((t,i) => { const fl = floorsOf(t), n = clearedN(t);
         return `<div class="crow"><span class="cn">${esc(t.name)}塔</span><div class="bar"><i style="width:${fl.length ? n/fl.length*100 : 0}%"></i></div><span class="num">${fl.length ? `${n} / ${fl.length}` : '—'}</span></div>`; }).join('')}
@@ -1840,7 +1842,7 @@ function stopSquad(){ if(Q){ Q.dead = true; cancelAnimationFrame(Q.raf); } }
 function showSquadIntro(){
   stopSquad();
   $app.innerHTML = `
-    <header class="brand"><div><span class="en">GEPT Word Tower</span><h1>英雄小隊</h1></div><p>派兵玩法示範版（只有一層）</p></header>
+    <header class="brand"><div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>英雄小隊</h1></div><p>派兵玩法示範版（只有一層）</p></header>
     <div class="trial">這是給老師參考的示範頁，還沒有放進正式的登塔網站。</div>
     <div class="sheet help">
       <p><b>答對單字賺勇氣點</b>，每答對 1 題 +${SQ.gain} 點，連續答對 3 題再加 ${SQ.comboGain} 點。答錯沒有點數。</p>
@@ -1849,7 +1851,7 @@ function showSquadIntro(){
     </div>
     <div class="bestiary">${Object.entries(UNITS).map(([k,U]) => `<div class="beast"><canvas data-unit="${k}" aria-hidden="true"></canvas><div><b>${U.name}　${U.cost} 點</b><p>${U.desc}</p></div></div>`).join('')}</div>
     <button class="btn gold full" id="go">${IC.sword}開始示範關卡</button>
-    <p class="foot"><a href="./" style="color:var(--onDarkMuted)">回到英檢登塔挑戰</a></p>`;
+    <p class="foot"><a href="./" style="color:var(--onDarkMuted)">回到英檢字彙王—英雄鬥塔</a></p>`;
   document.querySelectorAll('[data-unit]').forEach(cv => {
     cv.width = 150*DPR; cv.height = 116*DPR; const g = cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0);
     g.fillStyle = '#e0e5dd'; g.fillRect(0,0,150,116); g.fillStyle = '#c9d4c3'; g.fillRect(0,92,150,24);
