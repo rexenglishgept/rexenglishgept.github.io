@@ -2405,17 +2405,21 @@ const KW = { crawl:['爬過'], hide:['躲在'], lay:['產下'], wild:['失控'],
 Object.entries({ horror:['驚恐'], active:['活力'], stop:['停下來'], bridge:['橋'], dead:['死'], absent:['沒有到校'], public:['大眾'], harvest:['收成'], add:['加入'], tomb:['古墓'], cousin:['表哥'], meal:['餐點'], respect:['尊重'], freezing:['冷得不得了'], middle:['中央'], response:['回覆'], foreign:['外語'], excellent:['優質'], rent:['租'], nearly:['將近'], step:['一步'], female:['雌'], famous:['聞名'], calm:['冷靜'], bottle:['一瓶'], crowd:['一大群人'], judge:['評斷'], delivery:['外送'], reply:['回覆'], alive:['維持生命'], view:['美景'], quickly:['迅速'], spread:['傳播'], fit:['不合'], spend:['花'], raise:['舉手'], contain:['含有'], propose:['提出'], sunset:['夕陽'], damage:['傷害'], favor:['一個忙'], rate:['成長率'], borrow:['借'], fold:['摺成'], whole:['全家'], island:['小島'], flow:['流經'], mean:['意思'], create:['創作'], pour:['倒入'], hurry:['加快腳步'], fever:['發高燒'], donate:['捐給'], ancient:['古'] }).forEach(([k,v]) => { KW[k] = (KW[k] || []).concat(v); });
 // 中級 Level 3 字表補上的對照
 Object.entries({ disease:['心臟病'], surround:['環繞'], leap:['跳過'], valuable:['寶貴'], 'tend to':['往往'], squeeze:['擠入'], appliance:['電器'], achieve:['取得'], rate:['失業率'], recover:['康復'], blossom:['綻放'], strength:['體力'], text:['文章'], acquaintance:['舊識'], recognize:['認不出'], transform:['改變'], enlarge:['放大'], schedule:['計畫表'], variety:['各式'], region:['山區'], exchange:['交流'], accompany:['陪'], divide:['分成'], ignorant:['一無所知'], fade:['褪去'], adjust:['適應'], shortage:['缺水'], casual:['休閒'], rescue:['救出'], thirst:['解渴'], competition:['比賽'], satisfy:['滿足'], fold:['摺好'], shade:['樹蔭'], invisible:['無法看見'], remove:['帶走'], force:['迫使'], profitable:['獲利'], college:['大學'], transfer:['轉帳'], chapter:['一章'], outer:['外層'], superior:['優於'], property:['不動產'], manners:['禮儀'], sense:['嗅覺'], escape:['逃離'], enthusiastic:['熱忱'], enormous:['大量'], item:['商品'], intense:['強大的壓力'], medal:['金牌'], deed:['善事'], shrink:['縮水'], mess:['一團亂'] }).forEach(([k,v]) => { KW[k] = (KW[k] || []).concat(v); });
+// 12/8 檢查後修正（自動比對標錯的字，直接指定）
+Object.assign(KW, { district:['商業區'], disagree:['意見不同'], fantastic:['美好'], handmade:['手工'], classify:['分成不同類別'], discourage:['氣餒'], yell:['喊出'], hardly:['幾乎睜不開'], resign:['辭去'], glance:['瞥了一眼'], frown:['皺起眉頭'], glimpse:['瞥見'], luxury:['奢侈享受'], fair:['展覽會'], routine:['例行活動'], amateur:['業餘'], creep:['悄悄地靠近'], innocent:['沒有犯下'] });
+KW.whisper.push('低聲');
 // 在例句中譯裡找出這個單字對應的中文，標成粗體（找不到就不標）
 function zhMark(x){
-  const z = x.exZh, cands = [...(KW[x.w] || [])];
-  x.zh.split(/[；;、，,]/).forEach(c => {
+  const z = x.exZh, cands = [...(KW[x.w] || [])], own = [];
+  x.zh.replace(/[a-z]+\.\s*/g, '').replace(/\[[^\]]*\]/g, '').split(/[；;、，,]/).forEach(c => {
     c = c.trim(); if(!c) return;
-    cands.push(c, c.replace(/[的地]$/, ''), c.replace(/^(感到|令人|有)/, '').replace(/[的地]$/, ''));
+    const v = [c, c.replace(/[的地]$/, ''), c.replace(/^(感到|令人|有|使……|使)/, '').replace(/[的地]$/, '')];
+    cands.push(...v); own.push(...v);
   });
   let best = '';
   cands.forEach(c => { if(c && z.includes(c) && c.length > best.length) best = c; });
-  if(!best){                                   // 退而求其次：最長的共同片段（至少 2 個字）
-    cands.forEach(c => { for(let i=0;i<c.length;i++) for(let j=c.length;j>=i+2;j--){ const sub = c.slice(i,j); if(sub.length > best.length && z.includes(sub)) best = sub; } });
+  if(!best){                                   // 退而求其次：中文意思和中譯最長的共同片段（至少 2 個字；不拿對照表的字來拆，免得標錯）
+    own.forEach(c => { for(let i=0;i<c.length;i++) for(let j=c.length;j>=i+2;j--){ const sub = c.slice(i,j); if(sub.length > best.length && z.includes(sub)) best = sub; } });
   }
   if(!best) return esc(z);
   const i = z.indexOf(best);
