@@ -1536,6 +1536,8 @@ const TYPES = ['en2zh','zh2en','fill'];
 const TYPE_LABEL = { en2zh:'看英文，選中文', zh2en:'看中文，選英文', listen:'聽發音，選單字', fill:'例句填空' };
 // 例句中譯換句話說、自動比對不到時，用這張表指定要標粗體的中文
 const KW = { crawl:['爬過'], hide:['躲在'], lay:['產下'], wild:['失控'], spot:['發現'], battle:['戰役'], behave:['守規矩'], crowd:['人群'], confused:['搞混'], delight:['高興'], stick:['伸進'], whisper:['低聲說','輕聲說','輕聲'], support:['支撐'], wise:['明智'], accept:['錄取'], arrange:['整理'], confident:['深信'], destroy:['摧毀'], disturb:['驚擾'], divide:['分給','分一下'], emotion:['情感'], greedy:['貪吃'], strike:['擊中'], chase:['追著'], create:['製作'], improve:['提升'], recognize:['認出','察覺'], unusual:['很少見'], bold:['勇敢地'], frightened:['害怕'], generous:['樂於'], wonderful:['愉快'], merry:['開心'], lead:['帶領'], male:['雄'], steady:['穩'], lift:['抬起'], manage:['設法'], messy:['很亂'], eager:['迫不及待'], assist:['幫','協助'], tease:['取笑','捉弄'], spread:['傳開'], replace:['換成','更換'], blind:['看不見'], deliver:['送到'], surface:['湖面'], grab:['抓起'], locate:['找到'], rescue:['救起來','營救'], inspire:['激勵'], cover:['遮住'], survive:['活下去'], remove:['脫','清除'], force:['只能'], freeze:['結冰'], signal:['信號','傳遞訊號'], blossom:['開'], communicate:['聯絡'], recall:['記得'], slippery:['很滑'], vivid:['生動'], attach:['附在'], separate:['分類'], gather:['收成','收集'], rush:['匆忙'], yell:['大聲喊叫'], fair:['科學展'], feed:['餵'], struggle:['吃力'], represent:['象徵'], treasure:['寶物'], invisible:['看不見'], dread:['恐懼'], release:['推出','野放'], area:['地區'], march:['行進'], soak:['泡'], peaceful:['寧靜'], swift:['迅速'], please:['取悅'], carve:['刻'], nest:['巢'], sneaky:['偷偷'], transfer:['轉乘'], wrap:['包好'], raise:['調高'], ignore:['忽視','無視'], amazing:['令人驚嘆'], field:['棒球場'], huge:['巨型'], glance:['看了一眼'], hardly:['幾乎沒有'], loose:['鬆了'], 'figure out':['想出'], predator:['掠食者'], bloom:['綻放'], detect:['察覺'], flock:['一大群鳥'], admire:['欽佩'], attempt:['試圖'], costume:['服裝'], entertain:['逗孩子們開心'], silence:['寂靜'], contribute:['提出'], responsibility:['負責'], vehicle:['電動車'], timid:['害羞'], resist:['抵擋','忍不住'], rate:['存活率'], scatter:['飛散'], desirable:['受到重視'], appreciate:['感謝'], rank:['軍階'], consume:['攝取'], injure:['傷了'], character:['主角'], mental:['身心'], bump:['撞到'], conceal:['躲過','藏在'], frown:['皺起了眉頭'], discourage:['使學生失去'], terror:['驚恐'], resign:['辭去職務'], dye:['染成'], penalty:['罰款'], tremble:['發抖'], temperature:['氣溫'], boast:['炫耀'], innocent:['並未犯下該罪行'], purchase:['購票'], district:['購物區'], cast:['投下'], spark:['激發'], kneel:['跪在'], gigantic:['巨樹'], adequate:['充足'], ladder:['高梯'], elderly:['長者'], faith:['信心'], hook:['魚鉤'], resolution:['新年新希望'], memorize:['記住'], inner:['內在'], pregnant:['孕婦'], changeable:['變化多端'], luxury:['享受'], massive:['嚴重'], various:['各種'], superior:['優異'], skip:['不吃'], sensitive:['敏銳'], significant:['顯著'], welfare:['福祉'], classify:['分成不同的類別'], shallow:['淺水區'], tight:['緊緊抓住'], tender:['軟嫩'], harmful:['傷害'], dig:['挖'], cub:['小熊'], seed:['南瓜籽'], trapped:['受困'], cruel:['惡作劇'], joyful:['喜悅'], prison:['越獄'], neglect:['疏於'], strengthen:['增強'], bite:['叮咬'], avalanche:['雪崩'], pure:['純'], suspicious:['起疑'], distract:['暫時忘記'], grumpy:['很不高興'], relieved:['鬆了一口氣'], allow:['允許遊客'], compete:['參加年度閱讀比賽'], focus:['專心'], repair:['修好'], invent:['創造'], continent:['大洲'], sniff:['嗅聞'] };
+// 初級字表（老師的 21 單元）補上的對照
+Object.entries({ horror:['驚恐'], active:['活力'], stop:['停下來'], bridge:['橋'], dead:['死'], absent:['沒有到校'], public:['大眾'], harvest:['收成'], add:['加入'], tomb:['古墓'], cousin:['表哥'], meal:['餐點'], respect:['尊重'], freezing:['冷得不得了'], middle:['中央'], response:['回覆'], foreign:['外語'], excellent:['優質'], rent:['租'], nearly:['將近'], step:['一步'], female:['雌'], famous:['聞名'], calm:['冷靜'], bottle:['一瓶'], crowd:['一大群人'], judge:['評斷'], delivery:['外送'], reply:['回覆'], alive:['維持生命'], view:['美景'], quickly:['迅速'], spread:['傳播'], fit:['不合'], spend:['花'], raise:['舉手'], contain:['含有'], propose:['提出'], sunset:['夕陽'], damage:['傷害'], favor:['一個忙'], rate:['成長率'], borrow:['借'], fold:['摺成'], whole:['全家'], island:['小島'], flow:['流經'], mean:['意思'], create:['創作'], pour:['倒入'], hurry:['加快腳步'], fever:['發高燒'], donate:['捐給'], ancient:['古'] }).forEach(([k,v]) => { KW[k] = (KW[k] || []).concat(v); });
 // 在例句中譯裡找出這個單字對應的中文，標成粗體（找不到就不標）
 function zhMark(x){
   const z = x.exZh, cands = [...(KW[x.w] || [])];
@@ -1552,11 +1554,22 @@ function zhMark(x){
   const i = z.indexOf(best);
   return esc(z.slice(0,i)) + '<b class="kw">' + esc(best) + '</b>' + esc(z.slice(i + best.length));
 }
-const blankRe = x => new RegExp('\\b' + x.w + '\\b');
-const canFill = x => blankRe(x).test(x.ex);
-function makeQuestion(x, pool, avoid){
-  let types = TYPES.filter(t => t !== avoid && (t !== 'listen' || canSpeak) && (t !== 'fill' || canFill(x)));
-  const type = types[Math.floor(Math.random()*types.length)];
+// 在例句裡找到這個單字（大小寫不拘，也接受字尾加 s / es，例如 Remember、lanterns）；m[0] 只含單字本身，字尾留在句子裡
+const LET = 'A-Za-z\\u00C0-\\u024F';
+const blankRe = x => new RegExp('(?<![' + LET + '])' + x.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=(?:e?s)?(?![' + LET + ']))', 'i');
+const findW = x => x.ex.match(blankRe(x));
+const canFill = x => !!findW(x);
+// 英文例句裡的單字標粗體
+const exMark = x => { const m = findW(x); if(!m) return esc(x.ex); const e = m.index + m[0].length + (x.ex.slice(m.index + m[0].length).match(/^(e?s)?/)[0].length);
+  return esc(x.ex.slice(0,m.index)) + '<b class="kw">' + esc(x.ex.slice(m.index,e)) + '</b>' + esc(x.ex.slice(e)); };
+// 例句填空題的比例：初級 50%，中級以上（英雄小隊）全部例句題
+const FILL_RATE = x => x.area === 'tw1' ? .5 : 1;
+function makeQuestion(x, pool, avoid, fillRate){
+  let types = TYPES.filter(t => t !== avoid && t !== 'fill' && (t !== 'listen' || canSpeak));
+  if(!types.length) types = TYPES.filter(t => t !== 'fill' && (t !== 'listen' || canSpeak));
+  const type = fillRate !== undefined && canFill(x) && Math.random() < fillRate ? 'fill'
+             : fillRate === undefined && canFill(x) && avoid !== 'fill' && Math.random() < 1/(types.length+1) ? 'fill'
+             : types[Math.floor(Math.random()*types.length)];
   if(pool.length < 4) pool = allWords;
   const seenW = new Set([x.w]), seenZ = new Set([x.zh]), others = [];
   for(const y of shuffle(pool.length >= 4 ? pool : allWords)){
@@ -1995,7 +2008,7 @@ function ensureQuestion(){
   const target = f && !f.moving && !h.walking && !G.ult && !G.beam ? f : null;
   if(!target){ G.cur = null; if(G.panel !== 'wait') renderWait(); return; }
   if(!G.cur || G.cur.enemy !== target || G.cur.stale){
-    const q = makeQuestion(target.w, G.pool, target.lastType);
+    const q = makeQuestion(target.w, G.pool, target.lastType, FILL_RATE(target.w));
     target.lastType = q.type;
     G.cur = { enemy:target, q };
     renderQ();
@@ -2017,7 +2030,7 @@ function renderQ(){
   let p;
   if(q.type === 'en2zh') p = `<div class="prompt w">${esc(x.w)}</div>${canSpeak ? `<button class="say" data-say="${esc(x.w)}">${IC.speaker}發音</button>` : ''}`;
   else if(q.type === 'zh2en') p = `<div class="prompt zh">${esc(x.zh)}<span class="pos">${esc(x.pos)}</span></div>`;
-  else { const m = x.ex.match(blankRe(x)); p = `<div class="prompt sent">${esc(x.ex.slice(0,m.index))}<span class="blank"></span>${esc(x.ex.slice(m.index + x.w.length))}</div><div class="trans">${zhMark(x)}</div>`; }
+  else { const m = findW(x); p = `<div class="prompt sent">${esc(x.ex.slice(0,m.index))}<span class="blank"></span>${esc(x.ex.slice(m.index + m[0].length))}</div><div class="trans">${zhMark(x)}</div>`; }
   const latin = q.type !== 'en2zh';
   document.getElementById('qp').innerHTML = `
     <div class="qhead"><span class="qlabel">${TYPE_LABEL[q.type]}</span><span class="tlab">怪物出手倒數</span></div>
@@ -2177,7 +2190,7 @@ function wordRow(x, extra=''){
   return `<div class="word">
     <div style="min-width:0">
       <div><span class="en">${esc(x.w)}</span> <span class="ipa">[${esc(x.ipa)}]</span><span class="pos">${esc(x.pos)}</span>　<span class="zh">${esc(x.zh)}</span>${extra}</div>
-      <div class="ex">${esc(x.ex)}</div><div class="exz">${zhMark(x)}</div>
+      <div class="ex">${exMark(x)}</div><div class="exz">${zhMark(x)}</div>
     </div>
     ${canSpeak ? `<button class="say" data-say="${esc(x.w)}" aria-label="播放 ${esc(x.w)} 的發音">${IC.speaker}</button>` : ''}
   </div>`;
@@ -2478,10 +2491,10 @@ function recruit(k){
 }
 function nextQ(){
   if(!Q.deck.length) Q.deck = shuffle(Q.words);
-  const x = Q.deck.shift(), q = makeQuestion(x, Q.pool, Q.cur && Q.cur.q.type);
+  const x = Q.deck.shift(), q = makeQuestion(x, Q.pool, Q.cur && Q.cur.q.type, FILL_RATE(x));
   Q.cur = { q, answered:false };
   const p = q.type === 'en2zh' ? `<div class="prompt w">${esc(x.w)}</div>` : q.type === 'zh2en' ? `<div class="prompt zh">${esc(x.zh)}<span class="pos">${esc(x.pos)}</span></div>`
-    : (() => { const m = x.ex.match(blankRe(x)); return `<div class="prompt sent">${esc(x.ex.slice(0,m.index))}<span class="blank"></span>${esc(x.ex.slice(m.index + x.w.length))}</div><div class="trans">${zhMark(x)}</div>`; })();
+    : (() => { const m = findW(x); return `<div class="prompt sent">${esc(x.ex.slice(0,m.index))}<span class="blank"></span>${esc(x.ex.slice(m.index + m[0].length))}</div><div class="trans">${zhMark(x)}</div>`; })();
   document.getElementById('qp').innerHTML = `<div class="qhead"><span class="qlabel">${TYPE_LABEL[q.type]}</span><span class="tlab">答對：放魔法 ＋${SQ.gain} 勇氣點</span></div>${p}
     <div class="opts">${q.labels.map((l,j) => `<button class="opt ${q.type !== 'en2zh' ? 'latin' : ''}" data-j="${j}"><span class="k">${j+1}</span>${esc(l)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
   document.querySelectorAll('#qp .opt').forEach(b => b.onclick = () => sqAnswer(+b.dataset.j));
@@ -2740,7 +2753,7 @@ function showHelp(){
       <p>連續答對 ${COMBO} 題會<b>回復 1 點生命</b>。被怪物打中會扣生命，勇者有 ${MAX_HP} 點生命，全部用完就失敗。</p>
       <p>越往上怪物越強：<span class="tag t0">入門</span>1 樓（初級塔 Unit 1–7）只有墨角兵，<span class="tag t1">進階</span>2 樓（Unit 8–14）加入疾行鬼，<span class="tag t2">挑戰</span>3 樓（Unit 15–21）再加入盾甲兵，<span class="tag t3">魔王</span>塔頂從整座塔隨機抽 ${TOP.n} 個字，最後由塔頂魔王登場。</p>
       <p><b>塔頂魔王</b>身上帶著 3 個單字，頭上有 3 個金色格子。每答對 1 題，勇者就蓄力一格；3 題都答對，才能放出金色劍氣打倒魔王。</p>
-      <p>題型有三種：看英文選中文、看中文選英文、例句填空。用電腦玩可以按鍵盤 1～4 作答。進度會自動存在這台裝置，下次打開會接著玩；首頁的<b>進度卡</b>可以截圖給老師看。</p>
+      <p>題型有看英文選中文、看中文選英文、聽發音選單字、例句填空。<b>初級塔約一半是例句填空，中級以上全部是例句填空</b>。用電腦玩可以按鍵盤 1～4 作答。進度會自動存在這台裝置，下次打開會接著玩；首頁的<b>進度卡</b>可以截圖給老師看。</p>
     </div>
     <h3 class="lead" style="font-family:var(--display);font-weight:900;color:var(--onDark);font-size:18px;letter-spacing:.08em;margin:6px 0 10px">怪物圖鑑</h3>
     <div class="bestiary">${Object.entries(KINDS).map(([k,K]) => `<div class="beast"><canvas data-kind="${k}" aria-hidden="true"></canvas><div><b>${K.name}</b><p>${K.desc}</p></div></div>`).join('')}</div>
