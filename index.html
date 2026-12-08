@@ -1704,8 +1704,8 @@ const TOWERS = [
       {w:"amateur", ipa:"ˋæmə͵tʃʊr", pos:"n.", zh:"業餘愛好者", ex:"Although he is an amateur photographer, his beautiful pictures have won several local awards.", exZh:"雖然他是業餘攝影愛好者，但他美麗的照片已獲得數個地方獎項。"},
     ]},
   ]},
-  { id:'t3', name:'中高級', en:'High-Intermediate', theme:'tw3', floors:[] },
-  { id:'t4', name:'高級', en:'Advanced', theme:'tw4', floors:[] },
+  { id:'t3', name:'中高級', en:'High-Intermediate', theme:'tw3', closed:true, floors:[] },   // closed：首頁顯示「暫時未開放」
+  { id:'t4', name:'高級', en:'Advanced', theme:'tw4', closed:true, floors:[] },
 ];
 
 /* 英雄小隊試玩關（中級／中高級／高級各一組，暫定單字，正式版換成老師字表） */
@@ -3009,11 +3009,11 @@ function showMap(){
       <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔 —</span></div>
       <p>答對單字主動出擊，一層一層冒險爬上塔頂</p>
     </header>
-    <div class="trial">試玩版：初級塔是勇者冒險，已換成老師的初級字表（21 單元、525 字）；中級塔是<b>英雄小隊</b>，已換成老師的 Level 3 字表（27 單元、810 字），試玩期間直接開放；中高級、高級先開放示範關，單字為暫定。</div>
+    <div class="trial">試玩版：初級塔是勇者冒險，已換成老師的初級字表（21 單元、525 字）；中級塔是<b>英雄小隊</b>，已換成老師的 Level 3 字表（27 單元、810 字），試玩期間直接開放；中高級、高級暫時未開放。</div>
     <div class="stages">
       ${TOWERS.map((t,i) => {
-        const fl = floorsOf(t), n = clearedN(t), demo = !fl.length && typeof SQUAD_WORDS !== 'undefined' && SQUAD_WORDS[t.id], open = (towerOpen(i) && fl.length) || demo, done = towerDone(t);
-        const status = demo ? `英雄小隊　${SQUAD_LV[lvOf(i)].team}（試玩示範關）` : !fl.length ? (towerOpen(i) ? '正式版開放' : `${TOWERS[i-1].name}塔全部破關後開放`) : !towerOpen(i) ? `${TOWERS[i-1].name}塔全部破關後開放` : done ? '整座塔全部破關' : `目前在 ${fl[n].name}`;
+        const fl = floorsOf(t), n = clearedN(t), demo = !t.closed && !fl.length && typeof SQUAD_WORDS !== 'undefined' && SQUAD_WORDS[t.id], open = !t.closed && ( (towerOpen(i) && fl.length) || demo), done = towerDone(t);
+        const status = t.closed ? '暫時未開放' : demo ? `英雄小隊　${SQUAD_LV[lvOf(i)].team}（試玩示範關）` : !fl.length ? (towerOpen(i) ? '正式版開放' : `${TOWERS[i-1].name}塔全部破關後開放`) : !towerOpen(i) ? `${TOWERS[i-1].name}塔全部破關後開放` : done ? '整座塔全部破關' : `目前在 ${fl[n].name}`;
         return `<article class="stage ${open ? '' : 'locked'}">
           <canvas data-tw="${i}" aria-hidden="true"></canvas>
           <div class="body">
@@ -3311,7 +3311,7 @@ function showSquadIntro(li = 0, fromTower){
   const L = SQUAD_LV[li], star = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   $app.innerHTML = `
     ${topbar(`${L.name}塔　英雄小隊`, fromTower !== undefined ? () => showTower(fromTower) : showMap)}
-    <div class="lvtabs" role="tablist">${SQUAD_LV.map((x,i) => `<button class="lvtab ${i === li ? 'on' : ''}" data-lv="${i}" role="tab" aria-selected="${i === li}">${x.name}<small>${x.team}</small></button>`).join('')}</div>
+    <div class="lvtabs" role="tablist">${SQUAD_LV.map((x,i) => TOWERS[x.tower].closed ? '' : `<button class="lvtab ${i === li ? 'on' : ''}" data-lv="${i}" role="tab" aria-selected="${i === li}">${x.name}<small>${x.team}</small></button>`).join('')}</div>
     <div class="trial">試玩版：這一關是英雄小隊示範關，單字為暫定。正式版每座塔一樣有 10 層。</div>
     <div class="sheet help">
       <p>你是站在最後面的<b>${L.mage.name}</b>。<b>答對單字</b>就會放魔法打最前面的怪物，同時賺 ${SQ.gain} 點勇氣點；連續答對 3 題會放出<b>全體雷擊</b>，再加 ${SQ.comboGain} 點。</p>
