@@ -3010,6 +3010,7 @@ function showMap(){
       <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔 —</span></div>
       <p>答對單字主動出擊，一層一層冒險爬上塔頂</p>
     </header>
+    <div class="trial">Rex 老師依照英檢各級字表精心設計，答對才能出招！從初級一路挑戰到高級，每天闖一個單元，邊玩邊背熟英檢單字。</div>
     <div class="stages">
       ${TOWERS.map((t,i) => {
         const fl = floorsOf(t), n = clearedN(t), demo = !t.closed && !fl.length && typeof SQUAD_WORDS !== 'undefined' && SQUAD_WORDS[t.id], open = !t.closed && ( (towerOpen(i) && fl.length) || demo), done = towerDone(t);
