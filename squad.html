@@ -95,6 +95,16 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .beast canvas{width:96px;height:auto;aspect-ratio:150/116;border-radius:6px;flex:none}
 .beast b{font-family:var(--display);font-size:17px;letter-spacing:.06em}
 .beast p{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.beast > div{flex:1;min-width:0}
+.beast .role{font-size:13px}
+.st3{display:grid;grid-template-columns:auto 1fr 30px;gap:4px 8px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.st3 .bar{height:7px;border-radius:4px;background:#0000001a;overflow:hidden}.st3 .bar i{display:block;height:100%;border-radius:4px}
+.st3 .n{text-align:right;font-variant-numeric:tabular-nums}
+.lineups .lu{padding:10px 0;border-top:1px solid #0000001a}.lineups h3 + .lu{border-top:0}
+.lineups .lu b{font-family:var(--display);font-size:16px}
+.lurow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.lurow span{background:#0000000f;border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;display:grid;gap:2px;color:var(--muted)}
+.lurow span i{font-style:normal;font-size:22px}
 .btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
 .pill{font-family:var(--latin);font-weight:700;font-size:14px;border:1.5px solid var(--line);border-radius:4px;padding:0 8px;color:var(--steel)}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:14px;flex-wrap:wrap}
@@ -3282,31 +3292,41 @@ const SQUAD_LV = [
     mon:{ hp:1, atk:1, spd:1, scale:1, colors:null, aura:null },
     wave:['grunt','grunt','runner','grunt','shield','runner','grunt','shield','runner','boss'],
     units:{
-      sword: { name:'劍士', cost:3, hp:7,  atk:2,   range:24,  spd:44, cd:.8,  desc:'近戰，攻擊快', look:{ tunic:'#3d5a72', cape:'#2c4356', plume:'#c9932e', s:1 } },
-      archer:{ name:'弓手', cost:4, hp:4,  atk:1.6, range:150, spd:38, cd:1.1, shots:1, desc:'遠距離射箭', look:{ tunic:'#3f6a5a', cape:'#4f7a4a', s:.95, hood:true, weapon:'bow' } },
-      guard: { name:'盾衛', cost:5, hp:18, atk:1,   range:30,  spd:30, cd:1.2, desc:'血量厚，擋在前面', look:{ tunic:'#7a4a3a', cape:'#4a3328', plume:'#a8463a', s:1.1, weapon:'spear', tower:true } },
+      guard: { name:'盾衛', cost:5, max:2, hp:18, atk:1,   range:30,  spd:30, cd:1.2, desc:'血量厚，擋在前面', look:{ tunic:'#7a4a3a', cape:'#4a3328', plume:'#a8463a', s:1.1, weapon:'spear', tower:true } },
+      archer:{ name:'弓手', cost:6, max:2, hp:3,  atk:1.1, range:150, spd:38, cd:1.1, shots:1, desc:'遠距離射箭', look:{ tunic:'#3f6a5a', cape:'#4f7a4a', s:.95, hood:true, weapon:'bow' } },
+      sword: { name:'劍士', cost:7, max:1, hp:7,  atk:3.6, range:24,  spd:44, cd:.8,  desc:'揮劍近戰，一刀很痛', look:{ tunic:'#3d5a72', cape:'#2c4356', plume:'#c9932e', s:1 } },
     } },
   { tower:2, name:'中高級', team:'騎士團', theme:'tw3', stars:2, every:5.5,
     mage:{ name:'大法師', dmg:2.8, storm:4, look:{ robe:'#2f3f8a', hat:'#1f2a66', orb:'#c3a2ff', trim:'#e0e6ea', beard:true, s:1.3 } },
-    mon:{ hp:1.9, atk:1.6, spd:1.08, scale:1.12, colors:['#5a3a6e','#3a4a7a','#6e3a4a'], aura:null },
+    mon:{ hp:2.1, atk:1.6, spd:1.08, scale:1.12, colors:['#5a3a6e','#3a4a7a','#6e3a4a'], aura:null },
     wave:['grunt','runner','grunt','shield','runner','runner','grunt','shield','grunt','runner','shield','boss'],
     units:{
-      sword: { name:'騎士',   cost:3, hp:12, atk:3.4, range:24,  spd:48, cd:.75, desc:'銀色鎧甲，攻擊又快又重', look:{ tunic:'#2f4f8a', cape:'#1f3566', helm:'#d3dade', band:'#c9932e', plume:'#eef1f3', blade:'#f4f8fa', s:1.08 } },
-      archer:{ name:'遊俠',   cost:4, hp:7,  atk:2.4, range:170, spd:40, cd:1,   shots:2, desc:'一次射出 2 支箭', look:{ tunic:'#2f6a4a', cape:'#25503a', s:1.02, hood:true, weapon:'bow', bowCol:'#5b3a22' } },
-      guard: { name:'重盾衛', cost:5, hp:30, atk:1.8, range:30,  spd:32, cd:1.1, desc:'紅色大盾，非常耐打', look:{ tunic:'#6a2f2f', cape:'#3a2020', helm:'#d3dade', band:'#c9932e', plume:'#c9932e', s:1.18, weapon:'spear', tower:true, shieldCol:'#8a2f2f', trim:'#e0e6ea' } },
+      guard: { name:'重盾衛', cost:5, max:2, hp:30, atk:1.8, range:30,  spd:32, cd:1.1, desc:'紅色大盾，非常耐打', look:{ tunic:'#6a2f2f', cape:'#3a2020', helm:'#d3dade', band:'#c9932e', plume:'#c9932e', s:1.18, weapon:'spear', tower:true, shieldCol:'#8a2f2f', trim:'#e0e6ea' } },
+      archer:{ name:'遊俠',   cost:6, max:2, hp:5,  atk:1.6, range:170, spd:40, cd:1,   shots:2, desc:'一次射出 2 支箭', look:{ tunic:'#2f6a4a', cape:'#25503a', s:1.02, hood:true, weapon:'bow', bowCol:'#5b3a22' } },
+      sword: { name:'騎士',   cost:7, max:1, hp:12, atk:6, range:24,  spd:48, cd:.75, desc:'銀色鎧甲，攻擊又快又重', look:{ tunic:'#2f4f8a', cape:'#1f3566', helm:'#d3dade', band:'#c9932e', plume:'#eef1f3', blade:'#f4f8fa', s:1.08 } },
     } },
   { tower:3, name:'高級', team:'聖光英雄', theme:'tw4', stars:3, every:4.6,
     mage:{ name:'大賢者', dmg:5, storm:7, look:{ robe:'#efe6cc', hat:'#efe6cc', orb:'#fff09a', trim:'#d9a93a', beard:true, s:1.4 } },
-    mon:{ hp:5.6, atk:3.3, spd:1.2, scale:1.24, colors:['#3a2450','#5a1f30','#1f3a4a'], aura:'rgba(220,40,80,.9)' },
+    mon:{ hp:4.8, atk:3.1, spd:1.2, scale:1.24, colors:['#3a2450','#5a1f30','#1f3a4a'], aura:'rgba(220,40,80,.9)' },
     wave:['runner','grunt','shield','runner','runner','grunt','shield','runner','shield','grunt','runner','shield','runner','boss'],
     units:{
-      sword: { name:'聖騎士',   cost:3, hp:20, atk:5.6, range:26,  spd:52, cd:.7, desc:'金色翼盔，發光聖劍', look:{ tunic:'#3a3f7a', cape:'#efe6cc', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', blade:'#e4f8ff', bladeGlow:'#7fd8ff', glow:'rgba(255,226,130,.95)', s:1.15 } },
-      archer:{ name:'精靈弓手', cost:4, hp:11, atk:4,   range:190, spd:42, cd:.95, shots:2, splash:.5, desc:'魔法箭會炸到旁邊的怪', look:{ tunic:'#2f7a6a', cape:'#9fd8b8', s:1.08, hood:true, weapon:'bow', bowCol:'#e0c060', bladeGlow:'#9ff5c8', glow:'rgba(160,255,200,.9)' } },
-      guard: { name:'聖盾守衛', cost:5, hp:50, atk:3,   range:30,  spd:34, cd:1,  desc:'金色聖盾，幾乎打不倒', look:{ tunic:'#efe6cc', cape:'#3a5a9a', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', s:1.25, weapon:'spear', tower:true, blade:'#fff3c4', bladeGlow:'#f2c45a', shieldCol:'#e3b84a', trim:'#ffffff', glow:'rgba(255,226,130,.9)' } },
+      guard: { name:'聖盾守衛', cost:5, max:2, hp:50, atk:3,   range:30,  spd:34, cd:1,  desc:'金色聖盾，幾乎打不倒', look:{ tunic:'#efe6cc', cape:'#3a5a9a', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', s:1.25, weapon:'spear', tower:true, blade:'#fff3c4', bladeGlow:'#f2c45a', shieldCol:'#e3b84a', trim:'#ffffff', glow:'rgba(255,226,130,.9)' } },
+      archer:{ name:'精靈弓手', cost:6, max:2, hp:8,  atk:2.8, range:190, spd:42, cd:.95, shots:2, splash:.5, desc:'魔法箭會炸到旁邊的怪', look:{ tunic:'#2f7a6a', cape:'#9fd8b8', s:1.08, hood:true, weapon:'bow', bowCol:'#e0c060', bladeGlow:'#9ff5c8', glow:'rgba(160,255,200,.9)' } },
+      sword: { name:'聖騎士',   cost:7, max:1, hp:20, atk:9.5, range:26,  spd:52, cd:.7, desc:'金色翼盔，發光聖劍', look:{ tunic:'#3a3f7a', cape:'#efe6cc', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', blade:'#e4f8ff', bladeGlow:'#7fd8ff', glow:'rgba(255,226,130,.95)', s:1.15 } },
     } },
 ];
-const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:60, atk:3, spd:13, cd:1.4 } };
-const SQ = { cap:4, start:3, gain:2, comboGain:2, max:20, first:4 };
+const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:80, atk:4.5, spd:13, cd:1.4 } };
+const ROLE = { guard:'前排坦克，最先召喚擋住攻擊', archer:'後排遠攻，血少，躲在盾後面射', sword:'近戰主力，攻擊最強' };
+const UICON = { guard:'🛡️', archer:'🏹', sword:'⚔️' };
+const LINEUPS = [['均衡型陣容',['guard','guard','archer','sword']], ['攻擊型陣容',['guard','archer','archer','sword']], ['防守型陣容',['guard','guard','archer','archer']]];
+/* 說明頁的能力條：依實際數值換算，同一級裡最高的 = 100（攻擊力 = 每秒傷害） */
+function unitBars(L, k){
+  const v = U => ({ hp:U.hp, atk:U.atk*(U.shots||1)*(1+(U.splash||0))/U.cd, rng:U.range }), all = Object.values(L.units).map(v), me = v(L.units[k]);
+  return [['生命值','hp','#4f9a5f'],['攻擊力','atk','#d0605a'],['攻擊距離','rng','#4f7fc0']].map(([lab,key,col]) => {
+    const n = Math.max(5, Math.round(100*me[key]/Math.max(...all.map(x => x[key]))));
+    return `<span>${lab}</span><span class="bar"><i style="width:${n}%;background:${col}"></i></span><span class="n">${n}</span>`; }).join('');
+}
+const SQ = { cap:4, start:5, gain:3, comboGain:2, max:20, first:4 };
 let Q = null;
 function stopSquad(){ if(Q){ Q.dead = true; cancelAnimationFrame(Q.raf); } }
 const lvOf = tower => Math.max(0, SQUAD_LV.findIndex(L => L.tower === tower));
@@ -3319,13 +3339,17 @@ function showSquadIntro(li = 0, fromTower){
     <div class="lvtabs" role="tablist">${SQUAD_LV.map((x,i) => TOWERS[x.tower].closed ? '' : `<button class="lvtab ${i === li ? 'on' : ''}" data-lv="${i}" role="tab" aria-selected="${i === li}">${x.name}<small>${x.team}</small></button>`).join('')}</div>
     <div class="sheet help">
       <p>你是站在最後面的<b>${L.mage.name}</b>。<b>答對單字</b>就會放魔法打最前面的怪物，同時賺 ${SQ.gain} 點勇氣點；連續答對 3 題會放出<b>全體雷擊</b>，再加 ${SQ.comboGain} 點。</p>
-      <p>用勇氣點<b>召喚英雄</b>（同時最多 ${SQ.cap} 位），英雄會自己往前衝。怪物衝到法師面前會扣生命。</p>
+      <p>用勇氣點<b>召喚英雄</b>，英雄會自己往前衝。<b>先召喚${L.units.guard.name}</b>擋在前面抵擋攻擊，再加${L.units.archer.name}和${L.units.sword.name}。怪物衝到法師面前會扣生命。</p>
+      <p>同時最多 ${SQ.cap} 位英雄：${Object.values(L.units).map(U => `${U.name} ${U.max} 位`).join('、')}。</p>
       <p>打倒全部 ${L.wave.length} 隻怪物（最後一隻是魔王）就能上樓。</p>
       <p class="lvpow">英雄強度 <b class="st">${star(L.stars)}</b>　怪物強度 <b class="st bad">${star(L.stars)}</b></p>
     </div>
     <div class="bestiary">
       <div class="beast"><canvas data-mage="1" aria-hidden="true"></canvas><div><b>${L.mage.name}（你）</b><p>每答對 1 題放一次魔法</p></div></div>
-      ${Object.entries(L.units).map(([k,U]) => `<div class="beast"><canvas data-unit="${k}" aria-hidden="true"></canvas><div><b>${U.name}　${U.cost} 點</b><p>${U.desc}</p></div></div>`).join('')}
+      ${Object.entries(L.units).map(([k,U]) => `<div class="beast"><canvas data-unit="${k}" aria-hidden="true"></canvas><div><b>${U.name}　${U.cost} 點</b><p>${U.desc}</p><p class="role">定位：${ROLE[k]}<br>召喚上限：${U.max} 位</p><div class="st3">${unitBars(L,k)}</div></div></div>`).join('')}
+    </div>
+    <div class="sheet lineups"><h3>最多 ${SQ.cap} 位英雄：陣容範例</h3>
+      ${LINEUPS.map(([n,ks]) => `<div class="lu"><b>${n}｜${ks.reduce((a,k) => a + L.units[k].cost, 0)} 點</b><div class="lurow">${ks.map(k => `<span><i aria-hidden="true">${UICON[k]}</i>${L.units[k].name}</span>`).join('')}</div></div>`).join('')}
     </div>
     <button class="btn gold full" id="go">${IC.sword}${fromTower !== undefined && TOWERS[fromTower].floors.length ? '回到塔內選單元' : '開始示範關卡'}</button>`;
   const T = THEMES[L.theme];
@@ -3363,7 +3387,7 @@ function startSquad(li = 0, st){
       <div class="grp">怪物 <span class="num" id="left"></span></div>
     </div>
     <div class="tip" id="tip"></div>
-    <div class="recruit">${Object.entries(L.units).map(([k,U]) => `<button class="rbtn" data-r="${k}"><b>${U.name}</b><span>${U.cost} 點</span></button>`).join('')}</div>
+    <div class="recruit">${Object.entries(L.units).map(([k,U]) => `<button class="rbtn" data-r="${k}"><b>${U.name}</b><span>${U.cost} 點・最多 ${U.max}</span></button>`).join('')}</div>
     <div class="qp" id="qp"></div>`;
   Q.cv = document.getElementById('cv'); Q.g = Q.cv.getContext('2d');
   audio();
@@ -3380,12 +3404,13 @@ function sqHud(){
   document.getElementById('pts').textContent = Q.pts;
   document.getElementById('left').textContent = `${Q.total - Q.killed} / ${Q.total}`;
   const full = Q.units.filter(u => u.hp > 0).length >= SQ.cap;
-  document.querySelectorAll('[data-r]').forEach(b => { b.disabled = Q.pts < Q.L.units[b.dataset.r].cost || Q.over || full; b.classList.toggle('ready', !b.disabled); });
+  document.querySelectorAll('[data-r]').forEach(b => { const U = Q.L.units[b.dataset.r]; b.disabled = Q.pts < U.cost || Q.over || full || Q.units.filter(u => u.hp > 0 && u.kind === b.dataset.r).length >= U.max; b.classList.toggle('ready', !b.disabled); });
 }
 function recruit(k){
   const U = Q && Q.L.units[k];
   if(!Q || Q.over || Q.paused || Q.pts < U.cost) return;
   if(Q.units.filter(u => u.hp > 0).length >= SQ.cap){ Q.banner = { text:`隊伍最多 ${SQ.cap} 位英雄`, t:1.2 }; return; }
+  if(Q.units.filter(u => u.hp > 0 && u.kind === k).length >= U.max){ Q.banner = { text:`${U.name}最多 ${U.max} 位`, t:1.2 }; return; }
   Q.pts -= U.cost; sfx('combo'); Q.sent++;
   Q.units.push(Object.assign({ kind:k, x:Q.hero.x + 10, y:0, hp:U.hp, maxHp:U.hp, cdT:0, slash:-1, dash:0, hurt:0, fall:0, walking:true, dying:0, t:Math.random()*3 }, U.look));
   sqInk(Q.hero.x + 14, GROUND - 20, Q.L.mage.look.orb, 10, 90);
@@ -3486,7 +3511,8 @@ function sqUpdate(dt){
       }
     }else{
       const ahead = team.filter(o => o !== u && o.x >= u.x && o.kind !== 'archer').sort((a,b) => a.x - b.x)[0];   // 不要疊在同一個位置
-      const lim = Math.min(W*.68, ahead && u.kind !== 'archer' ? ahead.x - 26 : ahead ? ahead.x - 30 : Infinity);
+      let lim = Math.min(W*.68, ahead && u.kind !== 'archer' ? ahead.x - 26 : ahead ? ahead.x - 30 : Infinity);
+      if(tgt && u.kind !== 'archer' && d < 160) lim = Math.max(lim, tgt.x - U.range + 2);   // 近戰：怪物停在攻擊距離外時，往前補一步（修正劍士不攻擊）
       u.walking = u.x < lim - .5; if(u.walking) u.x = Math.min(lim, u.x + U.spd*dt);
     }
   }
@@ -3541,11 +3567,11 @@ function sqTip(){
   if(Q.over) k = '';
   else if(Q.time - Q.bossAt < 6) { k = 'boss'; t = `👑 魔王血很厚！派<b>${U.guard.name}</b>擋在前面，<b>${U.archer.name}</b>從後面射`; }
   else if(Q.time - Q.hurtAt < 3 && !team.length) { k = 'hurt'; t = '💥 法師被打到了！快召喚英雄擋住怪物'; }
-  else if(near && !team.length && Q.pts >= cheap) { k = 'danger'; t = '⚠️ 怪物靠近了！點下面的按鈕召喚英雄'; }
+  else if(near && !team.length && Q.pts >= cheap) { k = 'danger'; t = `⚠️ 怪物靠近了！快召喚<b>${U.guard.name}</b>擋住牠`; }
   else if(near && !team.length) { k = 'danger2'; t = '⚠️ 怪物靠近了！快答對題目，用魔法打牠'; }
   else if(team.length >= SQ.cap) { k = 'full'; t = '🛡️ 隊伍滿了，繼續答題放魔法、存點數'; }
-  else if(!Q.sent && Q.pts >= cheap) { k = 'first'; t = `👇 點數夠了！點「<b>${U.sword.name}</b>」召喚第一位英雄`; }
-  else if(!Q.sent) { k = 'start'; t = `✏️ 答對題目會放魔法，還能賺<b>勇氣點</b>，${cheap} 點就能召喚英雄`; }
+  else if(!Q.sent && Q.pts >= cheap) { k = 'first'; t = `👇 先點「<b>${U.guard.name}</b>」召喚盾牌兵，擋住怪物的攻擊`; }
+  else if(!Q.sent) { k = 'start'; t = `✏️ 答對題目會放魔法，還能賺<b>勇氣點</b>，${U.guard.cost} 點就能召喚<b>${U.guard.name}</b>`; }
   else if(Q.pts >= U.guard.cost && live.some(m => m.kind === 'shield' || m.kind === 'boss')) { k = 'guard'; t = `💡 盾甲兵很硬，派<b>${U.guard.name}</b>頂在前面最穩`; }
   else if(Q.streak >= 2 && Q.streak % 3 === 2) { k = 'combo'; t = '🔥 再答對 1 題就會放出<b>全體雷擊</b>！'; }
   else { k = 'go'; t = '⚔️ 繼續答題放魔法，看準時機召喚英雄'; }
