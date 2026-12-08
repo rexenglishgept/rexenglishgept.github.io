@@ -2411,7 +2411,7 @@ const SQUAD_LV = [
     } },
 ];
 const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:60, atk:3, spd:13, cd:1.4 } };
-const SQ = { cap:6, start:3, gain:2, comboGain:2, max:20, first:4 };
+const SQ = { cap:4, start:3, gain:2, comboGain:2, max:20, first:4 };
 let Q = null;
 function stopSquad(){ if(Q){ Q.dead = true; cancelAnimationFrame(Q.raf); } }
 const lvOf = tower => Math.max(0, SQUAD_LV.findIndex(L => L.tower === tower));
@@ -2563,6 +2563,7 @@ function sqUpdate(dt){
   Q.time += dt;
   const live = Q.mons.filter(m => m.state === 'walk'), team = Q.units.filter(u => u.hp > 0);
   // 出怪
+  if(!live.length && Q.time > SQ.first && Q.spawnT > 1.2) Q.spawnT = 1.2;   // 場上沒怪了：下一隻馬上出來，答得快的人不用乾等
   Q.spawnT -= dt;
   if(Q.wave.length && Q.spawnT <= 0 && !(Q.wave[0] === 'boss' && live.length > 1)){ sqSpawn(); Q.spawnT = Q.L.every; }
   // 英雄
