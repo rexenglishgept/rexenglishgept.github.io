@@ -838,7 +838,872 @@ const TOWERS = [
       {w:"shelf", ipa:"ʃɛlf", pos:"n.", zh:"架子；書架", ex:"My father placed several interesting science books on the wooden shelf beside my desk.", exZh:"爸爸將幾本有趣的科學書籍放在我書桌旁的木製書架上。"},
     ]},
   ]},
-  { id:'t2', name:'中級', en:'Intermediate', theme:'tw2', floors:[] },
+  { id:'t2', name:'中級', en:'Intermediate', theme:'tw2', levels:3, sub:'Level 3', squad:true, trial:true, floors:[
+    { lv:1, unit:1, zh:'Unit 1', words:[
+      {w:"acquaint", ipa:"əˋkwent", pos:"v.", zh:"使熟悉", ex:"The teacher used several activities to acquaint students with the culture of Japan.", exZh:"老師利用幾項活動讓學生熟悉日本文化。"},
+      {w:"produce", ipa:"prəˋdus", pos:"v.", zh:"生產", ex:"This factory uses recycled materials to produce environmentally friendly products for local customers.", exZh:"這間工廠使用回收材料為當地顧客生產環保產品。"},
+      {w:"diligent", ipa:"ˋdɪlədʒənt", pos:"adj.", zh:"勤奮的", ex:"The diligent student spends two hours reviewing English vocabulary every evening after dinner.", exZh:"這位勤奮的學生每天晚餐後花兩個小時複習英文單字。"},
+      {w:"gratitude", ipa:"ˋgrætətjud", pos:"n.", zh:"感激", ex:"The students expressed their gratitude to the teacher for her patience and support.", exZh:"學生們對老師的耐心與支持表達感激之情。"},
+      {w:"revenge", ipa:"rɪˋvɛndʒ", pos:"n.", zh:"報復", ex:"Instead of seeking revenge, he decided to forgive the people who had hurt him.", exZh:"他沒有尋求報復，而是決定原諒那些曾經傷害他的人。"},
+      {w:"commute", ipa:"kəˋmjut", pos:"v.", zh:"通勤", ex:"Many office workers commute to the city by train to avoid heavy traffic.", exZh:"許多上班族搭火車到市區通勤，以避開擁擠的交通。"},
+      {w:"succeed", ipa:"səkˋsid", pos:"v.", zh:"成功", ex:"If you remain patient and work hard, you will eventually succeed in life.", exZh:"如果你保持耐心並努力工作，最終將在人生中取得成功。"},
+      {w:"document", ipa:"ˋdɑkjəmənt", pos:"n.", zh:"文件；v. 記錄", ex:"Scientists use photographs and videos to document changes in the natural environment over time.", exZh:"科學家利用照片和影片記錄自然環境隨時間產生的變化。"},
+      {w:"product", ipa:"ˋprɑdəkt", pos:"n.", zh:"產品", ex:"The company developed a new product that helps people save energy at home.", exZh:"這家公司開發了一項能幫助人們在家節省能源的新產品。"},
+      {w:"tender", ipa:"ˋtɛndɚ", pos:"adj.", zh:"溫柔的；嫩的", ex:"The mother gave her frightened child a tender hug to make him feel safe.", exZh:"母親溫柔地擁抱受到驚嚇的孩子，讓他感到安心。"},
+      {w:"current", ipa:"ˋkɝənt", pos:"adj.", zh:"目前的；n. 水流", ex:"The government is looking for better ways to deal with the current housing problem.", exZh:"政府正在尋找更好的方法來處理目前的住房問題。"},
+      {w:"necessity", ipa:"nəˋsɛsətɪ", pos:"n.", zh:"必需品", ex:"Clean drinking water is a basic necessity for people living anywhere in the world.", exZh:"乾淨的飲用水是世界各地人們的基本必需品。"},
+      {w:"evolution", ipa:"͵ɛvəˋluʃən", pos:"n.", zh:"演化", ex:"Scientists study the evolution of animals to understand how they adapt to changing environments.", exZh:"科學家研究動物的演化，以了解牠們如何適應不斷變化的環境。"},
+      {w:"route", ipa:"rut", pos:"n.", zh:"路線", ex:"We chose a different route to the mountains because the main road was closed.", exZh:"由於主要道路封閉，我們選擇了另一條前往山區的路線。"},
+      {w:"race", ipa:"res", pos:"n.", zh:"種族；競賽", ex:"Everyone should receive equal opportunities regardless of their race, religion, or cultural background.", exZh:"無論種族、宗教或文化背景為何，每個人都應該獲得平等的機會。"},
+      {w:"construct", ipa:"kənˋstrʌkt", pos:"v.", zh:"建造", ex:"The government plans to construct a new bridge connecting the two small towns.", exZh:"政府計畫建造一座連接這兩個小鎮的新橋。"},
+      {w:"disease", ipa:"dɪˋziz", pos:"n.", zh:"疾病", ex:"Regular exercise and a balanced diet can reduce the risk of heart disease.", exZh:"規律運動和均衡飲食可以降低心臟病的風險。"},
+      {w:"insert", ipa:"ɪnˋsɝt", pos:"v.", zh:"插入", ex:"Please insert your card into the machine and follow the instructions on the screen.", exZh:"請將你的卡片插入機器，並按照螢幕上的指示操作。"},
+      {w:"surround", ipa:"səˋraʊnd", pos:"v.", zh:"圍繞", ex:"Tall mountains surround the peaceful village, protecting it from strong winds during winter.", exZh:"高山環繞著這座寧靜的村莊，使它在冬季免受強風吹襲。"},
+      {w:"drowsy", ipa:"ˋdraʊzɪ", pos:"adj.", zh:"昏昏欲睡的", ex:"The medicine made him feel drowsy, so he decided not to drive home.", exZh:"這種藥讓他感到昏昏欲睡，因此他決定不開車回家。"},
+      {w:"ignore", ipa:"ɪgˋnor", pos:"v.", zh:"忽視", ex:"You should never ignore warning signs when exploring unfamiliar places in the mountains.", exZh:"在山區探索陌生地點時，你絕不應該忽視警告標誌。"},
+      {w:"leap", ipa:"lip", pos:"v.", zh:"跳躍", ex:"The frightened deer tried to leap over the fence and escape into the forest.", exZh:"受驚的鹿試圖跳過圍欄，逃進森林裡。"},
+      {w:"abandon", ipa:"əˋbændən", pos:"v.", zh:"拋棄", ex:"The villagers were forced to abandon their homes after the river flooded the entire area.", exZh:"河水淹沒整個地區後，村民們被迫拋棄自己的家園。"},
+      {w:"essential", ipa:"ɪˋsɛnʃəl", pos:"adj.", zh:"不可或缺的", ex:"Good communication skills are essential for building strong relationships with people from different backgrounds.", exZh:"良好的溝通技巧對於與不同背景的人建立穩固的關係不可或缺。"},
+      {w:"inferiority", ipa:"ɪn͵fɪrɪˋɔrətɪ", pos:"n.", zh:"自卑", ex:"Constantly comparing yourself with others may lead to a deep sense of inferiority.", exZh:"經常將自己與他人比較，可能會導致強烈的自卑感。"},
+      {w:"gamble", ipa:"ˋgæmbəl", pos:"v.", zh:"賭博", ex:"Some people gamble their savings away without considering the serious consequences of their actions.", exZh:"有些人在賭博中輸光積蓄，卻沒有考慮自己行為的嚴重後果。"},
+      {w:"barrier", ipa:"ˋbærɪɚ", pos:"n.", zh:"障礙", ex:"Language can become a major barrier when people from different countries try to communicate.", exZh:"當來自不同國家的人試圖溝通時，語言可能成為一大障礙。"},
+      {w:"valuable", ipa:"ˋvæljəbəl", pos:"adj.", zh:"有價值的", ex:"Traveling abroad provides young people with valuable opportunities to experience different cultures and lifestyles.", exZh:"出國旅行為年輕人提供體驗不同文化與生活方式的寶貴機會。"},
+      {w:"grave", ipa:"grev", pos:"n.", zh:"墳墓；adj. 嚴重的", ex:"The rapid destruction of forests poses a grave threat to many endangered animal species.", exZh:"森林的快速破壞對許多瀕危動物物種構成嚴重威脅。"},
+      {w:"evaluate", ipa:"ɪˋvæljʊ͵et", pos:"v.", zh:"評估", ex:"Teachers evaluate students' progress through regular tests, classroom activities, and individual learning projects.", exZh:"老師透過定期測驗、課堂活動及個人學習專題來評估學生的進步情況。"},
+    ]},
+    { lv:1, unit:2, zh:'Unit 2', words:[
+      {w:"reduce", ipa:"rɪˋdus", pos:"v.", zh:"減少", ex:"Taking public transportation instead of driving can help reduce air pollution in cities.", exZh:"搭乘大眾運輸工具而不是開車，有助於減少城市中的空氣污染。"},
+      {w:"tend to", ipa:"tɛnd tu", pos:"phr.", zh:"傾向於", ex:"Children tend to learn new languages more quickly when they are exposed to them daily.", exZh:"當孩子每天接觸新語言時，他們往往能更快地學會這些語言。"},
+      {w:"estimate", ipa:"ˋɛstə͵met", pos:"v.", zh:"估計", ex:"Experts estimate that thousands of people will attend the international music festival next month.", exZh:"專家估計下個月將有數千人參加這場國際音樂節。"},
+      {w:"bold", ipa:"bold", pos:"adj.", zh:"大膽的", ex:"The young inventor made a bold decision to introduce his unusual product to the public.", exZh:"這位年輕的發明家做了一個大膽的決定，向大眾介紹他不尋常的產品。"},
+      {w:"poisonous", ipa:"ˋpɔɪzṇəs", pos:"adj.", zh:"有毒的", ex:"Some wild mushrooms are poisonous and can cause serious health problems if accidentally eaten.", exZh:"有些野生蘑菇有毒，如果不小心食用，可能會造成嚴重的健康問題。"},
+      {w:"march", ipa:"mɑrtʃ", pos:"v.", zh:"行進", ex:"Hundreds of soldiers marched through the streets during the celebration of the national holiday.", exZh:"數百名士兵在國慶慶祝活動期間列隊行進於街道上。"},
+      {w:"extraordinary", ipa:"ɪkˋstrɔrdṇ͵ɛrɪ", pos:"adj.", zh:"非凡的", ex:"The young musician showed extraordinary talent and won several international competitions before turning fifteen.", exZh:"這位年輕音樂家展現非凡的才華，在十五歲之前就贏得數場國際比賽。"},
+      {w:"damage", ipa:"ˋdæmɪdʒ", pos:"v.", zh:"損害", ex:"Too much sunlight can damage your skin and increase your risk of developing cancer.", exZh:"過多的陽光會損害你的皮膚，並增加罹患癌症的風險。"},
+      {w:"chain", ipa:"tʃen", pos:"n.", zh:"鏈條；連鎖店", ex:"The popular restaurant chain plans to open several new stores across the country next year.", exZh:"這家受歡迎的連鎖餐廳計畫明年在全國開設數家新店。"},
+      {w:"squeeze", ipa:"skwiz", pos:"v.", zh:"擠壓", ex:"She squeezed some fresh lemon juice into the glass before adding water and sugar.", exZh:"她將一些新鮮檸檬汁擠入杯中，然後加入水和糖。"},
+      {w:"authority", ipa:"əˋθɔrətɪ", pos:"n.", zh:"權力", ex:"The school principal has the authority to make important decisions concerning students and teachers.", exZh:"校長有權力做出與學生及老師有關的重要決定。"},
+      {w:"various", ipa:"ˋvɛrɪəs", pos:"adj.", zh:"各種各樣的", ex:"The museum offers various activities that help visitors learn about history and different cultures.", exZh:"這座博物館提供各種活動，幫助遊客了解歷史及不同文化。"},
+      {w:"impression", ipa:"ɪmˋprɛʃən", pos:"n.", zh:"印象", ex:"Arriving on time and dressing neatly can help you make a good first impression.", exZh:"準時抵達和穿著整潔可以幫助你留下良好的第一印象。"},
+      {w:"headline", ipa:"ˋhɛd͵laɪn", pos:"n.", zh:"新聞標題", ex:"The shocking headline attracted thousands of readers to the news website within an hour.", exZh:"這個令人震驚的新聞標題在一小時內吸引數千名讀者瀏覽新聞網站。"},
+      {w:"publish", ipa:"ˋpʌblɪʃ", pos:"v.", zh:"出版", ex:"The writer hopes to publish her first novel before the end of this year.", exZh:"這位作家希望在今年年底前出版她的第一本小說。"},
+      {w:"native", ipa:"ˋnetɪv", pos:"adj.", zh:"原產的；n. 當地人", ex:"These colorful birds are native to Australia and cannot be found naturally anywhere else.", exZh:"這些色彩鮮豔的鳥類原產於澳洲，在其他地方無法自然發現牠們的蹤跡。"},
+      {w:"moisture", ipa:"ˋmɔɪstʃɚ", pos:"n.", zh:"水分", ex:"Plants need enough moisture in the soil to grow properly during the hot summer.", exZh:"植物在炎熱的夏季需要土壤中有足夠的水分才能正常生長。"},
+      {w:"protect", ipa:"prəˋtɛkt", pos:"v.", zh:"保護", ex:"The government has introduced new laws to protect endangered animals from illegal hunting.", exZh:"政府已制定新法律，保護瀕危動物免受非法獵捕。"},
+      {w:"lecture", ipa:"ˋlɛktʃɚ", pos:"n.", zh:"演講", ex:"The professor gave an interesting lecture about the effects of technology on modern society.", exZh:"教授針對科技對現代社會的影響，發表了一場有趣的演講。"},
+      {w:"meaningless", ipa:"ˋminɪŋlɪs", pos:"adj.", zh:"無意義的", ex:"Life may seem meaningless to people who have lost their goals and sense of purpose.", exZh:"對於失去目標和人生方向的人而言，生活可能顯得毫無意義。"},
+      {w:"internal", ipa:"ɪnˋtɝnəl", pos:"adj.", zh:"內部的", ex:"The doctor examined the patient carefully to check whether his internal organs were damaged.", exZh:"醫生仔細檢查病人，確認他的內部器官是否受到損傷。"},
+      {w:"industrial", ipa:"ɪnˋdʌstrɪəl", pos:"adj.", zh:"工業的", ex:"Rapid industrial development has created many jobs but also caused serious environmental problems.", exZh:"快速的工業發展創造許多工作機會，但也造成嚴重的環境問題。"},
+      {w:"mislead", ipa:"mɪsˋlid", pos:"v.", zh:"誤導", ex:"Some advertisements intentionally mislead customers by providing incorrect information about the products they sell.", exZh:"有些廣告故意提供不正確的產品資訊來誤導顧客。"},
+      {w:"classify", ipa:"ˋklæsə͵faɪ", pos:"v.", zh:"分類", ex:"Scientists classify animals into different groups based on their physical features and natural behavior.", exZh:"科學家根據動物的身體特徵及自然行為，將牠們分成不同類別。"},
+      {w:"appliance", ipa:"əˋplaɪəns", pos:"n.", zh:"家電", ex:"Modern households use many electrical appliances to save time and make daily life easier.", exZh:"現代家庭使用許多電器來節省時間，並讓日常生活更加便利。"},
+      {w:"threaten", ipa:"ˋθrɛtṇ", pos:"v.", zh:"威脅", ex:"Climate change continues to threaten the survival of many animals living in polar regions.", exZh:"氣候變遷持續威脅許多生活在極地地區的動物的生存。"},
+      {w:"similar", ipa:"ˋsɪməlɚ", pos:"adj.", zh:"相似的", ex:"Although the two brothers have similar appearances, their personalities are completely different from each other.", exZh:"雖然這兩兄弟的外貌相似，但他們的個性卻完全不同。"},
+      {w:"dramatic", ipa:"drəˋmætɪk", pos:"adj.", zh:"劇烈的", ex:"The city has experienced dramatic changes since the construction of the new railway station.", exZh:"自從新火車站建成後，這座城市經歷了劇烈的變化。"},
+      {w:"jail", ipa:"dʒel", pos:"n.", zh:"監獄", ex:"The man was sent to jail after being found guilty of stealing valuable paintings.", exZh:"這名男子因偷竊珍貴畫作被判有罪，隨後被送進監獄。"},
+      {w:"achieve", ipa:"əˋtʃiv", pos:"v.", zh:"達成", ex:"Students who set clear goals and study regularly are more likely to achieve success.", exZh:"設定明確目標並定期學習的學生更有可能取得成功。"},
+    ]},
+    { lv:1, unit:3, zh:'Unit 3', words:[
+      {w:"coward", ipa:"ˋkaʊɚd", pos:"n.", zh:"懦夫", ex:"He refused to act like a coward when his friends were facing serious danger.", exZh:"當朋友面臨嚴重危險時，他拒絕表現得像個懦夫。"},
+      {w:"bloom", ipa:"blum", pos:"v.", zh:"開花", ex:"These beautiful flowers usually bloom in early spring when the weather becomes warmer.", exZh:"這些美麗的花通常在天氣轉暖的初春開花。"},
+      {w:"honor", ipa:"ˋɑnɚ", pos:"n.", zh:"榮譽", ex:"It was a great honor for the young scientist to receive this international award.", exZh:"對這位年輕科學家而言，獲得這項國際獎項是莫大的榮譽。"},
+      {w:"attachment", ipa:"əˋtætʃmənt", pos:"n.", zh:"附件；依戀", ex:"Please check the attachment in my email for further details about the upcoming meeting.", exZh:"請查看我電子郵件中的附件，以了解即將舉行的會議詳情。"},
+      {w:"conservative", ipa:"kənˋsɝvətɪv", pos:"adj.", zh:"保守的", ex:"My grandparents have conservative views about how young people should dress in public places.", exZh:"我的祖父母對年輕人在公共場合的穿著持有保守的看法。"},
+      {w:"description", ipa:"dɪˋskrɪpʃən", pos:"n.", zh:"描述", ex:"The witness gave the police a detailed description of the man who stole her bag.", exZh:"目擊者向警方詳細描述了偷走她包包的男子。"},
+      {w:"slogan", ipa:"ˋslogən", pos:"n.", zh:"標語", ex:"The company created a memorable slogan to attract younger customers to its new products.", exZh:"這家公司創造了一個令人難忘的標語，以吸引年輕顧客購買新產品。"},
+      {w:"rate", ipa:"ret", pos:"n.", zh:"比率；費率", ex:"The unemployment rate has increased significantly since several large factories closed earlier this year.", exZh:"自從今年稍早幾家大型工廠關閉後，失業率已大幅上升。"},
+      {w:"profit", ipa:"ˋprɑfɪt", pos:"n.", zh:"利潤", ex:"The restaurant made a considerable profit after introducing several popular dishes to its menu.", exZh:"這家餐廳在菜單中推出幾道受歡迎的料理後，獲得了可觀的利潤。"},
+      {w:"ban", ipa:"bæn", pos:"v.", zh:"禁止", ex:"The government decided to ban smoking in public parks to protect people's health.", exZh:"政府決定禁止在公共公園吸菸，以保護民眾的健康。"},
+      {w:"revise", ipa:"rɪˋvaɪz", pos:"v.", zh:"修訂", ex:"Students should revise their essays carefully before handing them in to their English teacher.", exZh:"學生應該仔細修訂作文，再將它們交給英文老師。"},
+      {w:"swift", ipa:"swɪft", pos:"adj.", zh:"迅速的", ex:"The firefighters took swift action to rescue the family trapped inside the burning building.", exZh:"消防員採取迅速的行動，救出受困於燃燒建築物中的一家人。"},
+      {w:"recover", ipa:"rɪˋkʌvɚ", pos:"v.", zh:"恢復", ex:"It took the injured athlete several months to recover completely from his serious injury.", exZh:"這位受傷的運動員花了數個月才完全康復。"},
+      {w:"investigate", ipa:"ɪnˋvɛstə͵get", pos:"v.", zh:"調查", ex:"The police are working together to investigate the mysterious disappearance of the valuable painting.", exZh:"警方正在共同調查這幅珍貴畫作神秘失蹤的事件。"},
+      {w:"field", ipa:"fild", pos:"n.", zh:"田野；領域", ex:"Artificial intelligence has brought significant changes to the field of education in recent years.", exZh:"近年來，人工智慧為教育領域帶來了重大的改變。"},
+      {w:"victim", ipa:"ˋvɪktɪm", pos:"n.", zh:"受害者", ex:"The organization provides financial and emotional support to victims of natural disasters around the world.", exZh:"這個組織為世界各地的自然災害受害者提供經濟及情感支持。"},
+      {w:"participate", ipa:"pɑrˋtɪsə͵pet", pos:"v.", zh:"參加", ex:"All students are encouraged to participate in school activities and develop their social skills.", exZh:"所有學生都受到鼓勵參加學校活動，並培養社交能力。"},
+      {w:"entertainment", ipa:"͵ɛntɚˋtenmənt", pos:"n.", zh:"娛樂", ex:"Online games have become a popular form of entertainment among teenagers around the world.", exZh:"線上遊戲已成為世界各地青少年喜愛的娛樂形式。"},
+      {w:"gigantic", ipa:"dʒaɪˋgæntɪk", pos:"adj.", zh:"巨大的", ex:"The children were amazed by the gigantic dinosaur model standing outside the science museum.", exZh:"孩子們對於矗立在科學博物館外的巨大恐龍模型感到驚奇。"},
+      {w:"conscience", ipa:"ˋkɑnʃəns", pos:"n.", zh:"良心", ex:"His conscience would not allow him to keep the wallet he found on the street.", exZh:"他的良心不允許他留下在街上撿到的錢包。"},
+      {w:"soak", ipa:"sok", pos:"v.", zh:"浸泡", ex:"You should soak the dried beans in water overnight before cooking them the next day.", exZh:"你應該將乾豆子浸泡在水中一整晚，隔天再烹煮。"},
+      {w:"repair", ipa:"rɪˋpɛr", pos:"v.", zh:"修理", ex:"My father spent the entire afternoon trying to repair the broken washing machine at home.", exZh:"我爸爸花了整個下午試著修理家中故障的洗衣機。"},
+      {w:"confirm", ipa:"kənˋfɝm", pos:"v.", zh:"確認", ex:"Please contact the hotel to confirm your reservation before leaving for your vacation tomorrow.", exZh:"明天出發度假前，請聯絡飯店確認你的預訂。"},
+      {w:"manage", ipa:"ˋmænɪdʒ", pos:"v.", zh:"管理；設法做到", ex:"She managed to finish the difficult project despite having very little time to prepare.", exZh:"儘管準備時間很少，她仍設法完成了這項困難的專題。"},
+      {w:"perfume", ipa:"ˋpɝfjum", pos:"n.", zh:"香水", ex:"She bought a bottle of expensive perfume as a birthday gift for her mother.", exZh:"她買了一瓶昂貴的香水作為送給母親的生日禮物。"},
+      {w:"demonstration", ipa:"͵dɛmənˋstreʃən", pos:"n.", zh:"示範；示威遊行", ex:"Thousands of citizens joined a peaceful demonstration to demand better protection of the environment.", exZh:"數千名市民參加和平示威遊行，要求更完善的環境保護措施。"},
+      {w:"uniform", ipa:"ˋjunə͵fɔrm", pos:"n.", zh:"制服", ex:"Students are required to wear their school uniforms during important ceremonies and special events.", exZh:"學生在重要典禮及特殊活動期間必須穿著學校制服。"},
+      {w:"acceptable", ipa:"əkˋsɛptəbəl", pos:"adj.", zh:"可接受的", ex:"The teacher explained that copying answers from other students was not acceptable classroom behavior.", exZh:"老師解釋，抄襲其他學生的答案是不可接受的課堂行為。"},
+      {w:"wrap", ipa:"ræp", pos:"v.", zh:"包裹", ex:"Remember to wrap the fragile glass carefully before putting it inside the large box.", exZh:"將易碎的玻璃放進大箱子之前，記得仔細包裹好。"},
+      {w:"intensive", ipa:"ɪnˋtɛnsɪv", pos:"adj.", zh:"密集的", ex:"The students attended an intensive English course to prepare for their upcoming language examination.", exZh:"學生參加密集英文課程，為即將到來的語言考試做準備。"},
+    ]},
+    { lv:1, unit:4, zh:'Unit 4', words:[
+      {w:"tighten", ipa:"ˋtaɪtṇ", pos:"v.", zh:"拉緊", ex:"Make sure you tighten your seat belt properly before the airplane takes off.", exZh:"飛機起飛前，務必確實拉緊安全帶。"},
+      {w:"management", ipa:"ˋmænɪdʒmənt", pos:"n.", zh:"管理", ex:"Effective time management helps students complete their homework without feeling too much pressure.", exZh:"有效的時間管理能幫助學生完成作業，而不會感受到過大的壓力。"},
+      {w:"commercial", ipa:"kəˋmɝʃəl", pos:"adj.", zh:"商業的；n. 廣告", ex:"The funny television commercial attracted millions of viewers within a surprisingly short period.", exZh:"這則有趣的電視廣告在極短的時間內吸引了數百萬名觀眾。"},
+      {w:"bandage", ipa:"ˋbændɪdʒ", pos:"n.", zh:"繃帶", ex:"The nurse carefully placed a clean bandage around the injured boy's left arm.", exZh:"護理師小心地將乾淨的繃帶包在受傷男孩的左手臂上。"},
+      {w:"fright", ipa:"fraɪt", pos:"n.", zh:"驚嚇", ex:"The sudden sound of thunder gave the little girl a terrible fright last night.", exZh:"昨晚突然響起的雷聲讓小女孩受到極大的驚嚇。"},
+      {w:"destination", ipa:"͵dɛstəˋneʃən", pos:"n.", zh:"目的地", ex:"Japan remains a popular tourist destination because of its beautiful scenery and unique culture.", exZh:"日本因其美麗的風景及獨特的文化，仍是受歡迎的旅遊目的地。"},
+      {w:"surgery", ipa:"ˋsɝdʒərɪ", pos:"n.", zh:"手術", ex:"The injured football player underwent surgery and returned to the field several months later.", exZh:"這位受傷的足球員接受了手術，並在數個月後重返球場。"},
+      {w:"blossom", ipa:"ˋblɑsəm", pos:"v.", zh:"開花", ex:"Cherry trees blossom beautifully in spring, attracting numerous visitors from around the world.", exZh:"櫻花樹在春天美麗地綻放，吸引來自世界各地的眾多遊客。"},
+      {w:"mood", ipa:"mud", pos:"n.", zh:"心情", ex:"Listening to relaxing music after a busy day can greatly improve your mood.", exZh:"忙碌一天後聆聽輕鬆的音樂，可以大幅改善你的心情。"},
+      {w:"stuff", ipa:"stʌf", pos:"n.", zh:"東西；v. 塞滿", ex:"Please remove all your stuff from the classroom before leaving for the summer vacation.", exZh:"放暑假離開前，請將你所有的東西從教室中帶走。"},
+      {w:"comedy", ipa:"ˋkɑmədɪ", pos:"n.", zh:"喜劇", ex:"We watched a comedy together because everyone wanted to relax after the difficult examination.", exZh:"我們一起看了一部喜劇，因為大家都想在困難的考試後放鬆一下。"},
+      {w:"industrious", ipa:"ɪnˋdʌstrɪəs", pos:"adj.", zh:"勤勞的", ex:"The industrious farmer wakes up before sunrise and works until late in the afternoon.", exZh:"這位勤勞的農夫在日出前起床，並工作到下午很晚的時候。"},
+      {w:"classical", ipa:"ˋklæsɪkəl", pos:"adj.", zh:"古典的", ex:"My grandfather enjoys listening to classical music while reading books in his comfortable chair.", exZh:"我祖父喜歡坐在舒適的椅子上，一邊閱讀一邊聆聽古典音樂。"},
+      {w:"frustrate", ipa:"ˋfrʌstret", pos:"v.", zh:"使沮喪", ex:"Repeated failures may frustrate students who are trying hard to improve their English skills.", exZh:"反覆失敗可能會使努力提升英文能力的學生感到沮喪。"},
+      {w:"headquarters", ipa:"ˋhɛd͵kwɔrtɚz", pos:"n.", zh:"總部", ex:"The international company established its headquarters in a modern building near the train station.", exZh:"這家國際企業將總部設立在火車站附近的一棟現代化建築中。"},
+      {w:"present", ipa:"ˋprɛzṇt", pos:"n.", zh:"禮物；adj. 在場的；[prɪˋzɛnt] v. 呈現", ex:"Each group will present its research findings to the entire class on Friday morning.", exZh:"每個小組將在星期五上午向全班呈現研究結果。"},
+      {w:"style", ipa:"staɪl", pos:"n.", zh:"風格", ex:"The young designer developed a unique style that attracted attention from international fashion magazines.", exZh:"這位年輕設計師發展出獨特的風格，吸引了國際時尚雜誌的注意。"},
+      {w:"intend", ipa:"ɪnˋtɛnd", pos:"v.", zh:"打算", ex:"We intend to spend several weeks traveling around Europe after graduating from high school.", exZh:"我們打算在高中畢業後花幾週的時間遊覽歐洲。"},
+      {w:"capable", ipa:"ˋkepəbəl", pos:"adj.", zh:"有能力的", ex:"She is capable of solving difficult problems without asking other people for help.", exZh:"她有能力解決困難的問題，而不必請求他人協助。"},
+      {w:"patient", ipa:"ˋpeʃənt", pos:"adj.", zh:"有耐心的；n. 病人", ex:"A good teacher should remain patient when students make mistakes or ask repeated questions.", exZh:"一位好老師應該在學生犯錯或反覆提問時保持耐心。"},
+      {w:"instruction", ipa:"ɪnˋstrʌkʃən", pos:"n.", zh:"指示", ex:"Read the instructions carefully before using the machine to prevent accidents and unnecessary damage.", exZh:"使用機器前請仔細閱讀指示，以防止意外和不必要的損壞。"},
+      {w:"communicate", ipa:"kəˋmjunə͵ket", pos:"v.", zh:"溝通", ex:"Modern technology allows people to communicate easily with friends living in distant countries.", exZh:"現代科技讓人們能輕鬆地與住在遙遠國家的朋友溝通。"},
+      {w:"value", ipa:"ˋvælju", pos:"n.", zh:"價值；v. 重視", ex:"Many parents value education because they believe it can provide children with better opportunities.", exZh:"許多父母重視教育，因為他們相信教育能為孩子提供更好的機會。"},
+      {w:"thread", ipa:"θrɛd", pos:"n.", zh:"線", ex:"My grandmother used a needle and some white thread to repair my torn shirt.", exZh:"我的祖母使用針和一些白線修補我破掉的襯衫。"},
+      {w:"balance", ipa:"ˋbæləns", pos:"n.", zh:"平衡", ex:"Students need to maintain a healthy balance between their studies and their personal lives.", exZh:"學生需要在學業與個人生活之間維持健康的平衡。"},
+      {w:"adapt", ipa:"əˋdæpt", pos:"v.", zh:"適應", ex:"Animals must adapt to changes in their environment in order to survive and reproduce.", exZh:"動物必須適應環境的變化，才能生存及繁殖。"},
+      {w:"ingredient", ipa:"ɪnˋgridɪənt", pos:"n.", zh:"食材", ex:"Fresh tomatoes are an important ingredient in many traditional dishes from southern European countries.", exZh:"新鮮番茄是許多南歐國家傳統料理的重要食材。"},
+      {w:"risk", ipa:"rɪsk", pos:"n.", zh:"風險", ex:"Wearing a helmet while riding a bicycle can reduce the risk of serious injuries.", exZh:"騎自行車時戴安全帽可以降低嚴重受傷的風險。"},
+      {w:"occupation", ipa:"͵ɑkjəˋpeʃən", pos:"n.", zh:"職業", ex:"People often choose an occupation based on their personal interests, abilities, and future goals.", exZh:"人們通常根據個人興趣、能力和未來目標選擇職業。"},
+      {w:"strength", ipa:"strɛŋθ", pos:"n.", zh:"力量", ex:"Regular exercise helps people develop physical strength and maintain good health throughout their lives.", exZh:"規律運動能幫助人們增強體力，並終身維持良好的健康。"},
+    ]},
+    { lv:1, unit:5, zh:'Unit 5', words:[
+      {w:"challenging", ipa:"ˋtʃælɪndʒɪŋ", pos:"adj.", zh:"具有挑戰性的", ex:"Learning a foreign language can be challenging, but regular practice makes the process easier.", exZh:"學習外語可能具有挑戰性，但規律練習能讓過程變得更容易。"},
+      {w:"research", ipa:"rɪˋsɝtʃ", pos:"n.", zh:"研究", ex:"Recent research suggests that getting enough sleep can improve students' memory and learning performance.", exZh:"近期研究指出，充足的睡眠可以改善學生的記憶力和學習表現。"},
+      {w:"battery", ipa:"ˋbætərɪ", pos:"n.", zh:"電池", ex:"My phone battery ran out while I was taking pictures at the amusement park.", exZh:"當我在遊樂園拍照時，手機電池沒電了。"},
+      {w:"spread", ipa:"sprɛd", pos:"v.", zh:"傳播", ex:"False information can spread rapidly through social media and cause unnecessary fear among people.", exZh:"錯誤資訊可能透過社群媒體迅速傳播，造成人們不必要的恐慌。"},
+      {w:"pave", ipa:"pev", pos:"v.", zh:"鋪設", ex:"The local government plans to pave the muddy road before the rainy season begins.", exZh:"地方政府計畫在雨季開始前鋪設這條泥濘的道路。"},
+      {w:"knot", ipa:"nɑt", pos:"n.", zh:"結", ex:"The experienced sailor taught the children how to tie a strong knot using rope.", exZh:"這位經驗豐富的水手教孩子們如何用繩子打一個牢固的結。"},
+      {w:"resolve", ipa:"rɪˋzɑlv", pos:"v.", zh:"解決", ex:"Both sides agreed to hold a meeting to resolve their disagreement in a peaceful manner.", exZh:"雙方同意召開會議，以和平的方式解決彼此的歧見。"},
+      {w:"text", ipa:"tɛkst", pos:"n.", zh:"文本；v. 傳簡訊", ex:"The students were asked to read the text carefully and identify its main idea.", exZh:"學生被要求仔細閱讀文章，並找出其主要概念。"},
+      {w:"eager", ipa:"ˋigɚ", pos:"adj.", zh:"渴望的", ex:"The young children were eager to explore the forest and discover different wild animals.", exZh:"年幼的孩子們渴望探索森林，並發現不同的野生動物。"},
+      {w:"fund", ipa:"fʌnd", pos:"n.", zh:"基金；v. 資助", ex:"The government agreed to fund a new project that supports children from poor families.", exZh:"政府同意資助一項幫助貧困家庭孩童的新計畫。"},
+      {w:"smooth", ipa:"smuð", pos:"adj.", zh:"平滑的", ex:"The craftsman carefully polished the wooden table until its surface became completely smooth.", exZh:"這位工匠仔細打磨木桌，直到表面變得完全平滑。"},
+      {w:"available", ipa:"əˋveləbəl", pos:"adj.", zh:"可取得的", ex:"More information about the English course is available on our school's official website.", exZh:"有關英文課程的更多資訊可在本校官方網站取得。"},
+      {w:"justice", ipa:"ˋdʒʌstɪs", pos:"n.", zh:"正義", ex:"Many citizens gathered outside the courthouse to demand justice for the innocent victims.", exZh:"許多市民聚集在法院外，為無辜的受害者要求正義。"},
+      {w:"fancy", ipa:"ˋfænsɪ", pos:"adj.", zh:"華麗的", ex:"They celebrated their wedding anniversary at a fancy restaurant overlooking the beautiful city.", exZh:"他們在一家能俯瞰美麗城市的華麗餐廳慶祝結婚週年紀念日。"},
+      {w:"timid", ipa:"ˋtɪmɪd", pos:"adj.", zh:"膽怯的", ex:"The timid child gradually became more confident after joining the school's drama club.", exZh:"這個膽怯的孩子加入學校戲劇社後，逐漸變得更有自信。"},
+      {w:"propose", ipa:"prəˋpoz", pos:"v.", zh:"提議；求婚", ex:"The students decided to propose a new plan for reducing waste on their school campus.", exZh:"學生決定提出一項減少校園垃圾的新計畫。"},
+      {w:"collapse", ipa:"kəˋlæps", pos:"v.", zh:"倒塌", ex:"Several old buildings collapsed during the powerful earthquake that struck the city last night.", exZh:"昨晚襲擊這座城市的強烈地震造成數棟老舊建築倒塌。"},
+      {w:"infect", ipa:"ɪnˋfɛkt", pos:"v.", zh:"感染", ex:"The virus can infect healthy people when they come into contact with sick individuals.", exZh:"當健康的人與生病的人接觸時，病毒可能感染他們。"},
+      {w:"grab", ipa:"græb", pos:"v.", zh:"抓住", ex:"The little boy quickly grabbed his mother's hand before crossing the busy street.", exZh:"這個小男孩在穿越繁忙的街道前迅速抓住媽媽的手。"},
+      {w:"mental", ipa:"ˋmɛntəl", pos:"adj.", zh:"心理的", ex:"Regular exercise and enough sleep are important for maintaining good physical and mental health.", exZh:"規律運動及充足睡眠對維持良好的身心健康十分重要。"},
+      {w:"blink", ipa:"blɪŋk", pos:"v.", zh:"眨眼", ex:"People tend to blink less frequently when they stare at computer screens for hours.", exZh:"人們長時間盯著電腦螢幕時，往往會較少眨眼。"},
+      {w:"fantasy", ipa:"ˋfæntəsɪ", pos:"n.", zh:"幻想", ex:"The novel takes readers into a world of fantasy filled with magic and adventure.", exZh:"這本小說帶領讀者進入充滿魔法及冒險的幻想世界。"},
+      {w:"personality", ipa:"͵pɝsəˋnælətɪ", pos:"n.", zh:"個性", ex:"Her friendly personality makes it easy for her to build relationships with new classmates.", exZh:"她友善的個性讓她容易與新同學建立關係。"},
+      {w:"accuse", ipa:"əˋkjuz", pos:"v.", zh:"指控", ex:"The manager accused the employee of stealing money without having enough evidence to prove it.", exZh:"經理指控員工偷錢，卻沒有足夠的證據證明此事。"},
+      {w:"devise", ipa:"dɪˋvaɪz", pos:"v.", zh:"設計", ex:"The engineers worked together to devise a system that could reduce household energy consumption.", exZh:"工程師共同設計一套能減少家庭能源消耗的系統。"},
+      {w:"batter", ipa:"ˋbætɚ", pos:"n.", zh:"麵糊；v. 猛擊", ex:"Pour the cake batter into the baking pan before placing it inside the oven.", exZh:"將蛋糕麵糊倒入烤盤後，再放進烤箱中。"},
+      {w:"torture", ipa:"ˋtɔrtʃɚ", pos:"v.", zh:"折磨", ex:"The cruel ruler ordered his soldiers to torture prisoners who refused to follow his commands.", exZh:"這位殘酷的統治者命令士兵折磨拒絕服從命令的囚犯。"},
+      {w:"acknowledge", ipa:"əkˋnɑlɪdʒ", pos:"v.", zh:"承認", ex:"The company finally acknowledged its mistake and promised to improve the quality of its products.", exZh:"這家公司終於承認錯誤，並承諾改善產品品質。"},
+      {w:"private", ipa:"ˋpraɪvɪt", pos:"adj.", zh:"私人的", ex:"You should never share your private information with strangers on social media platforms.", exZh:"你絕不應該在社群媒體平台上與陌生人分享私人資訊。"},
+      {w:"respect", ipa:"rɪˋspɛkt", pos:"v.", zh:"尊重", ex:"We should respect people from different backgrounds even when their opinions differ from ours.", exZh:"即使不同背景的人與我們意見不同，我們仍應該尊重他們。"},
+    ]},
+    { lv:1, unit:6, zh:'Unit 6', words:[
+      {w:"pure", ipa:"pjʊr", pos:"adj.", zh:"純淨的", ex:"The mountain village is famous for its pure drinking water and beautiful natural scenery.", exZh:"這座山村以純淨的飲用水和美麗的自然風景聞名。"},
+      {w:"destruction", ipa:"dɪˋstrʌkʃən", pos:"n.", zh:"破壞", ex:"The destruction of tropical forests has threatened the survival of many rare animal species.", exZh:"熱帶森林的破壞已威脅許多稀有動物物種的生存。"},
+      {w:"innocent", ipa:"ˋɪnəsṇt", pos:"adj.", zh:"無辜的", ex:"The lawyer worked hard to prove that his client was innocent of the crime.", exZh:"律師努力證明他的當事人沒有犯下該項罪行。"},
+      {w:"chest", ipa:"tʃɛst", pos:"n.", zh:"胸部；箱子", ex:"The patient experienced severe pain in his chest and was immediately taken to hospital.", exZh:"這名病人的胸部感到劇烈疼痛，並立即被送往醫院。"},
+      {w:"inform", ipa:"ɪnˋfɔrm", pos:"v.", zh:"通知", ex:"Please inform your teacher immediately if you cannot attend the school activity next Friday.", exZh:"如果你無法參加下星期五的學校活動，請立即通知老師。"},
+      {w:"landmark", ipa:"ˋlænd͵mɑrk", pos:"n.", zh:"地標", ex:"The famous tower has become an important landmark that attracts visitors from many countries.", exZh:"這座著名的高塔已成為吸引各國遊客的重要地標。"},
+      {w:"forgetful", ipa:"fɚˋgɛtfəl", pos:"adj.", zh:"健忘的", ex:"My grandfather has become more forgetful, so he writes important appointments in a notebook.", exZh:"我的祖父變得更加健忘，因此他將重要的約會記在筆記本上。"},
+      {w:"entertain", ipa:"͵ɛntɚˋten", pos:"v.", zh:"娛樂", ex:"The street performers entertained the crowd with impressive magic tricks and funny stories.", exZh:"街頭表演者以精彩的魔術及有趣的故事娛樂群眾。"},
+      {w:"bulletin", ipa:"ˋbʊlətṇ", pos:"n.", zh:"公告", ex:"The school posted a bulletin about the upcoming sports competition near the main entrance.", exZh:"學校在主要入口附近張貼了即將舉行的運動比賽公告。"},
+      {w:"convince", ipa:"kənˋvɪns", pos:"v.", zh:"說服", ex:"She tried to convince her parents that studying abroad would benefit her future career.", exZh:"她試圖說服父母，出國留學將有益於她未來的職涯。"},
+      {w:"statue", ipa:"ˋstætʃʊ", pos:"n.", zh:"雕像", ex:"A beautiful statue of the famous national hero stands in the center of the park.", exZh:"一座美麗的國家英雄雕像矗立在公園中央。"},
+      {w:"whisper", ipa:"ˋhwɪspɚ", pos:"v.", zh:"低語", ex:"The students whispered to each other because they did not want to disturb the class.", exZh:"學生們彼此低聲交談，因為他們不想打擾課堂。"},
+      {w:"vehicle", ipa:"ˋvihɪkəl", pos:"n.", zh:"交通工具", ex:"Electric vehicles are becoming increasingly popular because they produce less pollution than traditional cars.", exZh:"電動車越來越受歡迎，因為它們比傳統汽車產生更少的污染。"},
+      {w:"capacity", ipa:"kəˋpæsətɪ", pos:"n.", zh:"容量", ex:"The new stadium has a seating capacity of more than fifty thousand people.", exZh:"這座新體育場的座位容量超過五萬人。"},
+      {w:"minor", ipa:"ˋmaɪnɚ", pos:"adj.", zh:"輕微的；n. 未成年人", ex:"Fortunately, the passengers suffered only minor injuries when the bus crashed into a tree.", exZh:"幸運的是，公車撞上樹木時，乘客只受到輕微的傷害。"},
+      {w:"unusual", ipa:"ʌnˋjuʒʊəl", pos:"adj.", zh:"不尋常的", ex:"The scientists discovered an unusual creature living deep beneath the surface of the ocean.", exZh:"科學家發現一種生活在海洋深處的不尋常生物。"},
+      {w:"loyalty", ipa:"ˋlɔɪəltɪ", pos:"n.", zh:"忠誠", ex:"The dog's loyalty to its owner remained strong even after many years of separation.", exZh:"即使分離多年，這隻狗對主人的忠誠仍然不變。"},
+      {w:"seek", ipa:"sik", pos:"v.", zh:"尋求", ex:"Students should seek professional advice when they experience serious emotional or personal difficulties.", exZh:"學生遇到嚴重的情緒或個人困難時，應該尋求專業建議。"},
+      {w:"curiosity", ipa:"͵kjʊrɪˋɑsətɪ", pos:"n.", zh:"好奇心", ex:"Children's natural curiosity encourages them to ask questions and explore the world around them.", exZh:"孩子天生的好奇心鼓勵他們提問並探索周遭的世界。"},
+      {w:"parade", ipa:"pəˋred", pos:"n.", zh:"遊行", ex:"Thousands of people gathered along the streets to watch the colorful national holiday parade.", exZh:"數千人聚集在街道兩旁觀看色彩繽紛的國慶遊行。"},
+      {w:"merchant", ipa:"ˋmɝtʃənt", pos:"n.", zh:"商人", ex:"The wealthy merchant traveled across Asia to buy and sell valuable silk products.", exZh:"這位富有的商人穿越亞洲各地，買賣珍貴的絲綢產品。"},
+      {w:"campus", ipa:"ˋkæmpəs", pos:"n.", zh:"校園", ex:"The university campus provides students with modern facilities and plenty of peaceful study areas.", exZh:"大學校園為學生提供現代化設備和許多安靜的讀書區域。"},
+      {w:"original", ipa:"əˋrɪdʒənəl", pos:"adj.", zh:"原本的", ex:"The original building was destroyed by fire and rebuilt several decades later.", exZh:"原本的建築被大火摧毀，並在數十年後重建。"},
+      {w:"sufficient", ipa:"səˋfɪʃənt", pos:"adj.", zh:"充足的", ex:"Make sure you have sufficient food and drinking water before traveling into the mountains.", exZh:"前往山區之前，請確保你有充足的食物和飲用水。"},
+      {w:"bait", ipa:"bet", pos:"n.", zh:"誘餌", ex:"The fisherman placed some fresh bait on his hook before throwing it into the river.", exZh:"漁夫將一些新鮮的誘餌放在魚鉤上，再將它拋入河中。"},
+      {w:"tease", ipa:"tiz", pos:"v.", zh:"取笑", ex:"Students should never tease their classmates because of their appearance or personal weaknesses.", exZh:"學生絕不應該因同學的外貌或個人弱點而取笑他們。"},
+      {w:"education", ipa:"͵ɛdʒəˋkeʃən", pos:"n.", zh:"教育", ex:"Quality education provides children with the knowledge and skills needed for their future careers.", exZh:"優質教育為孩子提供未來職涯所需的知識和技能。"},
+      {w:"characteristic", ipa:"͵kærəktəˋrɪstɪk", pos:"n.", zh:"特徵", ex:"A long neck is the most noticeable characteristic of a giraffe in the wild.", exZh:"長脖子是野生長頸鹿最明顯的特徵。"},
+      {w:"distinguish", ipa:"dɪˋstɪŋgwɪʃ", pos:"v.", zh:"區分", ex:"Young children sometimes find it difficult to distinguish between reality and fantasy.", exZh:"年幼的孩子有時會發現難以區分現實與幻想。"},
+      {w:"promotion", ipa:"prəˋmoʃən", pos:"n.", zh:"升遷；促銷", ex:"After years of hard work, she finally received a promotion to a management position.", exZh:"經過多年的努力，她終於獲得升遷，擔任管理職位。"},
+    ]},
+    { lv:1, unit:7, zh:'Unit 7', words:[
+      {w:"autobiography", ipa:"͵ɔtəbaɪˋɑgrəfɪ", pos:"n.", zh:"自傳", ex:"The famous athlete wrote an autobiography describing the challenges he faced throughout his career.", exZh:"這位著名運動員寫了一本自傳，描述他職涯中面臨的挑戰。"},
+      {w:"carpenter", ipa:"ˋkɑrpəntɚ", pos:"n.", zh:"木匠", ex:"The skilled carpenter built a beautiful wooden bookshelf for the family's new living room.", exZh:"這位技術純熟的木匠為這家人的新客廳製作了一座美麗的木製書架。"},
+      {w:"resource", ipa:"ˋrisɔrs", pos:"n.", zh:"資源", ex:"Fresh water is a valuable natural resource that humans should use wisely and responsibly.", exZh:"淡水是珍貴的自然資源，人類應該明智且負責任地使用。"},
+      {w:"drill", ipa:"drɪl", pos:"n.", zh:"演習；鑽孔機", ex:"The school holds a fire drill every semester to prepare students for possible emergencies.", exZh:"學校每學期舉行消防演習，讓學生為可能的緊急情況做好準備。"},
+      {w:"fate", ipa:"fet", pos:"n.", zh:"命運", ex:"The young hero decided to challenge his fate instead of accepting an unhappy future.", exZh:"這位年輕英雄決定挑戰自己的命運，而不是接受不幸的未來。"},
+      {w:"indifferent", ipa:"ɪnˋdɪfərənt", pos:"adj.", zh:"漠不關心的", ex:"Some people remain indifferent to environmental problems because they do not experience their effects directly.", exZh:"有些人對環境問題漠不關心，因為他們沒有直接感受到其影響。"},
+      {w:"acquaintance", ipa:"əˋkwentəns", pos:"n.", zh:"熟人", ex:"I met an old acquaintance while attending an international conference in Taipei last weekend.", exZh:"上週末在台北參加國際會議時，我遇到了一位舊識。"},
+      {w:"panic", ipa:"ˋpænɪk", pos:"n.", zh:"恐慌", ex:"People began to panic when thick smoke suddenly filled the crowded shopping center.", exZh:"當濃煙突然充滿擁擠的購物中心時，人們開始恐慌。"},
+      {w:"chew", ipa:"tʃu", pos:"v.", zh:"咀嚼", ex:"You should chew your food slowly and thoroughly to help your body digest it.", exZh:"你應該緩慢且充分地咀嚼食物，以幫助身體消化。"},
+      {w:"accurate", ipa:"ˋækjərɪt", pos:"adj.", zh:"準確的", ex:"Journalists must provide accurate information so that readers can understand what actually happened.", exZh:"記者必須提供準確的資訊，讓讀者了解實際發生的事情。"},
+      {w:"glory", ipa:"ˋglorɪ", pos:"n.", zh:"榮耀", ex:"The athletes brought glory to their country by winning several medals at the Olympics.", exZh:"運動員在奧運贏得數面獎牌，為國家帶來榮耀。"},
+      {w:"recognize", ipa:"ˋrɛkəg͵naɪz", pos:"v.", zh:"認出", ex:"I could hardly recognize my childhood friend after not seeing him for twenty years.", exZh:"二十年沒見面後，我幾乎認不出兒時的朋友。"},
+      {w:"tight", ipa:"taɪt", pos:"adj.", zh:"緊的", ex:"These shoes are too tight, making it uncomfortable for me to walk long distances.", exZh:"這雙鞋太緊，讓我長距離步行時感到不舒服。"},
+      {w:"applicant", ipa:"ˋæplɪkənt", pos:"n.", zh:"申請者", ex:"Every applicant must provide personal information and complete an interview before entering the program.", exZh:"每位申請者在加入該計畫前都必須提供個人資訊並完成面試。"},
+      {w:"strategy", ipa:"ˋstrætədʒɪ", pos:"n.", zh:"策略", ex:"The teacher introduced a new reading strategy to help students understand difficult English articles.", exZh:"老師介紹一種新的閱讀策略，幫助學生理解困難的英文文章。"},
+      {w:"cliff", ipa:"klɪf", pos:"n.", zh:"懸崖", ex:"The tourists stood near the edge of the cliff and admired the breathtaking scenery.", exZh:"遊客站在懸崖邊緣附近，欣賞令人驚嘆的風景。"},
+      {w:"figure", ipa:"ˋfɪgjɚ", pos:"n.", zh:"數字；人物；身材", ex:"The historical figure is widely respected for his contributions to education and social development.", exZh:"這位歷史人物因對教育及社會發展的貢獻而廣受尊敬。"},
+      {w:"transform", ipa:"trænsˋfɔrm", pos:"v.", zh:"轉變", ex:"Modern technology has the power to transform the way people live, work, and communicate.", exZh:"現代科技有能力改變人們生活、工作及溝通的方式。"},
+      {w:"mature", ipa:"məˋtʃʊr", pos:"adj.", zh:"成熟的", ex:"Although she is only fifteen, she often makes mature decisions in difficult situations.", exZh:"雖然她只有十五歲，卻經常在困難情況下做出成熟的決定。"},
+      {w:"obedient", ipa:"əˋbidɪənt", pos:"adj.", zh:"順從的", ex:"The obedient dog followed its owner's instructions without becoming distracted by other animals.", exZh:"這隻順從的狗遵守主人的指示，沒有被其他動物分散注意力。"},
+      {w:"boast", ipa:"bost", pos:"v.", zh:"自誇", ex:"He often boasts about his achievements without recognizing the contributions made by other teammates.", exZh:"他經常自誇自己的成就，卻沒有肯定其他隊友的貢獻。"},
+      {w:"enlarge", ipa:"ɪnˋlɑrdʒ", pos:"v.", zh:"擴大", ex:"The photographer decided to enlarge the picture so that everyone could see its details.", exZh:"攝影師決定放大照片，讓每個人都能看見其中的細節。"},
+      {w:"violence", ipa:"ˋvaɪələns", pos:"n.", zh:"暴力", ex:"Schools should teach students to solve disagreements peacefully instead of turning to violence.", exZh:"學校應該教導學生和平解決歧見，而不是訴諸暴力。"},
+      {w:"detect", ipa:"dɪˋtɛkt", pos:"v.", zh:"偵測", ex:"Modern medical equipment can detect certain diseases before patients develop any noticeable symptoms.", exZh:"現代醫療設備可以在病人出現明顯症狀之前偵測出某些疾病。"},
+      {w:"guilty", ipa:"ˋgɪltɪ", pos:"adj.", zh:"有罪的", ex:"The judge found the man guilty after carefully examining all the evidence presented in court.", exZh:"法官仔細檢視法庭上提出的所有證據後，判定該男子有罪。"},
+      {w:"guilt", ipa:"gɪlt", pos:"n.", zh:"罪惡感", ex:"She felt a deep sense of guilt after accidentally hurting her best friend's feelings.", exZh:"她不小心傷害最好朋友的感情後，感到深深的罪惡感。"},
+      {w:"schedule", ipa:"ˋskɛdʒʊl", pos:"n.", zh:"行程表", ex:"A carefully planned study schedule can help students prepare effectively for their final examinations.", exZh:"一份精心規劃的讀書計畫表能幫助學生有效準備期末考試。"},
+      {w:"defeat", ipa:"dɪˋfit", pos:"v.", zh:"擊敗", ex:"The young tennis player trained for months before finally defeating the defending champion.", exZh:"這位年輕網球選手訓練數月後，終於擊敗衛冕冠軍。"},
+      {w:"support", ipa:"səˋpɔrt", pos:"v.", zh:"支持", ex:"Parents should support their children when they face challenges or make important life decisions.", exZh:"當孩子面臨挑戰或做出重要人生決定時，父母應該支持他們。"},
+      {w:"chase", ipa:"tʃes", pos:"v.", zh:"追趕", ex:"The hungry lion began to chase a group of animals across the open grassland.", exZh:"飢餓的獅子開始在開闊的草原上追趕一群動物。"},
+    ]},
+    { lv:1, unit:8, zh:'Unit 8', words:[
+      {w:"pleasant", ipa:"ˋplɛzṇt", pos:"adj.", zh:"愉快的", ex:"We spent a pleasant afternoon walking around the lake and enjoying the beautiful scenery.", exZh:"我們在湖邊散步並欣賞美景，度過了一個愉快的下午。"},
+      {w:"fare", ipa:"fɛr", pos:"n.", zh:"車資", ex:"The bus fare has increased because the transportation company is facing higher operating costs.", exZh:"由於運輸公司面臨較高的營運成本，公車車資已經上漲。"},
+      {w:"alternative", ipa:"ɔlˋtɝnətɪv", pos:"n.", zh:"替代方案", ex:"Taking the train is a convenient alternative to driving during the busy holiday season.", exZh:"在繁忙的假日期間，搭火車是開車之外的便利替代方案。"},
+      {w:"pause", ipa:"pɔz", pos:"v.", zh:"暫停", ex:"The speaker paused for a moment to allow the audience to consider his question.", exZh:"演講者暫停片刻，讓聽眾思考他的問題。"},
+      {w:"peaceful", ipa:"ˋpisfəl", pos:"adj.", zh:"寧靜的", ex:"The elderly couple decided to spend their retirement in a peaceful village near the mountains.", exZh:"這對年長夫婦決定在山區附近的寧靜村莊度過退休生活。"},
+      {w:"explosive", ipa:"ɪkˋsplosɪv", pos:"n.", zh:"炸藥；adj. 爆炸性的", ex:"The workers discovered old explosives while clearing the abandoned building and immediately contacted authorities.", exZh:"工人清理廢棄建築時發現老舊炸藥，並立即聯絡相關單位。"},
+      {w:"aquarium", ipa:"əˋkwɛrɪəm", pos:"n.", zh:"水族館", ex:"The children visited the aquarium to learn more about the fascinating creatures living underwater.", exZh:"孩子們參觀水族館，以進一步了解生活在水中的迷人生物。"},
+      {w:"amaze", ipa:"əˋmez", pos:"v.", zh:"使驚奇", ex:"The magician's incredible performance amazed everyone who attended the school's annual talent show.", exZh:"魔術師令人難以置信的表演讓參加學校年度才藝表演的人都感到驚奇。"},
+      {w:"variety", ipa:"vəˋraɪətɪ", pos:"n.", zh:"多樣性", ex:"The night market offers a wide variety of traditional snacks from different parts of Taiwan.", exZh:"夜市提供來自台灣各地的各式傳統小吃。"},
+      {w:"tribe", ipa:"traɪb", pos:"n.", zh:"部落", ex:"The ancient tribe developed its own language, customs, and traditions over many generations.", exZh:"這個古老部落經過許多世代，發展出自己的語言、習俗及傳統。"},
+      {w:"acquire", ipa:"əˋkwaɪr", pos:"v.", zh:"獲得", ex:"Reading regularly allows students to acquire new vocabulary and improve their understanding of English.", exZh:"規律閱讀能讓學生獲得新字彙，並提升對英文的理解。"},
+      {w:"considerable", ipa:"kənˋsɪdərəbəl", pos:"adj.", zh:"相當大的", ex:"The new transportation system has brought considerable improvements to the lives of local residents.", exZh:"新的交通系統為當地居民的生活帶來相當大的改善。"},
+      {w:"nursery", ipa:"ˋnɝsərɪ", pos:"n.", zh:"托兒所；苗圃", ex:"The working mother takes her young daughter to the nursery every weekday morning.", exZh:"這位職業婦女每個平日上午都帶年幼的女兒去托兒所。"},
+      {w:"branch", ipa:"bræntʃ", pos:"n.", zh:"樹枝；分部", ex:"The successful company plans to open another branch in central Taiwan next year.", exZh:"這家成功的公司計畫明年在台灣中部開設另一個分部。"},
+      {w:"unforgettable", ipa:"͵ʌnfɚˋgɛtəbəl", pos:"adj.", zh:"難忘的", ex:"Our trip to the mountains became an unforgettable experience filled with laughter and adventure.", exZh:"我們的山區旅行成為一段充滿歡笑和冒險的難忘經驗。"},
+      {w:"industry", ipa:"ˋɪndəstrɪ", pos:"n.", zh:"產業", ex:"The tourism industry provides thousands of employment opportunities for people living in coastal cities.", exZh:"觀光產業為居住在沿海城市的人們提供數千個就業機會。"},
+      {w:"accept", ipa:"əkˋsɛpt", pos:"v.", zh:"接受", ex:"She decided to accept the job offer because it provided excellent opportunities for growth.", exZh:"她決定接受這份工作邀約，因為它提供了絕佳的成長機會。"},
+      {w:"confident", ipa:"ˋkɑnfədənt", pos:"adj.", zh:"有自信的", ex:"After months of preparation, the student felt confident about taking the important English examination.", exZh:"經過數月準備，這名學生對參加重要的英文考試感到有自信。"},
+      {w:"challenge", ipa:"ˋtʃælɪndʒ", pos:"n.", zh:"挑戰", ex:"Moving to a foreign country can be a major challenge for many young people.", exZh:"搬到外國生活對許多年輕人而言可能是一大挑戰。"},
+      {w:"ambitious", ipa:"æmˋbɪʃəs", pos:"adj.", zh:"有抱負的", ex:"The ambitious young woman hopes to establish her own international company in the future.", exZh:"這位有抱負的年輕女性希望未來創立自己的國際企業。"},
+      {w:"faint", ipa:"fent", pos:"v.", zh:"昏倒；adj. 微弱的", ex:"The woman almost fainted after standing outside in the extreme heat for several hours.", exZh:"這名女子在酷熱的戶外站了數小時後差點昏倒。"},
+      {w:"assist", ipa:"əˋsɪst", pos:"v.", zh:"協助", ex:"Several volunteers offered to assist elderly residents with shopping and other daily activities.", exZh:"幾位志工主動協助年長居民購物及進行其他日常活動。"},
+      {w:"greasy", ipa:"ˋgrizɪ", pos:"adj.", zh:"油膩的", ex:"Eating too much greasy food may cause digestive problems and affect your overall health.", exZh:"吃太多油膩的食物可能造成消化問題，並影響整體健康。"},
+      {w:"enthusiasm", ipa:"ɪnˋθjuzɪ͵æzəm", pos:"n.", zh:"熱忱", ex:"The students showed great enthusiasm when their teacher introduced an exciting new science project.", exZh:"當老師介紹一項令人興奮的新科學專題時，學生展現極大的熱忱。"},
+      {w:"renew", ipa:"rɪˋnju", pos:"v.", zh:"更新", ex:"Remember to renew your passport before traveling abroad if it is about to expire.", exZh:"如果護照即將到期，記得在出國旅行前更新護照。"},
+      {w:"location", ipa:"loˋkeʃən", pos:"n.", zh:"地點", ex:"The restaurant's convenient location attracts many customers who work in the nearby office buildings.", exZh:"這家餐廳便利的地點吸引許多在附近辦公大樓工作的顧客。"},
+      {w:"nightmare", ipa:"ˋnaɪt͵mɛr", pos:"n.", zh:"惡夢", ex:"The little boy had a terrible nightmare after watching a frightening movie before bedtime.", exZh:"小男孩睡前看了一部恐怖電影後，做了一個可怕的惡夢。"},
+      {w:"welfare", ipa:"ˋwɛl͵fɛr", pos:"n.", zh:"福利", ex:"The government introduced several new policies to improve the welfare of low-income families.", exZh:"政府推出幾項新政策，以改善低收入家庭的福利。"},
+      {w:"attach", ipa:"əˋtætʃ", pos:"v.", zh:"附上", ex:"Please attach a recent photograph to your application form before submitting it online.", exZh:"在線上提交申請表之前，請附上一張近期照片。"},
+      {w:"clash", ipa:"klæʃ", pos:"v.", zh:"衝突", ex:"Their opinions often clash because they have completely different views about raising children.", exZh:"他們的意見經常衝突，因為對於養育孩子有完全不同的看法。"},
+    ]},
+    { lv:1, unit:9, zh:'Unit 9', words:[
+      {w:"consult", ipa:"kənˋsʌlt", pos:"v.", zh:"諮詢", ex:"You should consult a doctor if your symptoms continue for more than several days.", exZh:"如果症狀持續數天以上，你應該諮詢醫生。"},
+      {w:"ladder", ipa:"ˋlædɚ", pos:"n.", zh:"梯子", ex:"The worker climbed a tall ladder to repair the damaged roof before sunset.", exZh:"工人爬上一座高梯，在日落前修理受損的屋頂。"},
+      {w:"sportsmanship", ipa:"ˋsportsmən͵ʃɪp", pos:"n.", zh:"運動家精神", ex:"Good sportsmanship involves respecting opponents and accepting both victory and defeat with grace.", exZh:"良好的運動家精神包括尊重對手，並有風度地接受勝利與失敗。"},
+      {w:"deepen", ipa:"ˋdipən", pos:"v.", zh:"加深", ex:"Traveling to different countries can deepen your understanding of foreign cultures and traditions.", exZh:"到不同國家旅行可以加深你對外國文化及傳統的理解。"},
+      {w:"tourist", ipa:"ˋtʊrɪst", pos:"n.", zh:"遊客", ex:"Many tourists visit the ancient temple to admire its beautiful architecture and historical significance.", exZh:"許多遊客參觀這座古老寺廟，欣賞其美麗的建築及歷史意義。"},
+      {w:"graze", ipa:"grez", pos:"v.", zh:"吃草", ex:"Large groups of sheep graze peacefully on the green hills throughout the warm summer.", exZh:"成群的綿羊在溫暖的夏季於翠綠山丘上悠閒地吃草。"},
+      {w:"rotten", ipa:"ˋrɑtṇ", pos:"adj.", zh:"腐爛的", ex:"The strange smell in the kitchen came from some rotten vegetables inside the refrigerator.", exZh:"廚房中的怪味來自冰箱裡一些腐爛的蔬菜。"},
+      {w:"obey", ipa:"əˋbe", pos:"v.", zh:"遵守", ex:"All drivers must obey traffic laws to protect themselves and other people on the road.", exZh:"所有駕駛都必須遵守交通法規，以保護自己及道路上的其他人。"},
+      {w:"association", ipa:"ə͵sosɪˋeʃən", pos:"n.", zh:"協會", ex:"The local business association organizes regular events to help members develop professional relationships.", exZh:"當地商業協會定期舉辦活動，幫助會員建立專業人脈。"},
+      {w:"agriculture", ipa:"ˋægrɪ͵kʌltʃɚ", pos:"n.", zh:"農業", ex:"Modern technology has greatly improved agriculture by helping farmers produce more food efficiently.", exZh:"現代科技透過幫助農民更有效率地生產食物，大幅改善了農業。"},
+      {w:"carrier", ipa:"ˋkærɪɚ", pos:"n.", zh:"攜帶者；運輸業者", ex:"Some insects act as carriers of diseases that can cause serious problems for humans.", exZh:"某些昆蟲是疾病的攜帶者，可能對人類造成嚴重問題。"},
+      {w:"refund", ipa:"ˋri͵fʌnd", pos:"n.", zh:"退款", ex:"Customers can request a full refund if the product they purchase does not work properly.", exZh:"如果購買的產品無法正常運作，顧客可以要求全額退款。"},
+      {w:"predator", ipa:"ˋprɛdətɚ", pos:"n.", zh:"掠食者", ex:"The small animals hide underground during the day to avoid being caught by predators.", exZh:"小動物白天躲在地下，以避免被掠食者捕捉。"},
+      {w:"competent", ipa:"ˋkɑmpətənt", pos:"adj.", zh:"能勝任的", ex:"A competent employee can complete difficult tasks independently and solve unexpected problems effectively.", exZh:"一位能勝任工作的員工可以獨立完成困難任務，並有效解決突發問題。"},
+      {w:"promote", ipa:"prəˋmot", pos:"v.", zh:"促進；升遷", ex:"The campaign aims to promote healthy eating habits among children and young adults.", exZh:"這項活動旨在促進孩童及年輕成人的健康飲食習慣。"},
+      {w:"emerge", ipa:"ɪˋmɝdʒ", pos:"v.", zh:"出現", ex:"Several new problems began to emerge after the company introduced its latest computer system.", exZh:"這家公司推出最新電腦系統後，開始出現幾項新問題。"},
+      {w:"ancient", ipa:"ˋenʃənt", pos:"adj.", zh:"古代的", ex:"Archaeologists discovered several valuable objects that belonged to an ancient civilization in the region.", exZh:"考古學家發現數件屬於該地區古代文明的珍貴物品。"},
+      {w:"locate", ipa:"ˋloket", pos:"v.", zh:"找到位置", ex:"The rescue team used advanced technology to locate the missing hikers in the mountains.", exZh:"救援隊利用先進科技找到在山區失蹤的登山客。"},
+      {w:"battle", ipa:"ˋbætəl", pos:"n.", zh:"戰役", ex:"The soldiers fought bravely during the historic battle to protect their country's freedom.", exZh:"士兵在這場歷史性戰役中英勇作戰，以保護國家的自由。"},
+      {w:"fierce", ipa:"fɪrs", pos:"adj.", zh:"兇猛的", ex:"The fierce tiger protected its young when another animal approached their hidden resting place.", exZh:"當另一隻動物靠近隱密的休息處時，兇猛的老虎保護牠的幼崽。"},
+      {w:"accomplish", ipa:"əˋkɑmplɪʃ", pos:"v.", zh:"完成", ex:"You can accomplish difficult goals if you remain focused and continue working toward them.", exZh:"如果你保持專注並持續努力，就能完成困難的目標。"},
+      {w:"election", ipa:"ɪˋlɛkʃən", pos:"n.", zh:"選舉", ex:"Many citizens participated in the national election to choose their country's next political leader.", exZh:"許多市民參加全國選舉，以選出國家的下一任政治領袖。"},
+      {w:"timetable", ipa:"ˋtaɪm͵tebəl", pos:"n.", zh:"時刻表", ex:"Check the train timetable carefully before leaving home to avoid missing your scheduled departure.", exZh:"離家前仔細查看火車時刻表，以避免錯過預定的班次。"},
+      {w:"skip", ipa:"skɪp", pos:"v.", zh:"跳過", ex:"Students should not skip breakfast because it provides energy for their morning classes.", exZh:"學生不應該不吃早餐，因為早餐為上午的課程提供能量。"},
+      {w:"bleed", ipa:"blid", pos:"v.", zh:"流血", ex:"His finger started to bleed after he accidentally cut himself while preparing dinner.", exZh:"他準備晚餐時不小心割傷自己，手指開始流血。"},
+      {w:"gather", ipa:"ˋgæðɚ", pos:"v.", zh:"聚集", ex:"Hundreds of people gathered in the town square to celebrate the beginning of the festival.", exZh:"數百人聚集在城鎮廣場，慶祝節慶的開始。"},
+      {w:"peek", ipa:"pik", pos:"v.", zh:"偷看", ex:"The curious child tried to peek inside the gift box before his birthday party.", exZh:"這個好奇的孩子試圖在生日派對前偷看禮物盒內的東西。"},
+      {w:"discover", ipa:"dɪsˋkʌvɚ", pos:"v.", zh:"發現", ex:"Scientists continue to discover new species in tropical forests and other unexplored natural environments.", exZh:"科學家持續在熱帶森林及其他未經探索的自然環境中發現新物種。"},
+      {w:"knit", ipa:"nɪt", pos:"v.", zh:"編織", ex:"My grandmother enjoys knitting warm sweaters for her grandchildren during the cold winter months.", exZh:"我的祖母喜歡在寒冷的冬季為孫子女編織溫暖的毛衣。"},
+      {w:"region", ipa:"ˋridʒən", pos:"n.", zh:"地區", ex:"This mountainous region is well known for its beautiful landscapes and high-quality tea products.", exZh:"這個山區以美麗的景觀和高品質的茶葉產品聞名。"},
+    ]},
+    { lv:2, unit:10, zh:'Unit 10', words:[
+      {w:"respond", ipa:"rɪˋspɑnd", pos:"v.", zh:"回應", ex:"The company promised to respond to all customer questions within two working days.", exZh:"公司承諾在兩個工作天內回應所有顧客的問題。"},
+      {w:"expression", ipa:"ɪkˋsprɛʃən", pos:"n.", zh:"表達；表情", ex:"Her facial expression clearly showed that she was disappointed with the final results.", exZh:"她的臉部表情清楚顯示出她對最終結果感到失望。"},
+      {w:"district", ipa:"ˋdɪstrɪkt", pos:"n.", zh:"地區", ex:"The city's business district is filled with modern office buildings, restaurants, and shopping centers.", exZh:"這座城市的商業區充滿現代化辦公大樓、餐廳及購物中心。"},
+      {w:"caterpillar", ipa:"ˋkætɚ͵pɪlɚ", pos:"n.", zh:"毛毛蟲", ex:"The children watched a small caterpillar slowly move across the surface of a green leaf.", exZh:"孩子們看著一隻小毛毛蟲緩慢爬過綠葉的表面。"},
+      {w:"meaningful", ipa:"ˋminɪŋfəl", pos:"adj.", zh:"有意義的", ex:"Helping others can make your life more meaningful and bring you a sense of happiness.", exZh:"幫助他人可以讓生活更有意義，並帶給你幸福感。"},
+      {w:"burglar", ipa:"ˋbɝglɚ", pos:"n.", zh:"竊賊", ex:"The police arrested the burglar who had entered several houses in the neighborhood.", exZh:"警方逮捕了闖入附近數間房屋的竊賊。"},
+      {w:"tragedy", ipa:"ˋtrædʒədɪ", pos:"n.", zh:"悲劇", ex:"The terrible accident was a tragedy that deeply affected the entire local community.", exZh:"這起可怕的意外是一場深深影響整個當地社區的悲劇。"},
+      {w:"ancestor", ipa:"ˋænsɛstɚ", pos:"n.", zh:"祖先", ex:"Many families celebrate traditional festivals to honor their ancestors and preserve their cultural heritage.", exZh:"許多家庭慶祝傳統節日，以紀念祖先並保存文化遺產。"},
+      {w:"class", ipa:"klæs", pos:"n.", zh:"階級；班級", ex:"Education can help people from lower social classes improve their living conditions and opportunities.", exZh:"教育可以幫助較低社會階級的人改善生活條件及機會。"},
+      {w:"tricky", ipa:"ˋtrɪkɪ", pos:"adj.", zh:"棘手的", ex:"The final question was particularly tricky, so many students spent extra time answering it.", exZh:"最後一題特別棘手，因此許多學生花了額外的時間作答。"},
+      {w:"honorable", ipa:"ˋɑnərəbəl", pos:"adj.", zh:"值得尊敬的", ex:"The honorable man always kept his promises and treated everyone with kindness and respect.", exZh:"這位值得尊敬的男子總是遵守承諾，並友善且尊重地對待每個人。"},
+      {w:"exchange", ipa:"ɪksˋtʃendʒ", pos:"v.", zh:"交換", ex:"International students often exchange ideas about their cultures, traditions, and experiences with local students.", exZh:"國際學生經常與當地學生交流文化、傳統及經驗方面的想法。"},
+      {w:"arrange", ipa:"əˋrendʒ", pos:"v.", zh:"安排", ex:"The teacher will arrange a meeting with the parents to discuss their children's progress.", exZh:"老師將安排與家長會面，討論孩子們的學習進度。"},
+      {w:"blizzard", ipa:"ˋblɪzɚd", pos:"n.", zh:"暴風雪", ex:"A powerful blizzard covered the entire town in snow and forced many schools to close.", exZh:"一場強烈的暴風雪使整座城鎮被雪覆蓋，迫使許多學校停課。"},
+      {w:"hurricane", ipa:"ˋhɝɪ͵ken", pos:"n.", zh:"颶風", ex:"The powerful hurricane caused serious damage to buildings and roads along the eastern coast.", exZh:"強烈的颶風對東部沿海的建築及道路造成嚴重損害。"},
+      {w:"ideal", ipa:"aɪˋdiəl", pos:"adj.", zh:"理想的", ex:"The quiet library provides an ideal environment for students preparing for their important examinations.", exZh:"安靜的圖書館為準備重要考試的學生提供理想的環境。"},
+      {w:"charm", ipa:"tʃɑrm", pos:"n.", zh:"魅力", ex:"The old town attracts many visitors because of its traditional buildings and unique charm.", exZh:"這座古老城鎮因傳統建築和獨特魅力吸引許多遊客。"},
+      {w:"vivid", ipa:"ˋvɪvɪd", pos:"adj.", zh:"生動的", ex:"The writer used vivid descriptions to help readers imagine the characters and their surroundings.", exZh:"作家使用生動的描述，幫助讀者想像人物及其周遭環境。"},
+      {w:"background", ipa:"ˋbæk͵graʊnd", pos:"n.", zh:"背景", ex:"Students from different cultural backgrounds can learn a great deal from one another.", exZh:"來自不同文化背景的學生可以彼此學習許多事物。"},
+      {w:"accompany", ipa:"əˋkʌmpənɪ", pos:"v.", zh:"陪伴", ex:"My older sister agreed to accompany me to the hospital for my medical examination.", exZh:"我姐姐同意陪我去醫院接受健康檢查。"},
+      {w:"divide", ipa:"dəˋvaɪd", pos:"v.", zh:"分開", ex:"The teacher decided to divide the class into six groups for the discussion activity.", exZh:"老師決定將班級分成六組，以進行討論活動。"},
+      {w:"pest", ipa:"pɛst", pos:"n.", zh:"害蟲", ex:"Farmers use different methods to protect their crops from harmful insects and other pests.", exZh:"農民使用不同方法保護農作物免受有害昆蟲及其他害蟲侵害。"},
+      {w:"preserve", ipa:"prɪˋzɝv", pos:"v.", zh:"保存", ex:"Local communities are working together to preserve traditional customs and important historical buildings.", exZh:"當地社區共同努力保存傳統習俗及重要的歷史建築。"},
+      {w:"operation", ipa:"͵ɑpəˋreʃən", pos:"n.", zh:"手術；運作", ex:"The doctor explained the possible risks before performing the complicated operation on the patient.", exZh:"醫生在為病人進行複雜手術前，解釋了可能的風險。"},
+      {w:"restrict", ipa:"rɪˋstrɪkt", pos:"v.", zh:"限制", ex:"Some schools restrict the use of smartphones to prevent students from becoming distracted.", exZh:"有些學校限制智慧型手機的使用，以避免學生分心。"},
+      {w:"remark", ipa:"rɪˋmɑrk", pos:"n.", zh:"評論", ex:"His careless remark hurt his friend's feelings and created an uncomfortable situation.", exZh:"他不經意的評論傷害了朋友的感情，並造成尷尬的情況。"},
+      {w:"flexible", ipa:"ˋflɛksəbəl", pos:"adj.", zh:"有彈性的", ex:"A flexible work schedule allows employees to balance their professional and personal responsibilities.", exZh:"有彈性的工作時間讓員工能平衡工作與個人責任。"},
+      {w:"steady", ipa:"ˋstɛdɪ", pos:"adj.", zh:"穩定的", ex:"The student made steady progress in English by practicing vocabulary and reading every day.", exZh:"這名學生透過每天練習單字及閱讀，在英文方面取得穩定進步。"},
+      {w:"blend", ipa:"blɛnd", pos:"v.", zh:"混合", ex:"Blend the fresh fruit with milk and yogurt to create a healthy breakfast drink.", exZh:"將新鮮水果與牛奶及優格混合，製作健康的早餐飲品。"},
+      {w:"individual", ipa:"͵ɪndəˋvɪdʒʊəl", pos:"n.", zh:"個人", ex:"Every individual has different strengths and weaknesses that influence the way they learn.", exZh:"每個人都有不同的優點與缺點，影響他們學習的方式。"},
+    ]},
+    { lv:2, unit:11, zh:'Unit 11', words:[
+      {w:"threat", ipa:"θrɛt", pos:"n.", zh:"威脅", ex:"Climate change poses a serious threat to animals that depend on cold natural environments.", exZh:"氣候變遷對依賴寒冷自然環境的動物構成嚴重威脅。"},
+      {w:"possession", ipa:"pəˋzɛʃən", pos:"n.", zh:"所有物", ex:"The old photograph was her most valuable possession because it reminded her of childhood.", exZh:"這張舊照片是她最珍貴的所有物，因為它讓她想起童年。"},
+      {w:"reaction", ipa:"rɪˋækʃən", pos:"n.", zh:"反應", ex:"The teacher was surprised by the students' positive reaction to the new learning activity.", exZh:"老師對學生針對新學習活動的正面反應感到驚訝。"},
+      {w:"productive", ipa:"prəˋdʌktɪv", pos:"adj.", zh:"有成效的", ex:"Taking regular breaks can help employees remain productive throughout a long and busy day.", exZh:"定期休息可以幫助員工在漫長而忙碌的一天中維持工作成效。"},
+      {w:"massive", ipa:"ˋmæsɪv", pos:"adj.", zh:"巨大的", ex:"The massive earthquake destroyed numerous buildings and left thousands of residents without electricity.", exZh:"這場巨大地震摧毀許多建築物，並使數千名居民失去電力供應。"},
+      {w:"loose", ipa:"lus", pos:"adj.", zh:"鬆的", ex:"Make sure your shoelaces are not loose before participating in the school's running competition.", exZh:"參加學校跑步比賽前，請確保鞋帶沒有鬆開。"},
+      {w:"capture", ipa:"ˋkæptʃɚ", pos:"v.", zh:"捕捉", ex:"The photographer managed to capture a beautiful image of an eagle flying above the mountains.", exZh:"攝影師成功捕捉到老鷹飛越群山的美麗畫面。"},
+      {w:"crucial", ipa:"ˋkruʃəl", pos:"adj.", zh:"至關重要的", ex:"Getting enough sleep is crucial for students who want to perform well in examinations.", exZh:"充足的睡眠對想在考試中表現良好的學生至關重要。"},
+      {w:"evidence", ipa:"ˋɛvədəns", pos:"n.", zh:"證據", ex:"The police collected enough evidence to prove that the suspect had committed the crime.", exZh:"警方蒐集足夠的證據，證明嫌疑犯犯下了該項罪行。"},
+      {w:"admit", ipa:"ədˋmɪt", pos:"v.", zh:"承認", ex:"He finally admitted that he had made a serious mistake during the important competition.", exZh:"他終於承認自己在重要比賽中犯了嚴重的錯誤。"},
+      {w:"confuse", ipa:"kənˋfjuz", pos:"v.", zh:"使困惑", ex:"The complicated instructions confused several students who were unfamiliar with the new computer program.", exZh:"複雜的指示使幾位不熟悉新電腦程式的學生感到困惑。"},
+      {w:"recall", ipa:"rɪˋkɔl", pos:"v.", zh:"回想", ex:"She could still recall the wonderful experiences she had during her first trip abroad.", exZh:"她仍然能回想起第一次出國旅行時的美好經歷。"},
+      {w:"outline", ipa:"ˋaʊt͵laɪn", pos:"n.", zh:"大綱", ex:"Students should prepare an outline before writing an essay to organize their ideas clearly.", exZh:"學生寫作文前應該準備大綱，以清楚組織自己的想法。"},
+      {w:"dye", ipa:"daɪ", pos:"v.", zh:"染色", ex:"She decided to dye her old white shirt blue instead of buying another one.", exZh:"她決定將舊白襯衫染成藍色，而不是再買一件。"},
+      {w:"wise", ipa:"waɪz", pos:"adj.", zh:"明智的", ex:"It is wise to consider all possible consequences before making an important financial decision.", exZh:"在做出重要財務決定之前，考慮所有可能的後果是明智的。"},
+      {w:"beast", ipa:"bist", pos:"n.", zh:"野獸", ex:"The ancient story describes a terrifying beast that lived deep inside a mysterious forest.", exZh:"這個古老故事描述一隻住在神秘森林深處的可怕野獸。"},
+      {w:"blood", ipa:"blʌd", pos:"n.", zh:"血液", ex:"Regular exercise improves blood circulation and helps maintain a healthy heart and strong muscles.", exZh:"規律運動能改善血液循環，並維持健康的心臟和強壯的肌肉。"},
+      {w:"hatred", ipa:"ˋhetrɪd", pos:"n.", zh:"仇恨", ex:"The teacher encouraged students to replace hatred with understanding, kindness, and respect for others.", exZh:"老師鼓勵學生以理解、善意和尊重他人取代仇恨。"},
+      {w:"emphasize", ipa:"ˋɛmfə͵saɪz", pos:"v.", zh:"強調", ex:"The coach emphasized the importance of teamwork before the players entered the basketball court.", exZh:"球員進入籃球場前，教練強調團隊合作的重要性。"},
+      {w:"translate", ipa:"trænsˋlet", pos:"v.", zh:"翻譯", ex:"The students were asked to translate a short Chinese article into clear and natural English.", exZh:"學生被要求將一篇中文短文翻譯成清楚自然的英文。"},
+      {w:"pollute", ipa:"pəˋlut", pos:"v.", zh:"污染", ex:"Factories that release harmful chemicals into rivers can pollute important sources of drinking water.", exZh:"將有害化學物質排入河川的工廠可能污染重要的飲用水來源。"},
+      {w:"thoughtful", ipa:"ˋθɔtfəl", pos:"adj.", zh:"體貼的", ex:"It was thoughtful of you to prepare a warm meal for your sick neighbor.", exZh:"你為生病的鄰居準備熱騰騰的餐點，真是體貼。"},
+      {w:"confess", ipa:"kənˋfɛs", pos:"v.", zh:"坦白", ex:"The frightened boy finally confessed that he had accidentally broken the classroom window.", exZh:"這名害怕的男孩終於坦白自己不小心打破了教室窗戶。"},
+      {w:"operate", ipa:"ˋɑpə͵ret", pos:"v.", zh:"操作；動手術", ex:"Only trained employees are allowed to operate the complicated machinery inside this factory.", exZh:"只有受過訓練的員工才被允許操作這間工廠內的複雜機械。"},
+      {w:"superficial", ipa:"͵supɚˋfɪʃəl", pos:"adj.", zh:"膚淺的", ex:"His superficial understanding of the issue prevented him from offering any useful solutions.", exZh:"他對這個問題的膚淺理解，使他無法提出任何有用的解決方案。"},
+      {w:"scream", ipa:"skrim", pos:"v.", zh:"尖叫", ex:"The children screamed with excitement as the roller coaster rushed down the steep track.", exZh:"雲霄飛車沿著陡峭軌道衝下時，孩子們興奮地尖叫。"},
+      {w:"abstract", ipa:"æbˋstrækt", pos:"adj.", zh:"抽象的；[ˋæbstrækt] n. 摘要", ex:"Young children may have difficulty understanding abstract concepts such as freedom, justice, and equality.", exZh:"年幼的孩子可能難以理解自由、正義和平等等抽象概念。"},
+      {w:"reveal", ipa:"rɪˋvil", pos:"v.", zh:"揭露", ex:"The investigation revealed several important facts that had previously been hidden from the public.", exZh:"這項調查揭露了數項先前未向大眾公開的重要事實。"},
+      {w:"dread", ipa:"drɛd", pos:"v.", zh:"畏懼", ex:"Many students dread speaking in front of large audiences because they fear making mistakes.", exZh:"許多學生畏懼在大量觀眾面前說話，因為他們害怕犯錯。"},
+      {w:"ignorant", ipa:"ˋɪgnərənt", pos:"adj.", zh:"無知的", ex:"Some people remain ignorant of serious environmental issues because they rarely read the news.", exZh:"有些人對嚴重環境問題一無所知，因為他們很少閱讀新聞。"},
+    ]},
+    { lv:2, unit:12, zh:'Unit 12', words:[
+      {w:"observation", ipa:"͵ɑbzɚˋveʃən", pos:"n.", zh:"觀察", ex:"Careful observation of animal behavior helps scientists understand how different species communicate with one another.", exZh:"仔細觀察動物行為能幫助科學家了解不同物種如何彼此溝通。"},
+      {w:"shorten", ipa:"ˋʃɔrtṇ", pos:"v.", zh:"縮短", ex:"The new railway will significantly shorten the travel time between these two major cities.", exZh:"新的鐵路將大幅縮短這兩座主要城市之間的旅行時間。"},
+      {w:"suffer", ipa:"ˋsʌfɚ", pos:"v.", zh:"遭受", ex:"Many people suffer from sleeping problems because of stress and unhealthy daily habits.", exZh:"許多人因壓力及不健康的日常習慣而遭受睡眠問題的困擾。"},
+      {w:"alcohol", ipa:"ˋælkə͵hɔl", pos:"n.", zh:"酒精", ex:"Drinking too much alcohol can seriously damage your liver and affect your overall health.", exZh:"飲用過量酒精可能嚴重損害肝臟，並影響整體健康。"},
+      {w:"artificial", ipa:"͵ɑrtəˋfɪʃəl", pos:"adj.", zh:"人工的", ex:"The restaurant avoids using artificial colors and flavors in its freshly prepared meals.", exZh:"這家餐廳避免在新鮮製作的餐點中使用人工色素及香料。"},
+      {w:"remarkable", ipa:"rɪˋmɑrkəbəl", pos:"adj.", zh:"非凡的", ex:"The young pianist achieved remarkable success through years of hard work and regular practice.", exZh:"這位年輕鋼琴家透過多年的努力及規律練習取得非凡的成就。"},
+      {w:"fade", ipa:"fed", pos:"v.", zh:"褪色", ex:"The bright colors of the curtains gradually faded after years of exposure to sunlight.", exZh:"經過多年陽光照射後，窗簾鮮豔的顏色逐漸褪去。"},
+      {w:"primary", ipa:"ˋpraɪmɛrɪ", pos:"adj.", zh:"主要的；初等的", ex:"The primary purpose of this program is to improve children's reading and communication skills.", exZh:"這項計畫的主要目的是提升孩子的閱讀及溝通能力。"},
+      {w:"behavior", ipa:"bɪˋhevjɚ", pos:"n.", zh:"行為", ex:"Parents play an important role in shaping their children's behavior and developing good habits.", exZh:"父母在塑造孩子的行為及培養良好習慣方面扮演重要角色。"},
+      {w:"inspect", ipa:"ɪnˋspɛkt", pos:"v.", zh:"檢查", ex:"Engineers regularly inspect bridges and roads to ensure that they remain safe for drivers.", exZh:"工程師定期檢查橋梁及道路，以確保它們對駕駛而言仍然安全。"},
+      {w:"instruct", ipa:"ɪnˋstrʌkt", pos:"v.", zh:"指導", ex:"The swimming coach instructed the beginners on how to breathe properly in the water.", exZh:"游泳教練指導初學者如何在水中正確呼吸。"},
+      {w:"luxury", ipa:"ˋlʌkʃərɪ", pos:"n.", zh:"奢侈品", ex:"For many poor families, purchasing an expensive car remains a luxury they cannot afford.", exZh:"對許多貧困家庭而言，購買昂貴汽車仍是他們負擔不起的奢侈享受。"},
+      {w:"oppose", ipa:"əˋpoz", pos:"v.", zh:"反對", ex:"Many local residents oppose the construction of a large factory near their peaceful neighborhood.", exZh:"許多當地居民反對在寧靜的住宅區附近興建大型工廠。"},
+      {w:"invention", ipa:"ɪnˋvɛnʃən", pos:"n.", zh:"發明", ex:"The invention of the Internet completely changed how people communicate and obtain information.", exZh:"網際網路的發明徹底改變了人們溝通及取得資訊的方式。"},
+      {w:"aspect", ipa:"ˋæspɛkt", pos:"n.", zh:"層面", ex:"Communication is an important aspect of building healthy relationships with family members and friends.", exZh:"溝通是與家人及朋友建立健康關係的重要層面。"},
+      {w:"interaction", ipa:"͵ɪntɚˋækʃən", pos:"n.", zh:"互動", ex:"Regular social interaction helps young children develop communication skills and build emotional confidence.", exZh:"規律的社交互動幫助幼童培養溝通能力及建立情感上的自信。"},
+      {w:"responsible", ipa:"rɪˋspɑnsəbəl", pos:"adj.", zh:"負責任的", ex:"A responsible student completes assignments on time and accepts the consequences of personal decisions.", exZh:"負責任的學生準時完成作業，並接受個人決定所帶來的後果。"},
+      {w:"overthrow", ipa:"͵ovɚˋθro", pos:"v.", zh:"推翻", ex:"The citizens organized a movement to overthrow the cruel government and demand political freedom.", exZh:"市民組織了一場運動，試圖推翻殘酷的政府並爭取政治自由。"},
+      {w:"beg", ipa:"bɛg", pos:"v.", zh:"乞求", ex:"The frightened child begged his parents to stay with him during the violent thunderstorm.", exZh:"這名受驚的孩子乞求父母在猛烈雷雨期間陪伴他。"},
+      {w:"extreme", ipa:"ɪkˋstrim", pos:"adj.", zh:"極端的", ex:"Extreme weather conditions can cause serious problems for farmers and people living near rivers.", exZh:"極端天氣狀況可能對農民及住在河流附近的人造成嚴重問題。"},
+      {w:"persuasive", ipa:"pɚˋsvesɪv", pos:"adj.", zh:"有說服力的", ex:"Her persuasive speech convinced many classmates to support the school's new environmental protection project.", exZh:"她有說服力的演講使許多同學支持學校新的環境保護計畫。"},
+      {w:"evident", ipa:"ˋɛvədənt", pos:"adj.", zh:"明顯的", ex:"It became evident that the company needed to improve its customer service and product quality.", exZh:"很明顯，這家公司需要改善顧客服務及產品品質。"},
+      {w:"physical", ipa:"ˋfɪzɪkəl", pos:"adj.", zh:"身體的", ex:"Regular physical activity helps children develop stronger muscles and maintain a healthy body weight.", exZh:"規律的身體活動能幫助孩子發展更強壯的肌肉並維持健康體重。"},
+      {w:"maintain", ipa:"menˋten", pos:"v.", zh:"維持", ex:"People should exercise regularly and eat nutritious food to maintain good health throughout life.", exZh:"人們應該規律運動並攝取營養食物，以終身維持良好的健康。"},
+      {w:"familiar", ipa:"fəˋmɪljɚ", pos:"adj.", zh:"熟悉的", ex:"The students became familiar with the new learning platform after using it for several weeks.", exZh:"使用數週後，學生對新的學習平台變得熟悉。"},
+      {w:"tragic", ipa:"ˋtrædʒɪk", pos:"adj.", zh:"悲慘的", ex:"The tragic accident reminded everyone of the importance of following traffic rules carefully.", exZh:"這起悲慘的意外提醒大家仔細遵守交通規則的重要性。"},
+      {w:"tablet", ipa:"ˋtæblɪt", pos:"n.", zh:"平板電腦；藥錠", ex:"Many students use tablets to read digital textbooks and complete assignments during their lessons.", exZh:"許多學生在課堂上使用平板電腦閱讀電子課本及完成作業。"},
+      {w:"mud", ipa:"mʌd", pos:"n.", zh:"泥巴", ex:"The children's shoes were covered in mud after playing outside during the heavy rain.", exZh:"孩子們在大雨中到戶外玩耍後，鞋子沾滿了泥巴。"},
+      {w:"program", ipa:"ˋprogræm", pos:"n.", zh:"計畫；程式；節目", ex:"The school introduced a special program to help students improve their English reading abilities.", exZh:"學校推出一項特別計畫，幫助學生提升英文閱讀能力。"},
+      {w:"submarine", ipa:"ˋsʌbmə͵rin", pos:"n.", zh:"潛水艇", ex:"The research submarine traveled deep beneath the ocean to observe rare and unusual creatures.", exZh:"研究用潛水艇深入海洋，觀察稀有且不尋常的生物。"},
+    ]},
+    { lv:2, unit:13, zh:'Unit 13', words:[
+      {w:"tremendous", ipa:"trɪˋmɛndəs", pos:"adj.", zh:"巨大的", ex:"The successful business experienced tremendous growth after introducing its products to the international market.", exZh:"這家成功的企業將產品引進國際市場後，經歷了巨大的成長。"},
+      {w:"adjust", ipa:"əˋdʒʌst", pos:"v.", zh:"調整", ex:"Students may need several weeks to adjust to their new school environment and schedule.", exZh:"學生可能需要數週才能適應新的學校環境及作息。"},
+      {w:"logical", ipa:"ˋlɑdʒɪkəl", pos:"adj.", zh:"合乎邏輯的", ex:"The student provided a logical explanation for choosing this particular solution to the problem.", exZh:"這名學生對選擇這個特定解決方案提出了合乎邏輯的解釋。"},
+      {w:"represent", ipa:"͵rɛprɪˋzɛnt", pos:"v.", zh:"代表", ex:"The talented athlete was selected to represent her country at the international swimming competition.", exZh:"這位有才華的運動員獲選代表國家參加國際游泳比賽。"},
+      {w:"prevent", ipa:"prɪˋvɛnt", pos:"v.", zh:"防止", ex:"Washing your hands regularly can help prevent the spread of many common infectious diseases.", exZh:"經常洗手有助於防止許多常見傳染病的傳播。"},
+      {w:"assess", ipa:"əˋsɛs", pos:"v.", zh:"評估", ex:"The teacher used several different methods to assess the students' understanding of the lesson.", exZh:"老師使用幾種不同方法評估學生對課程的理解程度。"},
+      {w:"reserve", ipa:"rɪˋzɝv", pos:"v.", zh:"預訂；保留", ex:"We should reserve a table at the popular restaurant before visiting it this weekend.", exZh:"我們應該在本週末前往這家受歡迎的餐廳之前先預訂座位。"},
+      {w:"resist", ipa:"rɪˋzɪst", pos:"v.", zh:"抵抗", ex:"Children sometimes find it difficult to resist the temptation to eat too many sweets.", exZh:"孩子有時很難抵抗吃太多甜食的誘惑。"},
+      {w:"attitude", ipa:"ˋætə͵tjud", pos:"n.", zh:"態度", ex:"A positive attitude can help students overcome difficulties and remain motivated throughout their studies.", exZh:"正面的態度能幫助學生克服困難，並在學習過程中保持動力。"},
+      {w:"tense", ipa:"tɛns", pos:"adj.", zh:"緊張的；n. 時態", ex:"The atmosphere became tense as the two teams prepared for the final basketball match.", exZh:"當兩支球隊準備進行最後的籃球比賽時，氣氛變得緊張。"},
+      {w:"substance", ipa:"ˋsʌbstəns", pos:"n.", zh:"物質", ex:"Scientists discovered a mysterious substance that could survive under extremely high temperatures.", exZh:"科學家發現一種能在極高溫下維持存在的神秘物質。"},
+      {w:"possess", ipa:"pəˋzɛs", pos:"v.", zh:"擁有", ex:"Successful leaders often possess strong communication skills and the ability to make difficult decisions.", exZh:"成功的領導者通常擁有良好的溝通技巧及做出困難決策的能力。"},
+      {w:"independent", ipa:"͵ɪndɪˋpɛndənt", pos:"adj.", zh:"獨立的", ex:"Living abroad encourages young people to become more independent and responsible for their decisions.", exZh:"在國外生活鼓勵年輕人變得更加獨立，並對自己的決定負責。"},
+      {w:"awareness", ipa:"əˋwɛrnɪs", pos:"n.", zh:"意識", ex:"The campaign aims to raise public awareness of the serious problems caused by plastic pollution.", exZh:"這項活動旨在提升大眾對塑膠污染所造成嚴重問題的意識。"},
+      {w:"willing", ipa:"ˋwɪlɪŋ", pos:"adj.", zh:"願意的", ex:"She was willing to spend her free time helping younger students improve their English.", exZh:"她願意花費空閒時間幫助較年幼的學生提升英文能力。"},
+      {w:"highlight", ipa:"ˋhaɪ͵laɪt", pos:"v.", zh:"強調", ex:"The report highlights the importance of protecting forests and reducing unnecessary energy consumption.", exZh:"這份報告強調保護森林及減少不必要能源消耗的重要性。"},
+      {w:"determine", ipa:"dɪˋtɝmɪn", pos:"v.", zh:"決定", ex:"Your daily habits can determine whether you achieve your personal goals in the future.", exZh:"你的日常習慣可以決定你未來是否能達成個人目標。"},
+      {w:"championship", ipa:"ˋtʃæmpɪən͵ʃɪp", pos:"n.", zh:"冠軍賽", ex:"The school basketball team trained every afternoon to prepare for the upcoming national championship.", exZh:"學校籃球隊每天下午訓練，為即將到來的全國冠軍賽做準備。"},
+      {w:"temper", ipa:"ˋtɛmpɚ", pos:"n.", zh:"脾氣", ex:"He often loses his temper when things do not happen according to his plans.", exZh:"當事情沒有按照他的計畫發展時，他經常發脾氣。"},
+      {w:"discourage", ipa:"dɪsˋkɝɪdʒ", pos:"v.", zh:"使氣餒", ex:"One unsuccessful examination should not discourage students from continuing to work toward their goals.", exZh:"一次考試失利不應使學生氣餒，而放棄繼續朝目標努力。"},
+      {w:"musical", ipa:"ˋmjuzɪkəl", pos:"adj.", zh:"音樂的；n. 音樂劇", ex:"The students performed a popular musical during the school's annual celebration last Friday.", exZh:"學生上星期五在學校年度慶祝活動中表演了一部受歡迎的音樂劇。"},
+      {w:"suggestion", ipa:"səˋdʒɛstʃən", pos:"n.", zh:"建議", ex:"The manager welcomed every employee's suggestion for improving the quality of customer service.", exZh:"經理歡迎每位員工提出改善顧客服務品質的建議。"},
+      {w:"fossil", ipa:"ˋfɑsəl", pos:"n.", zh:"化石", ex:"Scientists discovered a rare fossil that provided valuable information about life millions of years ago.", exZh:"科學家發現一件稀有化石，提供數百萬年前生命的珍貴資訊。"},
+      {w:"spare", ipa:"spɛr", pos:"adj.", zh:"多餘的；v. 抽出", ex:"The busy teacher managed to spare some time to help students with their assignments.", exZh:"這位忙碌的老師設法抽出一些時間，幫助學生完成作業。"},
+      {w:"shortage", ipa:"ˋʃɔrtɪdʒ", pos:"n.", zh:"短缺", ex:"The long period without rain caused a serious water shortage in several rural communities.", exZh:"長時間沒有降雨造成數個鄉村社區嚴重缺水。"},
+      {w:"casual", ipa:"ˋkæʒʊəl", pos:"adj.", zh:"隨意的", ex:"Employees are allowed to wear casual clothes to the office on Friday afternoons.", exZh:"員工星期五下午可以穿著休閒服裝到辦公室。"},
+      {w:"define", ipa:"dɪˋfaɪn", pos:"v.", zh:"定義", ex:"Different people may define happiness according to their personal experiences, beliefs, and life goals.", exZh:"不同的人可能根據個人經驗、信念及人生目標定義幸福。"},
+      {w:"rescue", ipa:"ˋrɛskju", pos:"v.", zh:"救援", ex:"The brave firefighters managed to rescue everyone who was trapped inside the damaged building.", exZh:"勇敢的消防員成功救出所有受困於受損建築物中的人。"},
+      {w:"hook", ipa:"hʊk", pos:"n.", zh:"鉤子", ex:"She hung her wet coat on a small hook near the entrance to the house.", exZh:"她將濕外套掛在房屋入口附近的一個小鉤子上。"},
+      {w:"associate", ipa:"əˋsoʃɪ͵et", pos:"v.", zh:"聯想", ex:"Many people associate the smell of freshly baked bread with warmth and happy childhood memories.", exZh:"許多人將新鮮出爐麵包的香味與溫暖及快樂的童年回憶聯想在一起。"},
+    ]},
+    { lv:2, unit:14, zh:'Unit 14', words:[
+      {w:"hardly", ipa:"ˋhɑrdlɪ", pos:"adv.", zh:"幾乎不", ex:"The exhausted student could hardly keep his eyes open during the final afternoon lesson.", exZh:"這名筋疲力盡的學生在下午最後一堂課幾乎睜不開眼睛。"},
+      {w:"yell", ipa:"jɛl", pos:"v.", zh:"大叫", ex:"The coach yelled instructions to his players as they rushed across the basketball court.", exZh:"球員衝過籃球場時，教練大聲向他們喊出指示。"},
+      {w:"thirst", ipa:"θɝst", pos:"n.", zh:"口渴", ex:"The hikers stopped beside a clear mountain stream to satisfy their thirst after walking uphill.", exZh:"登山客上坡後停在清澈的山間溪流旁解渴。"},
+      {w:"distribute", ipa:"dɪˋstrɪbjʊt", pos:"v.", zh:"分發", ex:"Volunteers helped distribute food and clean drinking water to families affected by the earthquake.", exZh:"志工協助分發食物及乾淨飲用水給受到地震影響的家庭。"},
+      {w:"nest", ipa:"nɛst", pos:"n.", zh:"巢", ex:"The mother bird returned to her nest carrying food for her three hungry babies.", exZh:"母鳥帶著食物回到巢中，餵養三隻飢餓的幼鳥。"},
+      {w:"vegetarian", ipa:"͵vɛdʒəˋtɛrɪən", pos:"n.", zh:"素食者", ex:"My sister became a vegetarian because she wanted to reduce her impact on the environment.", exZh:"我的姐姐成為素食者，因為她想減少自己對環境造成的影響。"},
+      {w:"purchase", ipa:"ˋpɝtʃəs", pos:"v.", zh:"購買", ex:"Customers can purchase tickets through the official website before arriving at the amusement park.", exZh:"顧客可以在抵達遊樂園之前透過官方網站購買門票。"},
+      {w:"require", ipa:"rɪˋkwaɪr", pos:"v.", zh:"需要", ex:"Learning a foreign language requires patience, regular practice, and a willingness to make mistakes.", exZh:"學習外語需要耐心、規律練習及願意犯錯的態度。"},
+      {w:"apology", ipa:"əˋpɑlədʒɪ", pos:"n.", zh:"道歉", ex:"She offered a sincere apology after realizing that her careless words had hurt her friend.", exZh:"意識到自己不經意的話傷害朋友後，她真誠地道歉。"},
+      {w:"visionary", ipa:"ˋvɪʒən͵ɛrɪ", pos:"adj.", zh:"有遠見的", ex:"The visionary leader introduced innovative ideas that completely changed the future of the company.", exZh:"這位有遠見的領導者提出創新想法，徹底改變公司的未來。"},
+      {w:"brave", ipa:"brev", pos:"adj.", zh:"勇敢的", ex:"The brave young man entered the dangerous area to help people who needed assistance.", exZh:"這位勇敢的年輕男子進入危險區域，幫助需要協助的人。"},
+      {w:"depress", ipa:"dɪˋprɛs", pos:"v.", zh:"使沮喪", ex:"The continuous bad weather depressed many residents who were unable to enjoy outdoor activities.", exZh:"持續的惡劣天氣使許多無法享受戶外活動的居民感到沮喪。"},
+      {w:"expedition", ipa:"͵ɛkspɪˋdɪʃən", pos:"n.", zh:"探險", ex:"The scientists organized an expedition to explore the remote island and study its wildlife.", exZh:"科學家組織一場探險，以探索偏遠島嶼並研究當地野生動物。"},
+      {w:"architecture", ipa:"ˋɑrkə͵tɛktʃɚ", pos:"n.", zh:"建築風格", ex:"The city is famous for its traditional architecture and beautifully preserved historical buildings.", exZh:"這座城市以傳統建築風格及保存良好的歷史建築聞名。"},
+      {w:"constant", ipa:"ˋkɑnstənt", pos:"adj.", zh:"持續不斷的", ex:"The constant noise from nearby construction made it difficult for residents to sleep peacefully.", exZh:"附近施工持續不斷的噪音使居民難以安穩入睡。"},
+      {w:"sew", ipa:"so", pos:"v.", zh:"縫製", ex:"My grandmother taught me how to sew a simple bag using old pieces of cloth.", exZh:"祖母教我如何使用舊布料縫製一個簡單的袋子。"},
+      {w:"competition", ipa:"͵kɑmpəˋtɪʃən", pos:"n.", zh:"競賽", ex:"More than two hundred students participated in the school's annual English speech competition.", exZh:"超過兩百名學生參加學校年度英文演講比賽。"},
+      {w:"architect", ipa:"ˋɑrkə͵tɛkt", pos:"n.", zh:"建築師", ex:"The famous architect designed a modern museum that uses natural light to save energy.", exZh:"這位著名建築師設計了一座利用自然光節省能源的現代化博物館。"},
+      {w:"command", ipa:"kəˋmænd", pos:"n.", zh:"命令", ex:"The soldiers immediately followed their officer's command and moved toward the designated area.", exZh:"士兵立即遵從軍官的命令，前往指定區域。"},
+      {w:"afford", ipa:"əˋfɔrd", pos:"v.", zh:"負擔得起", ex:"Many young families cannot afford to purchase a house in expensive urban areas.", exZh:"許多年輕家庭無法負擔在昂貴的都市地區購屋的費用。"},
+      {w:"slip", ipa:"slɪp", pos:"v.", zh:"滑倒", ex:"Be careful not to slip on the wet floor when entering the swimming pool area.", exZh:"進入游泳池區域時，小心不要在潮濕地板上滑倒。"},
+      {w:"beggar", ipa:"ˋbɛgɚ", pos:"n.", zh:"乞丐", ex:"The kind woman bought a warm meal for the beggar sitting outside the train station.", exZh:"這位善良的女子為坐在火車站外的乞丐買了一份熱餐。"},
+      {w:"volume", ipa:"ˋvɑljʊm", pos:"n.", zh:"音量；體積；冊", ex:"Please turn down the television volume because your younger brother is trying to sleep.", exZh:"請將電視音量調低，因為你的弟弟正準備睡覺。"},
+      {w:"satisfy", ipa:"ˋsætɪs͵faɪ", pos:"v.", zh:"使滿意", ex:"The restaurant introduced several new dishes to satisfy the changing preferences of its customers.", exZh:"這家餐廳推出幾道新菜，以滿足顧客不斷變化的喜好。"},
+      {w:"handy", ipa:"ˋhændɪ", pos:"adj.", zh:"方便實用的", ex:"A portable charger is particularly handy when you travel abroad for several days.", exZh:"出國旅行數天時，行動電源特別方便實用。"},
+      {w:"yawn", ipa:"jɔn", pos:"v.", zh:"打呵欠", ex:"The tired students began to yawn repeatedly during the long lecture after their lunch break.", exZh:"疲倦的學生在午休後冗長的演講中開始不斷打呵欠。"},
+      {w:"alley", ipa:"ˋælɪ", pos:"n.", zh:"小巷", ex:"Several traditional restaurants can be found in the narrow alley behind the busy market.", exZh:"在繁忙市場後方的狹窄小巷中，可以找到幾家傳統餐廳。"},
+      {w:"complex", ipa:"kəmˋplɛks", pos:"adj.", zh:"複雜的", ex:"The human brain is a complex organ that controls thoughts, emotions, and body movements.", exZh:"人類大腦是控制思考、情緒及身體動作的複雜器官。"},
+      {w:"blind", ipa:"blaɪnd", pos:"adj.", zh:"失明的", ex:"The specially trained dog helps blind people travel safely through crowded public places.", exZh:"這隻受過特殊訓練的狗幫助失明人士安全穿越擁擠的公共場所。"},
+      {w:"carriage", ipa:"ˋkærɪdʒ", pos:"n.", zh:"馬車；車廂", ex:"Tourists can enjoy a traditional horse-drawn carriage ride through the streets of the historic town.", exZh:"遊客可以搭乘傳統馬車遊覽歷史城鎮的街道。"},
+    ]},
+    { lv:2, unit:15, zh:'Unit 15', words:[
+      {w:"motivate", ipa:"ˋmotə͵vet", pos:"v.", zh:"激勵", ex:"Effective teachers use interesting activities to motivate students and encourage them to learn independently.", exZh:"有效能的老師利用有趣的活動激勵學生，並鼓勵他們自主學習。"},
+      {w:"sensible", ipa:"ˋsɛnsəbəl", pos:"adj.", zh:"明智的", ex:"Wearing comfortable shoes is a sensible choice when you plan to walk long distances.", exZh:"當你計畫長距離步行時，穿舒適的鞋子是明智的選擇。"},
+      {w:"classic", ipa:"ˋklæsɪk", pos:"n.", zh:"經典作品", ex:"This novel has become a literary classic that continues to attract readers of all ages.", exZh:"這本小說已成為持續吸引各年齡層讀者的文學經典。"},
+      {w:"echo", ipa:"ˋɛko", pos:"n.", zh:"回音", ex:"The children heard the echo of their voices after shouting inside the large cave.", exZh:"孩子們在大洞穴內喊叫後，聽見自己聲音的回音。"},
+      {w:"introduction", ipa:"͵ɪntrəˋdʌkʃən", pos:"n.", zh:"介紹；引言", ex:"The introduction of the report briefly explains the main purpose of the research project.", exZh:"這份報告的引言簡要說明研究計畫的主要目的。"},
+      {w:"harm", ipa:"hɑrm", pos:"v.", zh:"傷害", ex:"Carelessly sharing personal information online may harm your reputation and threaten your personal safety.", exZh:"不慎在線上分享個人資訊可能傷害你的名聲，並威脅個人安全。"},
+      {w:"loan", ipa:"lon", pos:"n.", zh:"貸款", ex:"The young couple applied for a bank loan to purchase their first family home.", exZh:"這對年輕夫婦申請銀行貸款，以購買他們的第一間住宅。"},
+      {w:"rent", ipa:"rɛnt", pos:"n.", zh:"租金；v. 租用", ex:"Many students share apartments with friends to reduce their monthly rent and living expenses.", exZh:"許多學生與朋友合租公寓，以減少每月租金及生活費用。"},
+      {w:"compete", ipa:"kəmˋpit", pos:"v.", zh:"競爭", ex:"Students from several different schools will compete for the championship in the English debate.", exZh:"來自數所不同學校的學生將競爭英文辯論比賽的冠軍。"},
+      {w:"upset", ipa:"ʌpˋsɛt", pos:"adj.", zh:"難過的", ex:"She felt upset when her closest friend forgot to attend her birthday celebration.", exZh:"當最親密的朋友忘記參加她的生日慶祝活動時，她感到難過。"},
+      {w:"earn", ipa:"ɝn", pos:"v.", zh:"賺取；贏得", ex:"Many university students work part-time to earn extra money for their daily expenses.", exZh:"許多大學生打工賺取額外收入，以支付日常開銷。"},
+      {w:"observe", ipa:"əbˋzɝv", pos:"v.", zh:"觀察", ex:"The researchers spent several months observing how wild animals responded to changes in temperature.", exZh:"研究人員花了數月觀察野生動物如何對溫度變化做出反應。"},
+      {w:"memory", ipa:"ˋmɛmərɪ", pos:"n.", zh:"記憶", ex:"Regular reading and mental exercises can help older adults improve their memory and concentration.", exZh:"規律閱讀及心智訓練能幫助年長者改善記憶力及專注力。"},
+      {w:"lengthen", ipa:"ˋlɛŋθən", pos:"v.", zh:"延長", ex:"The school decided to lengthen the lunch break to give students more time to relax.", exZh:"學校決定延長午休時間，讓學生有更多時間放鬆。"},
+      {w:"paradise", ipa:"ˋpærə͵daɪs", pos:"n.", zh:"天堂", ex:"The tropical island is considered a paradise because of its white beaches and clear water.", exZh:"這座熱帶島嶼因潔白沙灘和清澈海水而被視為天堂。"},
+      {w:"tolerate", ipa:"ˋtɑlə͵ret", pos:"v.", zh:"容忍", ex:"The teacher made it clear that she would not tolerate bullying or disrespectful behavior.", exZh:"老師明確表示，她不會容忍霸凌或不尊重他人的行為。"},
+      {w:"introduce", ipa:"͵ɪntrəˋdus", pos:"v.", zh:"介紹；引進", ex:"The company plans to introduce several environmentally friendly products to the market next year.", exZh:"這家公司計畫明年將幾項環保產品引進市場。"},
+      {w:"register", ipa:"ˋrɛdʒɪstɚ", pos:"v.", zh:"登記", ex:"Students must register online before they can participate in the upcoming English speech competition.", exZh:"學生必須先在線上登記，才能參加即將舉行的英文演講比賽。"},
+      {w:"respective", ipa:"rɪˋspɛktɪv", pos:"adj.", zh:"各自的", ex:"After the meeting, all employees returned to their respective offices to complete their daily tasks.", exZh:"會議結束後，所有員工回到各自的辦公室完成日常工作。"},
+      {w:"bald", ipa:"bɔld", pos:"adj.", zh:"禿頭的", ex:"The man gradually became bald as he grew older, just like his father.", exZh:"這名男子隨著年齡增長逐漸變得禿頭，就像他的父親一樣。"},
+      {w:"minority", ipa:"maɪˋnɔrətɪ", pos:"n.", zh:"少數", ex:"Only a small minority of students disagreed with the school's newly introduced uniform policy.", exZh:"只有少數學生不同意學校新推出的制服政策。"},
+      {w:"surroundings", ipa:"səˋraʊndɪŋz", pos:"n.", zh:"周遭環境", ex:"Travelers should remain aware of their surroundings when visiting unfamiliar and crowded public places.", exZh:"旅客前往陌生且擁擠的公共場所時，應該留意周遭環境。"},
+      {w:"aggressive", ipa:"əˋgrɛsɪv", pos:"adj.", zh:"具攻擊性的", ex:"The wild animal became aggressive when the tourists approached its young without taking precautions.", exZh:"當遊客未採取預防措施便靠近幼崽時，這隻野生動物變得具有攻擊性。"},
+      {w:"advise", ipa:"ədˋvaɪz", pos:"v.", zh:"建議", ex:"Doctors often advise patients to exercise regularly and avoid eating too much processed food.", exZh:"醫生經常建議病人規律運動，並避免吃太多加工食品。"},
+      {w:"assure", ipa:"əˋʃʊr", pos:"v.", zh:"向……保證", ex:"The teacher assured the nervous students that the examination would cover only familiar material.", exZh:"老師向緊張的學生保證，考試只會涵蓋熟悉的教材內容。"},
+      {w:"allowance", ipa:"əˋlaʊəns", pos:"n.", zh:"零用錢", ex:"The teenager saves part of his weekly allowance to purchase books and school supplies.", exZh:"這名青少年存下部分每週零用錢，以購買書籍及學用品。"},
+      {w:"concrete", ipa:"ˋkɑnkrit", pos:"n.", zh:"混凝土；adj. 具體的", ex:"The teacher provided concrete examples to help students understand the difficult scientific concept.", exZh:"老師提供具體例子，幫助學生理解困難的科學概念。"},
+      {w:"apply to", ipa:"əˋplaɪ tu", pos:"phr.", zh:"適用於", ex:"These safety regulations apply to all employees working inside the factory, including temporary workers.", exZh:"這些安全規定適用於工廠內的所有員工，包括臨時工。"},
+      {w:"imitate", ipa:"ˋɪmə͵tet", pos:"v.", zh:"模仿", ex:"Young children often imitate their parents' behavior while developing their own social skills.", exZh:"年幼的孩子在發展自身社交能力時，經常模仿父母的行為。"},
+      {w:"unite", ipa:"juˋnaɪt", pos:"v.", zh:"團結", ex:"The national celebration helped unite people from different backgrounds through their shared cultural traditions.", exZh:"全國性慶祝活動透過共同的文化傳統，幫助不同背景的人團結起來。"},
+    ]},
+    { lv:2, unit:16, zh:'Unit 16', words:[
+      {w:"circumstance", ipa:"ˋsɝkəm͵stæns", pos:"n.", zh:"情況", ex:"People sometimes need to change their plans when unexpected circumstances affect their daily lives.", exZh:"當意外情況影響日常生活時，人們有時需要改變計畫。"},
+      {w:"consequence", ipa:"ˋkɑnsə͵kwɛns", pos:"n.", zh:"後果", ex:"Students should understand the possible consequences of sharing hurtful messages on social media platforms.", exZh:"學生應該了解在社群媒體平台分享傷人訊息可能造成的後果。"},
+      {w:"affordable", ipa:"əˋfɔrdəbəl", pos:"adj.", zh:"負擔得起的", ex:"The government is developing more affordable housing for young families living in crowded cities.", exZh:"政府正在為住在擁擠城市的年輕家庭開發更多負擔得起的住宅。"},
+      {w:"suggest", ipa:"səˋdʒɛst", pos:"v.", zh:"建議", ex:"The teacher suggested reading English articles every morning to improve vocabulary and reading comprehension.", exZh:"老師建議每天早上閱讀英文文章，以提升字彙及閱讀理解能力。"},
+      {w:"diplomat", ipa:"ˋdɪplə͵mæt", pos:"n.", zh:"外交官", ex:"The experienced diplomat worked hard to improve relations between the two neighboring countries.", exZh:"這位經驗豐富的外交官努力改善兩個鄰國之間的關係。"},
+      {w:"ceremony", ipa:"ˋsɛrə͵monɪ", pos:"n.", zh:"典禮", ex:"Hundreds of parents attended the graduation ceremony to celebrate their children's academic achievements.", exZh:"數百名家長參加畢業典禮，慶祝孩子們的學業成就。"},
+      {w:"bump", ipa:"bʌmp", pos:"v.", zh:"碰撞", ex:"The distracted student accidentally bumped into his teacher while walking down the crowded hallway.", exZh:"這名分心的學生走在擁擠走廊時，不小心撞到老師。"},
+      {w:"fashionable", ipa:"ˋfæʃənəbəl", pos:"adj.", zh:"時尚的", ex:"Many teenagers enjoy wearing fashionable clothes that allow them to express their individual personalities.", exZh:"許多青少年喜歡穿著能展現個人特色的時尚服裝。"},
+      {w:"mineral", ipa:"ˋmɪnərəl", pos:"n.", zh:"礦物質", ex:"Fresh vegetables provide important minerals that help the human body remain healthy and strong.", exZh:"新鮮蔬菜提供重要的礦物質，幫助人體維持健康及強壯。"},
+      {w:"rob", ipa:"rɑb", pos:"v.", zh:"搶劫", ex:"The criminals attempted to rob a jewelry store but were quickly arrested by police.", exZh:"罪犯企圖搶劫珠寶店，但很快遭到警方逮捕。"},
+      {w:"representative", ipa:"͵rɛprɪˋzɛntətɪv", pos:"n.", zh:"代表", ex:"Each class selected a representative to attend the meeting and share the students' opinions.", exZh:"每個班級選出一位代表參加會議，分享學生們的意見。"},
+      {w:"resign", ipa:"rɪˋzaɪn", pos:"v.", zh:"辭職", ex:"The manager decided to resign from his position because of increasing pressure at work.", exZh:"經理由於工作壓力日益增加，決定辭去職位。"},
+      {w:"privacy", ipa:"ˋpraɪvəsɪ", pos:"n.", zh:"隱私", ex:"Social media users should protect their privacy by carefully controlling what information they share.", exZh:"社群媒體使用者應仔細控制分享的資訊，以保護自己的隱私。"},
+      {w:"fair", ipa:"fɛr", pos:"adj.", zh:"公平的；n. 展覽會", ex:"Our school organized a science fair where students presented their creative inventions and experiments.", exZh:"學校舉辦科學展覽會，讓學生展示創意發明及實驗。"},
+      {w:"repetition", ipa:"͵rɛpəˋtɪʃən", pos:"n.", zh:"重複", ex:"Regular repetition of important vocabulary helps students remember new words for longer periods.", exZh:"定期重複重要字彙能幫助學生更長久地記住新單字。"},
+      {w:"fold", ipa:"fold", pos:"v.", zh:"摺疊", ex:"Please fold your clothes neatly before putting them inside your suitcase for the trip.", exZh:"旅行前，請將衣服整齊摺好再放進行李箱。"},
+      {w:"sign", ipa:"saɪn", pos:"n.", zh:"標誌；v. 簽署", ex:"The warning sign reminded visitors not to enter the dangerous area near the cliff.", exZh:"警告標誌提醒遊客不要進入懸崖附近的危險區域。"},
+      {w:"delight", ipa:"dɪˋlaɪt", pos:"n.", zh:"喜悅", ex:"The children shouted with delight when they discovered the presents underneath the Christmas tree.", exZh:"孩子們發現聖誕樹下的禮物時，高興地大叫。"},
+      {w:"expense", ipa:"ɪkˋspɛns", pos:"n.", zh:"費用", ex:"Travelers should carefully calculate their daily expenses before planning a long vacation abroad.", exZh:"旅客規劃長期海外度假前，應該仔細計算每日費用。"},
+      {w:"shade", ipa:"ʃed", pos:"n.", zh:"陰影", ex:"The hikers rested in the shade of a large tree during the hottest afternoon hours.", exZh:"登山客在下午最炎熱的時段於大樹的樹蔭下休息。"},
+      {w:"explode", ipa:"ɪkˋsplod", pos:"v.", zh:"爆炸", ex:"The loud sound frightened everyone when a gas container unexpectedly exploded inside the factory.", exZh:"工廠內的瓦斯容器意外爆炸時，巨響嚇到了所有人。"},
+      {w:"exceptional", ipa:"ɪkˋsɛpʃənəl", pos:"adj.", zh:"傑出的", ex:"The student demonstrated exceptional language abilities and received several awards during the school year.", exZh:"這名學生展現傑出的語言能力，並在學年中獲得數個獎項。"},
+      {w:"rush", ipa:"rʌʃ", pos:"v.", zh:"匆忙行動", ex:"The students rushed toward the classroom because they were afraid of missing the examination.", exZh:"學生匆忙跑向教室，因為他們害怕錯過考試。"},
+      {w:"invisible", ipa:"ɪnˋvɪzəbəl", pos:"adj.", zh:"看不見的", ex:"Many tiny organisms are invisible to the human eye without the help of a microscope.", exZh:"許多微小生物若沒有顯微鏡的幫助，人類肉眼便無法看見。"},
+      {w:"condition", ipa:"kənˋdɪʃən", pos:"n.", zh:"狀況；條件", ex:"The old building remains in excellent condition because it receives regular maintenance and repairs.", exZh:"這棟老建築因定期維護及修理，仍維持極佳的狀況。"},
+      {w:"sensitive", ipa:"ˋsɛnsətɪv", pos:"adj.", zh:"敏感的", ex:"Some people's skin is particularly sensitive to chemicals found in certain personal care products.", exZh:"有些人的皮膚對特定個人護理產品中的化學物質特別敏感。"},
+      {w:"intermediate", ipa:"͵ɪntɚˋmidɪɪt", pos:"adj.", zh:"中級的", ex:"The school offers intermediate English courses for students who have already mastered basic grammar.", exZh:"學校為已掌握基礎文法的學生提供中級英文課程。"},
+      {w:"adventure", ipa:"ədˋvɛntʃɚ", pos:"n.", zh:"冒險", ex:"Exploring unfamiliar countries can be an exciting adventure filled with unexpected discoveries and experiences.", exZh:"探索陌生國家可以是一場充滿意外發現及經歷的刺激冒險。"},
+      {w:"colleague", ipa:"ˋkɑlig", pos:"n.", zh:"同事", ex:"She discussed the new business project with her colleagues during their regular Monday meeting.", exZh:"她在星期一例行會議中與同事討論新的商業專案。"},
+      {w:"violate", ipa:"ˋvaɪə͵let", pos:"v.", zh:"違反", ex:"Drivers who violate traffic regulations may receive fines or lose their driving licenses.", exZh:"違反交通規定的駕駛可能收到罰單或失去駕駛執照。"},
+    ]},
+    { lv:2, unit:17, zh:'Unit 17', words:[
+      {w:"loyal", ipa:"ˋlɔɪəl", pos:"adj.", zh:"忠誠的", ex:"The loyal employee remained with the company even when it experienced serious financial difficulties.", exZh:"即使公司經歷嚴重的財務困難，這位忠誠的員工仍然留下來。"},
+      {w:"remove", ipa:"rɪˋmuv", pos:"v.", zh:"移除", ex:"Remember to remove all personal belongings from the hotel room before checking out.", exZh:"退房之前，記得將所有個人物品從飯店房間帶走。"},
+      {w:"cycle", ipa:"ˋsaɪkəl", pos:"n.", zh:"循環；v. 騎自行車", ex:"Scientists study the natural water cycle to understand how water moves through the environment.", exZh:"科學家研究自然界的水循環，以了解水如何在環境中移動。"},
+      {w:"response", ipa:"rɪˋspɑns", pos:"n.", zh:"回應", ex:"The company received a positive response after introducing its environmentally friendly packaging to customers.", exZh:"公司向顧客推出環保包裝後，獲得了正面的回應。"},
+      {w:"react", ipa:"rɪˋækt", pos:"v.", zh:"反應", ex:"Different people may react differently when they receive unexpected news about their future.", exZh:"不同的人收到與未來相關的意外消息時，可能會有不同反應。"},
+      {w:"appropriate", ipa:"əˋproprɪɪt", pos:"adj.", zh:"適當的", ex:"Students should choose appropriate clothing when attending formal ceremonies or important school events.", exZh:"學生參加正式典禮或重要學校活動時，應該選擇適當的服裝。"},
+      {w:"extend", ipa:"ɪkˋstɛnd", pos:"v.", zh:"延長", ex:"The teacher decided to extend the deadline because several students needed additional preparation time.", exZh:"由於幾名學生需要額外準備時間，老師決定延長截止期限。"},
+      {w:"intention", ipa:"ɪnˋtɛnʃən", pos:"n.", zh:"意圖", ex:"Although his intention was to help, his careless advice actually made the situation worse.", exZh:"雖然他的意圖是提供幫助，但不周全的建議實際上使情況惡化。"},
+      {w:"mammal", ipa:"ˋmæməl", pos:"n.", zh:"哺乳類動物", ex:"Whales are large marine mammals that breathe air and feed milk to their young.", exZh:"鯨魚是呼吸空氣並以乳汁餵養幼崽的大型海洋哺乳類動物。"},
+      {w:"reflect", ipa:"rɪˋflɛkt", pos:"v.", zh:"反射；反映", ex:"The student's excellent performance reflects the effort she has put into learning English.", exZh:"這名學生的優異表現反映出她在英文學習上所投入的努力。"},
+      {w:"equality", ipa:"ɪˋkwɑlətɪ", pos:"n.", zh:"平等", ex:"Many organizations work to promote equality and protect the rights of disadvantaged social groups.", exZh:"許多組織努力促進平等，並保護弱勢社會群體的權利。"},
+      {w:"elegant", ipa:"ˋɛləgənt", pos:"adj.", zh:"優雅的", ex:"The actress wore an elegant dress that attracted attention at the international film festival.", exZh:"這位女演員穿著一件優雅的洋裝，在國際電影節上吸引眾人注意。"},
+      {w:"authentic", ipa:"ɔˋθɛntɪk", pos:"adj.", zh:"道地的；真實的", ex:"This small restaurant is famous for serving authentic Italian dishes prepared with fresh ingredients.", exZh:"這家小餐廳以使用新鮮食材製作道地義大利料理而聞名。"},
+      {w:"depression", ipa:"dɪˋprɛʃən", pos:"n.", zh:"憂鬱症；經濟蕭條", ex:"People experiencing depression may need professional support to improve their emotional and mental health.", exZh:"經歷憂鬱症的人可能需要專業支持，以改善情緒及心理健康。"},
+      {w:"educate", ipa:"ˋɛdʒə͵ket", pos:"v.", zh:"教育", ex:"The organization aims to educate children about protecting wildlife and respecting the natural environment.", exZh:"這個組織旨在教育孩子保護野生動物並尊重自然環境。"},
+      {w:"comfort", ipa:"ˋkʌmfɚt", pos:"v.", zh:"安慰", ex:"Her closest friend tried to comfort her after she received disappointing examination results.", exZh:"她最親密的朋友在她收到令人失望的考試結果後試著安慰她。"},
+      {w:"appearance", ipa:"əˋpɪrəns", pos:"n.", zh:"外貌；出現", ex:"People should not judge others based entirely on their physical appearance or clothing.", exZh:"人們不應完全根據外貌或穿著來評斷他人。"},
+      {w:"reasonable", ipa:"ˋrizṇəbəl", pos:"adj.", zh:"合理的", ex:"The hotel offers comfortable rooms at reasonable prices, attracting many families during the holidays.", exZh:"這家飯店以合理價格提供舒適房間，在假日期間吸引許多家庭。"},
+      {w:"monument", ipa:"ˋmɑnjəmənt", pos:"n.", zh:"紀念碑", ex:"The city built a monument to honor the soldiers who had sacrificed their lives.", exZh:"這座城市建立了一座紀念碑，以紀念犧牲生命的士兵。"},
+      {w:"advanced", ipa:"ədˋvænst", pos:"adj.", zh:"先進的；進階的", ex:"The hospital uses advanced medical technology to provide better treatment for seriously ill patients.", exZh:"醫院利用先進醫療科技，為重病患者提供更好的治療。"},
+      {w:"union", ipa:"ˋjunjən", pos:"n.", zh:"工會；聯盟", ex:"The workers formed a union to demand better working conditions and fairer salaries.", exZh:"工人組成工會，以爭取更好的工作條件及更公平的薪資。"},
+      {w:"flee", ipa:"fli", pos:"v.", zh:"逃離", ex:"Many residents were forced to flee their homes when the dangerous forest fire spread.", exZh:"當危險的森林大火蔓延時，許多居民被迫逃離家園。"},
+      {w:"glance", ipa:"glæns", pos:"v.", zh:"瞥一眼", ex:"She glanced at the clock and realized that she was already late for class.", exZh:"她瞥了一眼時鐘，發現自己上課已經遲到了。"},
+      {w:"conduct", ipa:"kənˋdʌkt", pos:"v.", zh:"進行；[ˋkɑndʌkt] n. 行為", ex:"The researchers conducted an experiment to examine the effects of music on students' concentration.", exZh:"研究人員進行一項實驗，以檢視音樂對學生專注力的影響。"},
+      {w:"combine", ipa:"kəmˋbaɪn", pos:"v.", zh:"結合", ex:"Teachers can combine traditional teaching methods with technology to create more interesting learning experiences.", exZh:"老師可以將傳統教學方法與科技結合，創造更有趣的學習經驗。"},
+      {w:"routine", ipa:"ruˋtin", pos:"n.", zh:"例行事項", ex:"Reading for thirty minutes before bedtime has become an important part of her daily routine.", exZh:"睡前閱讀三十分鐘已成為她日常例行活動的重要部分。"},
+      {w:"tropical", ipa:"ˋtrɑpɪkəl", pos:"adj.", zh:"熱帶的", ex:"Many tropical fruits grow well in southern Taiwan because of its warm and humid climate.", exZh:"由於氣候溫暖潮濕，許多熱帶水果在台灣南部生長良好。"},
+      {w:"absorb", ipa:"əbˋsɔrb", pos:"v.", zh:"吸收", ex:"Plants absorb water and important minerals through their roots to support healthy growth.", exZh:"植物透過根部吸收水分及重要礦物質，以促進健康生長。"},
+      {w:"criticize", ipa:"ˋkrɪtə͵saɪz", pos:"v.", zh:"批評", ex:"Instead of criticizing others for their mistakes, try offering helpful suggestions and encouragement.", exZh:"與其批評別人的錯誤，不如試著提供有幫助的建議及鼓勵。"},
+      {w:"forbid", ipa:"fɚˋbɪd", pos:"v.", zh:"禁止", ex:"The school forbids students from using mobile phones during important examinations and classroom activities.", exZh:"學校禁止學生在重要考試及課堂活動期間使用手機。"},
+    ]},
+    { lv:2, unit:18, zh:'Unit 18', words:[
+      {w:"shallow", ipa:"ˋʃælo", pos:"adj.", zh:"淺的", ex:"Young children should play in shallow water under the supervision of responsible adults.", exZh:"年幼的孩子應該在負責任的成人監督下於淺水區玩耍。"},
+      {w:"scale", ipa:"skel", pos:"n.", zh:"規模；秤；鱗片", ex:"The government launched a large-scale project to improve public transportation throughout the country.", exZh:"政府啟動一項大規模計畫，以改善全國的大眾運輸系統。"},
+      {w:"desirable", ipa:"dɪˋzaɪrəbəl", pos:"adj.", zh:"令人嚮往的", ex:"The neighborhood has become a desirable place to live because of its excellent public facilities.", exZh:"這個社區因優良的公共設施而成為令人嚮往的居住地點。"},
+      {w:"palace", ipa:"ˋpælɪs", pos:"n.", zh:"宮殿", ex:"The magnificent palace attracts thousands of visitors interested in the country's royal history.", exZh:"這座宏偉的宮殿吸引數千名對該國王室歷史感興趣的遊客。"},
+      {w:"gesture", ipa:"ˋdʒɛstʃɚ", pos:"n.", zh:"手勢", ex:"The teacher used a simple hand gesture to ask the noisy students to remain quiet.", exZh:"老師使用簡單的手勢，要求吵鬧的學生保持安靜。"},
+      {w:"force", ipa:"fors", pos:"v.", zh:"強迫；n. 力量", ex:"The severe weather forced the organizers to cancel the outdoor concert at the last minute.", exZh:"惡劣的天氣迫使主辦單位在最後一刻取消戶外音樂會。"},
+      {w:"significant", ipa:"sɪgˋnɪfəkənt", pos:"adj.", zh:"重大的", ex:"The new teaching method produced significant improvements in students' reading comprehension and vocabulary knowledge.", exZh:"新的教學方法使學生的閱讀理解及字彙知識有重大進步。"},
+      {w:"profitable", ipa:"ˋprɑfɪtəbəl", pos:"adj.", zh:"有利可圖的", ex:"The company became profitable after reducing unnecessary expenses and improving the quality of its products.", exZh:"公司減少不必要的開支並改善產品品質後，開始獲利。"},
+      {w:"express", ipa:"ɪkˋsprɛs", pos:"v.", zh:"表達", ex:"Children should be encouraged to express their feelings openly instead of hiding their emotions.", exZh:"孩子應該受到鼓勵公開表達感受，而不是隱藏自己的情緒。"},
+      {w:"meadow", ipa:"ˋmɛdo", pos:"n.", zh:"草地", ex:"The children ran through the beautiful meadow filled with colorful flowers and butterflies.", exZh:"孩子們跑過充滿色彩繽紛花朵及蝴蝶的美麗草地。"},
+      {w:"racial", ipa:"ˋreʃəl", pos:"adj.", zh:"種族的", ex:"Education can help reduce racial prejudice by encouraging understanding between people from different backgrounds.", exZh:"教育可以透過鼓勵不同背景的人彼此理解，減少種族偏見。"},
+      {w:"public", ipa:"ˋpʌblɪk", pos:"adj.", zh:"公共的", ex:"The city provides several public parks where residents can exercise and enjoy outdoor activities.", exZh:"這座城市提供數座公共公園，讓居民運動並享受戶外活動。"},
+      {w:"graduate", ipa:"ˋgrædʒʊ͵et", pos:"v.", zh:"畢業", ex:"She hopes to work for an international company after graduating from university next summer.", exZh:"她希望明年夏天大學畢業後，能在一家國際企業工作。"},
+      {w:"exhibit", ipa:"ɪgˋzɪbɪt", pos:"v.", zh:"展示", ex:"The museum will exhibit several valuable paintings created by famous artists from different countries.", exZh:"博物館將展示數幅由不同國家知名藝術家創作的珍貴畫作。"},
+      {w:"frightened", ipa:"ˋfraɪtṇd", pos:"adj.", zh:"受驚的", ex:"The frightened puppy hid underneath the sofa when it heard the loud sound of thunder.", exZh:"這隻受驚的小狗聽見巨大的雷聲時，躲到了沙發底下。"},
+      {w:"quarrel", ipa:"ˋkwɔrəl", pos:"v.", zh:"爭吵", ex:"The brothers often quarrel about small problems instead of discussing their disagreements calmly.", exZh:"這對兄弟經常為小事爭吵，而不是冷靜討論彼此的歧見。"},
+      {w:"benefit", ipa:"ˋbɛnəfɪt", pos:"n.", zh:"好處", ex:"One major benefit of regular reading is that it helps students develop stronger language skills.", exZh:"規律閱讀的一項主要好處是幫助學生發展更強的語言能力。"},
+      {w:"pursue", ipa:"pɚˋsu", pos:"v.", zh:"追求", ex:"Many young people decide to pursue their dreams despite facing difficulties and uncertain futures.", exZh:"許多年輕人即使面臨困難及不確定的未來，仍決定追求夢想。"},
+      {w:"marvel", ipa:"ˋmɑrvəl", pos:"v.", zh:"驚嘆", ex:"Visitors marveled at the incredible architecture of the ancient temple and its beautiful surroundings.", exZh:"遊客對古老寺廟令人難以置信的建築及美麗環境感到驚嘆。"},
+      {w:"injure", ipa:"ˋɪndʒɚ", pos:"v.", zh:"使受傷", ex:"Several passengers were injured when the bus suddenly crashed into another vehicle.", exZh:"當公車突然撞上另一輛交通工具時，數名乘客受傷。"},
+      {w:"professional", ipa:"prəˋfɛʃənəl", pos:"adj.", zh:"專業的", ex:"People with serious health problems should seek professional medical advice instead of trusting online rumors.", exZh:"有嚴重健康問題的人應尋求專業醫療建議，而不是相信網路謠言。"},
+      {w:"harmful", ipa:"ˋhɑrmfəl", pos:"adj.", zh:"有害的", ex:"Too much exposure to sunlight can be harmful to your skin and overall health.", exZh:"過度暴露在陽光下可能對皮膚及整體健康有害。"},
+      {w:"contest", ipa:"ˋkɑntɛst", pos:"n.", zh:"競賽", ex:"The talented young artist won first prize in the national painting contest last month.", exZh:"這位有才華的年輕藝術家上個月在全國繪畫競賽中獲得第一名。"},
+      {w:"hatch", ipa:"hætʃ", pos:"v.", zh:"孵化", ex:"The baby turtles hatch from their eggs and immediately begin moving toward the ocean.", exZh:"小海龜從蛋中孵化後，立即開始朝海洋移動。"},
+      {w:"impress", ipa:"ɪmˋprɛs", pos:"v.", zh:"使留下深刻印象", ex:"The young speaker impressed the audience with her confidence and excellent communication skills.", exZh:"這位年輕演講者的自信及出色溝通技巧令觀眾留下深刻印象。"},
+      {w:"ambition", ipa:"æmˋbɪʃən", pos:"n.", zh:"抱負", ex:"His greatest ambition is to become a successful scientist and discover new medical treatments.", exZh:"他最大的抱負是成為成功的科學家，並發現新的醫療方法。"},
+      {w:"noble", ipa:"ˋnobəl", pos:"adj.", zh:"高尚的", ex:"Helping disadvantaged children receive a quality education is a noble goal worth pursuing.", exZh:"幫助弱勢孩童接受優質教育是值得追求的高尚目標。"},
+      {w:"compare", ipa:"kəmˋpɛr", pos:"v.", zh:"比較", ex:"Consumers should compare prices and product quality before making an important purchasing decision.", exZh:"消費者做出重要購買決定前，應該比較價格及產品品質。"},
+      {w:"apparent", ipa:"əˋpærənt", pos:"adj.", zh:"明顯的", ex:"It soon became apparent that the team needed a completely different strategy to succeed.", exZh:"很快便明顯看出，這支隊伍需要完全不同的策略才能成功。"},
+      {w:"magnet", ipa:"ˋmægnɪt", pos:"n.", zh:"磁鐵", ex:"The science teacher demonstrated how a powerful magnet could attract small pieces of metal.", exZh:"科學老師示範強力磁鐵如何吸引小金屬片。"},
+    ]},
+    { lv:3, unit:19, zh:'Unit 19', words:[
+      {w:"modest", ipa:"ˋmɑdɪst", pos:"adj.", zh:"謙虛的", ex:"Despite winning several international awards, the successful scientist remained modest about her achievements.", exZh:"儘管贏得數個國際獎項，這位成功的科學家仍對自己的成就保持謙虛。"},
+      {w:"rank", ipa:"ræŋk", pos:"n.", zh:"排名；等級", ex:"The university achieved a high rank because of its excellent teaching quality and research performance.", exZh:"這所大學因優良的教學品質及研究表現而獲得高排名。"},
+      {w:"college", ipa:"ˋkɑlɪdʒ", pos:"n.", zh:"學院", ex:"Many students choose to attend college abroad to experience different cultures and educational systems.", exZh:"許多學生選擇到國外上大學，以體驗不同文化及教育制度。"},
+      {w:"proceed", ipa:"prəˋsid", pos:"v.", zh:"繼續進行", ex:"The workers could not proceed with construction until they received permission from the government.", exZh:"工人必須取得政府許可，才能繼續進行施工。"},
+      {w:"alert", ipa:"əˋlɝt", pos:"adj.", zh:"警覺的；n. 警報", ex:"Drivers must remain alert when traveling through crowded streets or unfamiliar mountain roads.", exZh:"駕駛行經擁擠街道或陌生山路時，必須保持警覺。"},
+      {w:"superiority", ipa:"sə͵pɪrɪˋɔrətɪ", pos:"n.", zh:"優越性", ex:"The athlete demonstrated his physical superiority by defeating every opponent in the challenging competition.", exZh:"這位運動員擊敗困難比賽中的每位對手，展現體能上的優越性。"},
+      {w:"cave", ipa:"kev", pos:"n.", zh:"洞穴", ex:"The explorers discovered unusual rock formations inside a deep cave near the mountain village.", exZh:"探險者在山村附近的一座深洞穴中發現不尋常的岩石構造。"},
+      {w:"surrender", ipa:"səˋrɛndɚ", pos:"v.", zh:"投降", ex:"The exhausted soldiers finally decided to surrender after losing control of the surrounding area.", exZh:"筋疲力盡的士兵失去周圍地區的控制權後，終於決定投降。"},
+      {w:"transfer", ipa:"trænsˋfɝ", pos:"v.", zh:"轉移", ex:"You can transfer money between different bank accounts using the convenient mobile banking application.", exZh:"你可以使用便利的行動銀行應用程式，在不同銀行帳戶之間轉帳。"},
+      {w:"consume", ipa:"kənˋsum", pos:"v.", zh:"消耗；食用", ex:"Modern households consume large amounts of electricity when using air conditioners during the summer.", exZh:"現代家庭在夏季使用冷氣時，會消耗大量電力。"},
+      {w:"chapter", ipa:"ˋtʃæptɚ", pos:"n.", zh:"章節", ex:"Students were asked to read the final chapter of the novel before Monday's discussion.", exZh:"學生被要求在星期一的討論之前閱讀小說的最後一章。"},
+      {w:"outer", ipa:"ˋaʊtɚ", pos:"adj.", zh:"外部的", ex:"The outer layer of the jacket protects hikers from cold winds and heavy rain.", exZh:"這件外套的外層保護登山客免受寒風及大雨侵襲。"},
+      {w:"harmless", ipa:"ˋhɑrmlɪs", pos:"adj.", zh:"無害的", ex:"Although the spider looks frightening, it is actually harmless to humans and other large animals.", exZh:"雖然這隻蜘蛛看起來可怕，但實際上對人類及其他大型動物無害。"},
+      {w:"grateful", ipa:"ˋgretfəl", pos:"adj.", zh:"感激的", ex:"She was deeply grateful to her teachers for supporting her throughout the difficult school year.", exZh:"她對老師在艱難學年中給予的支持深感感激。"},
+      {w:"survive", ipa:"sɚˋvaɪv", pos:"v.", zh:"生存", ex:"Desert animals have developed special abilities that allow them to survive in extremely dry environments.", exZh:"沙漠動物已發展出能讓牠們在極度乾燥環境中生存的特殊能力。"},
+      {w:"approve", ipa:"əˋpruv", pos:"v.", zh:"批准；贊同", ex:"The school principal approved the students' proposal to organize a special environmental awareness event.", exZh:"校長批准學生舉辦特別環保意識活動的提案。"},
+      {w:"advice", ipa:"ədˋvaɪs", pos:"n.", zh:"建議", ex:"The experienced teacher gave students useful advice on preparing for their upcoming English examinations.", exZh:"這位經驗豐富的老師提供學生準備即將到來英文考試的實用建議。"},
+      {w:"superior", ipa:"səˋpɪrɪɚ", pos:"adj.", zh:"較優越的", ex:"This product is considered superior to cheaper alternatives because of its excellent durability and quality.", exZh:"這項產品因優良的耐用性及品質，被認為優於較便宜的替代品。"},
+      {w:"apply for", ipa:"əˋplaɪ fɔr", pos:"phr.", zh:"申請", ex:"The university student decided to apply for a scholarship to support her overseas education.", exZh:"這名大學生決定申請獎學金，以支持她的海外學業。"},
+      {w:"concern", ipa:"kənˋsɝn", pos:"n.", zh:"擔憂；v. 涉及", ex:"The increasing amount of plastic waste has become a major concern for environmental organizations.", exZh:"日益增加的塑膠垃圾已成為環保組織的一大擔憂。"},
+      {w:"changeable", ipa:"ˋtʃendʒəbəl", pos:"adj.", zh:"多變的", ex:"The weather in mountainous areas is often changeable, so hikers should always prepare carefully.", exZh:"山區天氣通常多變，因此登山客應該隨時做好充分準備。"},
+      {w:"affect", ipa:"əˋfɛkt", pos:"v.", zh:"影響", ex:"Spending too much time on social media may negatively affect students' concentration and sleep.", exZh:"花太多時間使用社群媒體可能對學生的專注力及睡眠造成負面影響。"},
+      {w:"frown", ipa:"fraʊn", pos:"v.", zh:"皺眉", ex:"The teacher frowned when she noticed several students using their phones during the lesson.", exZh:"老師注意到幾名學生在課堂上使用手機時皺起眉頭。"},
+      {w:"divorce", ipa:"dɪˋvors", pos:"n.", zh:"離婚", ex:"Children may experience emotional difficulties when their parents decide to get a divorce.", exZh:"當父母決定離婚時，孩子可能會經歷情緒上的困難。"},
+      {w:"clue", ipa:"klu", pos:"n.", zh:"線索", ex:"The detective discovered an important clue that helped solve the mysterious disappearance of the painting.", exZh:"偵探發現一項重要線索，幫助解決畫作神秘失蹤的案件。"},
+      {w:"attempt", ipa:"əˋtɛmpt", pos:"v.", zh:"嘗試", ex:"Several students attempted to solve the challenging math problem without asking their teacher for help.", exZh:"數名學生嘗試在不向老師求助的情況下解決這道具有挑戰性的數學題。"},
+      {w:"claw", ipa:"klɔ", pos:"n.", zh:"爪子", ex:"The fierce eagle used its sharp claws to grab a fish from the river.", exZh:"兇猛的老鷹用尖銳的爪子從河中抓起一條魚。"},
+      {w:"property", ipa:"ˋprɑpɚtɪ", pos:"n.", zh:"財產；特性", ex:"The wealthy businessman owns several valuable properties in different parts of the city.", exZh:"這位富有的商人在城市不同地區擁有數處有價值的不動產。"},
+      {w:"vision", ipa:"ˋvɪʒən", pos:"n.", zh:"視力；願景", ex:"The new principal has a clear vision for improving education and supporting student development.", exZh:"新校長對改善教育及支持學生發展具有清楚的願景。"},
+      {w:"approach", ipa:"əˋprotʃ", pos:"v.", zh:"接近；n. 方法", ex:"The teacher introduced a creative approach to helping students memorize difficult English vocabulary.", exZh:"老師介紹一種創新的方法，幫助學生記憶困難的英文單字。"},
+    ]},
+    { lv:3, unit:20, zh:'Unit 20', words:[
+      {w:"fable", ipa:"ˋfebəl", pos:"n.", zh:"寓言", ex:"The teacher read a traditional fable that taught children the importance of honesty and kindness.", exZh:"老師朗讀一則傳統寓言，教導孩子誠實及善良的重要性。"},
+      {w:"sorrow", ipa:"ˋsɑro", pos:"n.", zh:"悲傷", ex:"The entire family felt deep sorrow after losing their beloved pet of fifteen years.", exZh:"失去陪伴十五年的心愛寵物後，全家人感到深深的悲傷。"},
+      {w:"creep", ipa:"krip", pos:"v.", zh:"悄悄移動", ex:"The hungry cat crept silently toward the small bird resting underneath the wooden bench.", exZh:"飢餓的貓悄悄地靠近在木製長椅下休息的小鳥。"},
+      {w:"pavement", ipa:"ˋpevmənt", pos:"n.", zh:"鋪面", ex:"The heavy rain made the pavement slippery and dangerous for people walking along the street.", exZh:"大雨使道路鋪面變得濕滑，對沿街步行的人造成危險。"},
+      {w:"specialize", ipa:"ˋspɛʃəl͵aɪz", pos:"v.", zh:"專精於", ex:"The experienced doctor specializes in treating children who suffer from serious heart conditions.", exZh:"這位經驗豐富的醫生專精於治療患有嚴重心臟疾病的兒童。"},
+      {w:"commerce", ipa:"ˋkɑmɝs", pos:"n.", zh:"商業", ex:"The development of the Internet has greatly changed international commerce and traditional shopping habits.", exZh:"網際網路的發展大幅改變了國際商業及傳統購物習慣。"},
+      {w:"performance", ipa:"pɚˋfɔrməns", pos:"n.", zh:"表現；表演", ex:"The student's excellent academic performance earned her a scholarship to study at a famous university.", exZh:"這名學生優異的學業表現為她贏得到知名大學就讀的獎學金。"},
+      {w:"penalty", ipa:"ˋpɛnəltɪ", pos:"n.", zh:"處罰", ex:"Drivers may receive a heavy penalty for breaking important traffic regulations near school zones.", exZh:"駕駛在學校附近違反重要交通規定時，可能受到嚴厲處罰。"},
+      {w:"effective", ipa:"ɪˋfɛktɪv", pos:"adj.", zh:"有效的", ex:"Regular practice is one of the most effective ways to improve your English pronunciation.", exZh:"規律練習是改善英文發音最有效的方法之一。"},
+      {w:"chemical", ipa:"ˋkɛmɪkəl", pos:"n.", zh:"化學物質", ex:"Some household cleaning products contain dangerous chemicals that should be kept away from children.", exZh:"有些家庭清潔用品含有危險的化學物質，應放在孩子接觸不到的地方。"},
+      {w:"miserable", ipa:"ˋmɪzərəbəl", pos:"adj.", zh:"痛苦的", ex:"The boy felt miserable after losing his favorite toy during the family's summer vacation.", exZh:"這個男孩在家庭暑假旅行期間遺失最喜歡的玩具後，感到十分痛苦。"},
+      {w:"manner", ipa:"ˋmænɚ", pos:"n.", zh:"方式", ex:"The teacher explained the difficult grammar rules in a clear and understandable manner.", exZh:"老師以清楚易懂的方式解釋困難的文法規則。"},
+      {w:"strengthen", ipa:"ˋstrɛŋθən", pos:"v.", zh:"加強", ex:"Regular reading can strengthen students' vocabulary knowledge and improve their ability to understand articles.", exZh:"規律閱讀可以加強學生的字彙知識，並提升理解文章的能力。"},
+      {w:"process", ipa:"ˋprɑsɛs", pos:"n.", zh:"過程；v. 處理", ex:"Learning a foreign language is a gradual process that requires patience and consistent effort.", exZh:"學習外語是一個循序漸進的過程，需要耐心及持續努力。"},
+      {w:"mystery", ipa:"ˋmɪstərɪ", pos:"n.", zh:"謎團", ex:"The disappearance of the ancient civilization remains a mystery that continues to interest scientists.", exZh:"這個古老文明的消失仍是一個持續吸引科學家興趣的謎團。"},
+      {w:"assistant", ipa:"əˋsɪstənt", pos:"n.", zh:"助理", ex:"The research assistant helped collect important information and organize the results of the experiment.", exZh:"研究助理協助蒐集重要資訊，並整理實驗結果。"},
+      {w:"destroy", ipa:"dɪˋstrɔɪ", pos:"v.", zh:"摧毀", ex:"A powerful storm can destroy buildings, damage crops, and seriously affect people's daily lives.", exZh:"強烈風暴可能摧毀建築物、損害農作物，並嚴重影響人們的日常生活。"},
+      {w:"precious", ipa:"ˋprɛʃəs", pos:"adj.", zh:"珍貴的", ex:"We should spend more precious time with our family members instead of constantly using smartphones.", exZh:"我們應該花更多珍貴時間陪伴家人，而不是不斷使用智慧型手機。"},
+      {w:"crawl", ipa:"krɔl", pos:"v.", zh:"爬行", ex:"The little baby began to crawl across the living room floor toward his favorite toy.", exZh:"小嬰兒開始爬過客廳地板，朝著最喜歡的玩具前進。"},
+      {w:"inspire", ipa:"ɪnˋspaɪr", pos:"v.", zh:"啟發", ex:"The athlete's remarkable story inspired many young people to pursue their dreams without fear.", exZh:"這位運動員非凡的故事啟發許多年輕人勇敢追求夢想。"},
+      {w:"tolerant", ipa:"ˋtɑlərənt", pos:"adj.", zh:"寬容的", ex:"People should be tolerant of cultural differences and respect opinions that differ from their own.", exZh:"人們應該寬容看待文化差異，並尊重與自己不同的意見。"},
+      {w:"memorial", ipa:"məˋmorɪəl", pos:"n.", zh:"紀念碑", ex:"The government built a memorial to remember those who lost their lives during the disaster.", exZh:"政府建立了一座紀念碑，以紀念在災難中失去生命的人。"},
+      {w:"shepherd", ipa:"ˋʃɛpɚd", pos:"n.", zh:"牧羊人", ex:"The shepherd guided his sheep toward the green hills before the sun began to set.", exZh:"牧羊人在太陽開始西沉前，帶領羊群前往翠綠的山丘。"},
+      {w:"import", ipa:"ɪmˋport", pos:"v.", zh:"進口", ex:"The country imports large quantities of fruit because its climate is unsuitable for certain crops.", exZh:"這個國家進口大量水果，因為氣候不適合某些作物生長。"},
+      {w:"proper", ipa:"ˋprɑpɚ", pos:"adj.", zh:"適當的", ex:"Learning proper lifting techniques can help workers avoid serious injuries to their backs.", exZh:"學習適當的搬運技巧可以幫助工人避免背部受到嚴重傷害。"},
+      {w:"occupy", ipa:"ˋɑkjə͵paɪ", pos:"v.", zh:"佔據", ex:"The large wooden bookshelf occupies most of the available space in my small bedroom.", exZh:"這座大型木製書架佔據我小臥室中大部分的可用空間。"},
+      {w:"apologize", ipa:"əˋpɑlə͵dʒaɪz", pos:"v.", zh:"道歉", ex:"You should apologize sincerely if your careless actions have caused problems for other people.", exZh:"如果你不經意的行為對他人造成問題，你應該真誠道歉。"},
+      {w:"cultural", ipa:"ˋkʌltʃərəl", pos:"adj.", zh:"文化的", ex:"International exchange programs help students understand cultural differences and develop a broader global perspective.", exZh:"國際交流計畫幫助學生了解文化差異，並發展更廣闊的全球視野。"},
+      {w:"manners", ipa:"ˋmænɚz", pos:"n.", zh:"禮貌", ex:"Children should learn good table manners before attending formal dinners with other family members.", exZh:"孩子參加與其他家人的正式晚宴前，應該學習良好的餐桌禮儀。"},
+      {w:"recognition", ipa:"͵rɛkəgˋnɪʃən", pos:"n.", zh:"認可；辨識", ex:"The scientist received international recognition for her important contributions to the development of medicine.", exZh:"這位科學家因對醫學發展的重要貢獻而獲得國際認可。"},
+    ]},
+    { lv:3, unit:21, zh:'Unit 21', words:[
+      {w:"flea", ipa:"fli", pos:"n.", zh:"跳蚤", ex:"The veterinarian discovered several fleas hiding underneath the dog's thick fur during the examination.", exZh:"獸醫在檢查時發現數隻藏在狗濃密毛髮下的跳蚤。"},
+      {w:"sense", ipa:"sɛns", pos:"n.", zh:"感官；感覺", ex:"Dogs have a powerful sense of smell that allows them to locate missing people.", exZh:"狗擁有強大的嗅覺，使牠們能找到失蹤的人。"},
+      {w:"analyze", ipa:"ˋænə͵laɪz", pos:"v.", zh:"分析", ex:"Researchers carefully analyze the collected information before drawing conclusions about their scientific experiments.", exZh:"研究人員在對科學實驗做出結論前，仔細分析蒐集的資訊。"},
+      {w:"desert", ipa:"ˋdɛzɚt", pos:"n.", zh:"沙漠；[dɪˋzɝt] v. 遺棄", ex:"Few animals can survive in the desert because of its extreme temperatures and limited water.", exZh:"很少有動物能在沙漠中生存，因為那裡溫度極端且水源有限。"},
+      {w:"shave", ipa:"ʃev", pos:"v.", zh:"刮鬍子", ex:"My father usually shaves every morning before getting dressed and leaving for his office.", exZh:"我爸爸通常每天早上在穿衣服及出門上班前刮鬍子。"},
+      {w:"tension", ipa:"ˋtɛnʃən", pos:"n.", zh:"緊張", ex:"The disagreement between the two managers created tension among employees throughout the entire department.", exZh:"兩位經理之間的歧見造成整個部門員工的緊張關係。"},
+      {w:"glow", ipa:"glo", pos:"v.", zh:"發光", ex:"The stars appeared to glow brightly as darkness gradually covered the peaceful mountain village.", exZh:"當黑暗逐漸籠罩寧靜的山村時，星星似乎明亮地發光。"},
+      {w:"advantage", ipa:"ədˋvæntɪdʒ", pos:"n.", zh:"優勢", ex:"Speaking several languages gives young people an advantage when applying for jobs at international companies.", exZh:"會說數種語言讓年輕人在申請國際企業的工作時具有優勢。"},
+      {w:"marvelous", ipa:"ˋmɑrvələs", pos:"adj.", zh:"絕妙的", ex:"We had a marvelous time exploring the beautiful countryside and tasting delicious local dishes.", exZh:"我們探索美麗的鄉間並品嚐美味的當地料理，度過一段絕妙時光。"},
+      {w:"widespread", ipa:"ˋwaɪdˋsprɛd", pos:"adj.", zh:"廣泛的", ex:"The widespread use of smartphones has significantly changed how people communicate and obtain information.", exZh:"智慧型手機的廣泛使用已大幅改變人們溝通及取得資訊的方式。"},
+      {w:"patience", ipa:"ˋpeʃəns", pos:"n.", zh:"耐心", ex:"Teaching young children requires considerable patience, creativity, and an understanding of their individual needs.", exZh:"教導幼童需要相當大的耐心、創造力及對個人需求的理解。"},
+      {w:"unwilling", ipa:"ʌnˋwɪlɪŋ", pos:"adj.", zh:"不願意的", ex:"Some students are unwilling to speak English because they are afraid of making mistakes.", exZh:"有些學生不願意說英文，因為他們害怕犯錯。"},
+      {w:"ambassador", ipa:"æmˋbæsədɚ", pos:"n.", zh:"大使", ex:"The ambassador attended an international meeting to discuss trade and cultural exchange opportunities.", exZh:"大使參加一場國際會議，討論貿易及文化交流機會。"},
+      {w:"occasion", ipa:"əˋkeʒən", pos:"n.", zh:"場合", ex:"The beautiful dress is suitable for special occasions such as weddings and graduation ceremonies.", exZh:"這件美麗的洋裝適合婚禮及畢業典禮等特殊場合。"},
+      {w:"elderly", ipa:"ˋɛldɚlɪ", pos:"adj.", zh:"年長的", ex:"The government provides free transportation services for elderly residents living in remote rural areas.", exZh:"政府為住在偏遠鄉村地區的年長居民提供免費交通服務。"},
+      {w:"sneaky", ipa:"ˋsnikɪ", pos:"adj.", zh:"鬼鬼祟祟的", ex:"The sneaky little fox quietly entered the farm while the farmer was sleeping.", exZh:"當農夫正在睡覺時，這隻鬼鬼祟祟的小狐狸悄悄進入農場。"},
+      {w:"tame", ipa:"tem", pos:"v.", zh:"馴服；adj. 馴服的", ex:"It takes considerable patience and experience to tame certain animals that are naturally aggressive.", exZh:"馴服某些天生具攻擊性的動物需要相當大的耐心和經驗。"},
+      {w:"choke", ipa:"tʃok", pos:"v.", zh:"噎住", ex:"Young children may choke if they accidentally swallow large pieces of food without chewing.", exZh:"幼童如果不小心吞下未經咀嚼的大塊食物，可能會噎住。"},
+      {w:"stable", ipa:"ˋstebəl", pos:"adj.", zh:"穩定的；n. 馬廄", ex:"A stable income allows families to plan their expenses and prepare for future emergencies.", exZh:"穩定的收入讓家庭能夠規劃開支，並為未來的緊急情況做準備。"},
+      {w:"generous", ipa:"ˋdʒɛnərəs", pos:"adj.", zh:"慷慨的", ex:"The generous businessman donated money to help disadvantaged children receive a better education.", exZh:"這位慷慨的商人捐款幫助弱勢孩童接受更好的教育。"},
+      {w:"exception", ipa:"ɪkˋsɛpʃən", pos:"n.", zh:"例外", ex:"All students must follow the school regulations, and no one should be considered an exception.", exZh:"所有學生都必須遵守校規，任何人都不應被視為例外。"},
+      {w:"skyscraper", ipa:"ˋskaɪ͵skrepɚ", pos:"n.", zh:"摩天大樓", ex:"The modern skyscraper offers visitors an incredible view of the entire city and surrounding mountains.", exZh:"這座現代化摩天大樓讓遊客欣賞整座城市及周圍群山的壯麗景色。"},
+      {w:"era", ipa:"ˋɪrə", pos:"n.", zh:"時代", ex:"The development of artificial intelligence has introduced a new era of technological innovation.", exZh:"人工智慧的發展開啟了一個科技創新的新時代。"},
+      {w:"slippery", ipa:"ˋslɪpərɪ", pos:"adj.", zh:"滑的", ex:"The mountain path becomes extremely slippery after heavy rain, making it dangerous for hikers.", exZh:"大雨過後，山路變得非常濕滑，對登山客造成危險。"},
+      {w:"conquer", ipa:"ˋkɑŋkɚ", pos:"v.", zh:"征服；克服", ex:"The young athlete worked hard to conquer her fear of competing in front of crowds.", exZh:"這位年輕運動員努力克服在人群面前比賽的恐懼。"},
+      {w:"intellectual", ipa:"͵ɪntəˋlɛktʃʊəl", pos:"adj.", zh:"智力的", ex:"Reading challenging books can promote intellectual development and improve children's critical thinking abilities.", exZh:"閱讀具有挑戰性的書籍可以促進智力發展，並提升孩子的批判思考能力。"},
+      {w:"trace", ipa:"tres", pos:"v.", zh:"追查；n. 痕跡", ex:"The police attempted to trace the missing vehicle using information from nearby security cameras.", exZh:"警方試圖利用附近監視器提供的資訊追查失蹤車輛。"},
+      {w:"separate", ipa:"ˋsɛpə͵ret", pos:"v.", zh:"分開", ex:"Residents are encouraged to separate recyclable materials from ordinary household waste before throwing them away.", exZh:"居民受到鼓勵在丟棄垃圾前將可回收材料與一般家庭垃圾分開。"},
+      {w:"freeze", ipa:"friz", pos:"v.", zh:"結冰", ex:"Water begins to freeze when its temperature reaches zero degrees Celsius under normal conditions.", exZh:"在正常條件下，水溫達到攝氏零度時開始結冰。"},
+      {w:"achievement", ipa:"əˋtʃivmənt", pos:"n.", zh:"成就", ex:"Winning the national competition was an important achievement for the young and talented pianist.", exZh:"贏得全國比賽對這位年輕且有才華的鋼琴家而言是一項重要成就。"},
+    ]},
+    { lv:3, unit:22, zh:'Unit 22', words:[
+      {w:"costume", ipa:"ˋkɑstum", pos:"n.", zh:"戲服", ex:"The children wore colorful costumes while performing traditional stories during the school's cultural festival.", exZh:"孩子們在學校文化節表演傳統故事時，穿著色彩繽紛的戲服。"},
+      {w:"fasten", ipa:"ˋfæsṇ", pos:"v.", zh:"繫緊", ex:"All passengers must fasten their seat belts before the airplane begins moving toward the runway.", exZh:"飛機開始朝跑道移動前，所有乘客都必須繫緊安全帶。"},
+      {w:"glimpse", ipa:"glɪmps", pos:"n.", zh:"短暫的一瞥", ex:"The tourists caught a glimpse of a rare animal before it disappeared into the forest.", exZh:"遊客在稀有動物消失於森林之前，短暫地瞥見了牠。"},
+      {w:"efficient", ipa:"ɪˋfɪʃənt", pos:"adj.", zh:"有效率的", ex:"The company developed a more efficient production system to reduce costs and increase profits.", exZh:"公司開發出更有效率的生產系統，以降低成本及增加利潤。"},
+      {w:"function", ipa:"ˋfʌŋkʃən", pos:"n.", zh:"功能", ex:"The primary function of the human heart is to pump blood throughout the body.", exZh:"人類心臟的主要功能是將血液輸送至全身。"},
+      {w:"merry", ipa:"ˋmɛrɪ", pos:"adj.", zh:"愉快的", ex:"Everyone enjoyed a merry evening filled with delicious food, cheerful music, and friendly conversations.", exZh:"每個人都享受了一個充滿美食、歡樂音樂及友善交談的愉快夜晚。"},
+      {w:"skilled", ipa:"skɪld", pos:"adj.", zh:"熟練的", ex:"The company is looking for skilled workers who can operate advanced machinery safely.", exZh:"這家公司正在尋找能安全操作先進機械的熟練工人。"},
+      {w:"contribute", ipa:"kənˋtrɪbjut", pos:"v.", zh:"貢獻", ex:"Everyone can contribute to environmental protection by reducing waste and saving energy at home.", exZh:"每個人都可以透過減少垃圾及在家節約能源，為環境保護做出貢獻。"},
+      {w:"courage", ipa:"ˋkɝɪdʒ", pos:"n.", zh:"勇氣", ex:"It takes courage to admit your mistakes and accept responsibility for your own actions.", exZh:"承認錯誤並為自己的行為承擔責任需要勇氣。"},
+      {w:"detail", ipa:"ˋditel", pos:"n.", zh:"細節", ex:"The artist paid attention to every small detail while creating the beautiful and realistic painting.", exZh:"藝術家創作這幅美麗且逼真的畫作時，注意每一個小細節。"},
+      {w:"wisdom", ipa:"ˋwɪzdəm", pos:"n.", zh:"智慧", ex:"We can learn valuable wisdom from older people who have experienced many different challenges.", exZh:"我們可以向經歷過許多不同挑戰的年長者學習寶貴的智慧。"},
+      {w:"comprehend", ipa:"͵kɑmprɪˋhɛnd", pos:"v.", zh:"理解", ex:"Students need sufficient vocabulary knowledge to comprehend challenging articles written for native English speakers.", exZh:"學生需要充足的字彙知識，才能理解為英語母語人士撰寫的困難文章。"},
+      {w:"conflict", ipa:"ˋkɑnflɪkt", pos:"n.", zh:"衝突", ex:"Effective communication can help prevent unnecessary conflict between people with different opinions and expectations.", exZh:"有效溝通能幫助避免意見及期望不同的人之間發生不必要的衝突。"},
+      {w:"bury", ipa:"ˋbɛrɪ", pos:"v.", zh:"埋葬", ex:"The family decided to bury their beloved pet beneath a large tree in the garden.", exZh:"這家人決定將心愛的寵物埋葬在花園的一棵大樹下。"},
+      {w:"opportunity", ipa:"͵ɑpɚˋtjunətɪ", pos:"n.", zh:"機會", ex:"Studying abroad provides students with an excellent opportunity to improve their foreign language abilities.", exZh:"出國留學為學生提供提升外語能力的絕佳機會。"},
+      {w:"bother", ipa:"ˋbɑðɚ", pos:"v.", zh:"打擾", ex:"Please do not bother your sister while she is preparing for her important examination.", exZh:"你姐姐正在準備重要考試時，請不要打擾她。"},
+      {w:"escape", ipa:"ɪˋskep", pos:"v.", zh:"逃脫", ex:"The small animal managed to escape from the hungry predator by hiding inside a hole.", exZh:"這隻小動物躲進洞中，成功逃離飢餓的掠食者。"},
+      {w:"peep", ipa:"pip", pos:"v.", zh:"偷看", ex:"The curious girl peeped through the doorway to see what her parents were preparing.", exZh:"這個好奇的女孩透過門口偷看父母正在準備什麼。"},
+      {w:"label", ipa:"ˋlebəl", pos:"n.", zh:"標籤", ex:"Always read the nutrition label carefully before purchasing packaged food from the supermarket.", exZh:"從超市購買包裝食品之前，務必仔細閱讀營養標籤。"},
+      {w:"sin", ipa:"sɪn", pos:"n.", zh:"罪過", ex:"In many religious traditions, deliberately harming innocent people is considered a serious sin.", exZh:"在許多宗教傳統中，故意傷害無辜的人被視為嚴重的罪過。"},
+      {w:"interrupt", ipa:"͵ɪntəˋrʌpt", pos:"v.", zh:"打斷", ex:"It is impolite to interrupt someone while they are speaking during an important discussion.", exZh:"在重要討論中打斷正在說話的人是不禮貌的。"},
+      {w:"misery", ipa:"ˋmɪzərɪ", pos:"n.", zh:"痛苦", ex:"The prolonged war brought years of misery to innocent families living in the region.", exZh:"長期戰爭為生活在該地區的無辜家庭帶來多年的痛苦。"},
+      {w:"conserve", ipa:"kənˋsɝv", pos:"v.", zh:"節約", ex:"People can conserve water by taking shorter showers and repairing leaking pipes at home.", exZh:"人們可以透過縮短淋浴時間及修理家中漏水管線來節約用水。"},
+      {w:"predict", ipa:"prɪˋdɪkt", pos:"v.", zh:"預測", ex:"Scientists use advanced computer models to predict future changes in weather and climate patterns.", exZh:"科學家利用先進電腦模型預測未來天氣及氣候型態的變化。"},
+      {w:"establish", ipa:"ɪˋstæblɪʃ", pos:"v.", zh:"建立", ex:"The successful businessman hopes to establish an international company that produces environmentally friendly products.", exZh:"這位成功的商人希望建立一家生產環保產品的國際企業。"},
+      {w:"previous", ipa:"ˋprivɪəs", pos:"adj.", zh:"先前的", ex:"Students should review the vocabulary from previous lessons before learning the new reading material.", exZh:"學生在學習新閱讀教材之前，應該複習先前課程的單字。"},
+      {w:"knight", ipa:"naɪt", pos:"n.", zh:"騎士", ex:"The brave knight promised to protect the kingdom from dangerous enemies and mysterious creatures.", exZh:"勇敢的騎士承諾保護王國免受危險敵人及神秘生物的威脅。"},
+      {w:"enthusiastic", ipa:"ɪn͵θjuzɪˋæstɪk", pos:"adj.", zh:"熱衷的", ex:"The children were enthusiastic about participating in the school's newly established science club.", exZh:"孩子們對參加學校新成立的科學社充滿熱忱。"},
+      {w:"persuade", ipa:"pɚˋswed", pos:"v.", zh:"說服", ex:"She tried to persuade her classmates to participate in the volunteer activity this weekend.", exZh:"她試圖說服同學參加本週末的志工活動。"},
+      {w:"cast", ipa:"kæst", pos:"v.", zh:"投擲；n. 演員陣容", ex:"The large tree cast a long shadow across the garden as the sun began setting.", exZh:"當太陽開始西沉時，這棵大樹在花園中投下長長的影子。"},
+    ]},
+    { lv:3, unit:23, zh:'Unit 23', words:[
+      {w:"enormous", ipa:"ɪˋnɔrməs", pos:"adj.", zh:"巨大的", ex:"The construction of the new airport required enormous amounts of money, time, and resources.", exZh:"興建新機場需要大量金錢、時間及資源。"},
+      {w:"invent", ipa:"ɪnˋvɛnt", pos:"v.", zh:"發明", ex:"Scientists continue to invent new technologies that make people's daily lives easier and safer.", exZh:"科學家持續發明讓人們日常生活更加便利及安全的新科技。"},
+      {w:"religion", ipa:"rɪˋlɪdʒən", pos:"n.", zh:"宗教", ex:"People should respect different religions and allow others to follow their own personal beliefs.", exZh:"人們應該尊重不同宗教，並允許他人遵循自己的個人信仰。"},
+      {w:"struggle", ipa:"ˋstrʌgəl", pos:"v.", zh:"努力掙扎", ex:"Many students struggle to understand difficult English articles because they lack sufficient vocabulary knowledge.", exZh:"許多學生因缺乏充足字彙知識，而努力理解困難的英文文章。"},
+      {w:"empire", ipa:"ˋɛmpaɪr", pos:"n.", zh:"帝國", ex:"The ancient empire controlled large areas of land and influenced many neighboring civilizations.", exZh:"這個古老帝國控制大片土地，並影響許多鄰近文明。"},
+      {w:"rumor", ipa:"ˋrumɚ", pos:"n.", zh:"謠言", ex:"Students should avoid spreading rumors about classmates because false information can seriously hurt others.", exZh:"學生應避免散播關於同學的謠言，因為錯誤資訊可能嚴重傷害他人。"},
+      {w:"orphan", ipa:"ˋɔrfən", pos:"n.", zh:"孤兒", ex:"The organization provides food, shelter, and educational opportunities for orphans in developing countries.", exZh:"這個組織為發展中國家的孤兒提供食物、住所及教育機會。"},
+      {w:"passion", ipa:"ˋpæʃən", pos:"n.", zh:"熱情", ex:"Her passion for music encouraged her to practice the piano for several hours every day.", exZh:"她對音樂的熱情鼓勵她每天練習數小時的鋼琴。"},
+      {w:"opponent", ipa:"əˋponənt", pos:"n.", zh:"對手", ex:"The young athlete showed respect for his opponent even after losing the important competition.", exZh:"即使輸掉重要比賽，這位年輕運動員仍對對手表現出尊重。"},
+      {w:"practical", ipa:"ˋpræktɪkəl", pos:"adj.", zh:"實用的", ex:"The course teaches students practical communication skills that they can use in everyday situations.", exZh:"這門課程教導學生能在日常情境中使用的實用溝通技巧。"},
+      {w:"perform", ipa:"pɚˋfɔrm", pos:"v.", zh:"表演；執行", ex:"The talented musicians performed several classical pieces during the international music festival last night.", exZh:"這些有才華的音樂家昨晚在國際音樂節表演了數首古典樂曲。"},
+      {w:"heritage", ipa:"ˋhɛrətɪdʒ", pos:"n.", zh:"遺產", ex:"Protecting historical buildings is important for preserving the cultural heritage of future generations.", exZh:"保護歷史建築對於為未來世代保存文化遺產十分重要。"},
+      {w:"domestic", ipa:"dəˋmɛstɪk", pos:"adj.", zh:"國內的；家庭的", ex:"Domestic tourism has become increasingly popular among families looking for affordable holiday destinations.", exZh:"國內旅遊在尋找負擔得起度假地點的家庭中越來越受歡迎。"},
+      {w:"selfish", ipa:"ˋsɛlfɪʃ", pos:"adj.", zh:"自私的", ex:"It is selfish to consider only your own needs while ignoring the feelings of others.", exZh:"只考慮自己的需求卻忽視他人的感受，是自私的行為。"},
+      {w:"reptile", ipa:"ˋrɛptɪl", pos:"n.", zh:"爬蟲類動物", ex:"Most reptiles depend on external sources of heat to maintain their normal body temperature.", exZh:"大多數爬蟲類動物依靠外部熱源維持正常體溫。"},
+      {w:"spark", ipa:"spɑrk", pos:"n.", zh:"火花；v. 引發", ex:"The teacher's interesting questions sparked curiosity and encouraged students to explore the topic further.", exZh:"老師有趣的問題引發好奇心，並鼓勵學生進一步探索主題。"},
+      {w:"memorize", ipa:"ˋmɛmə͵raɪz", pos:"v.", zh:"背誦", ex:"Students can memorize vocabulary more effectively by using new words in meaningful English sentences.", exZh:"學生可以透過在有意義的英文句子中使用新單字，更有效地背誦字彙。"},
+      {w:"technology", ipa:"tɛkˋnɑlədʒɪ", pos:"n.", zh:"科技", ex:"Modern technology provides numerous opportunities for students to learn independently outside the traditional classroom.", exZh:"現代科技為學生提供許多在傳統教室之外自主學習的機會。"},
+      {w:"recommend", ipa:"͵rɛkəˋmɛnd", pos:"v.", zh:"推薦", ex:"The teacher recommended several interesting English novels that were suitable for intermediate-level students.", exZh:"老師推薦數本適合中級程度學生閱讀的有趣英文小說。"},
+      {w:"exhibition", ipa:"͵ɛksəˋbɪʃən", pos:"n.", zh:"展覽", ex:"The museum organized a special exhibition featuring traditional artwork from several Asian countries.", exZh:"博物館舉辦一場特別展覽，展出數個亞洲國家的傳統藝術作品。"},
+      {w:"temperature", ipa:"ˋtɛmprətʃɚ", pos:"n.", zh:"溫度", ex:"The temperature dropped significantly after sunset, forcing the travelers to put on warmer clothing.", exZh:"日落後溫度大幅下降，迫使旅客穿上更保暖的衣服。"},
+      {w:"faith", ipa:"feθ", pos:"n.", zh:"信念", ex:"She never lost faith in her abilities even when she experienced repeated failures.", exZh:"即使經歷反覆失敗，她也從未失去對自身能力的信念。"},
+      {w:"disgusting", ipa:"dɪsˋgʌstɪŋ", pos:"adj.", zh:"令人噁心的", ex:"The disgusting smell coming from the garbage bin made everyone leave the kitchen immediately.", exZh:"垃圾桶傳出的噁心氣味讓所有人立即離開廚房。"},
+      {w:"skeptical", ipa:"ˋskɛptɪkəl", pos:"adj.", zh:"懷疑的", ex:"Many scientists remain skeptical of claims that are not supported by reliable scientific evidence.", exZh:"許多科學家對缺乏可靠科學證據支持的說法仍持懷疑態度。"},
+      {w:"item", ipa:"ˋaɪtəm", pos:"n.", zh:"項目；物品", ex:"Customers can return any damaged item within seven days of purchasing it from the store.", exZh:"顧客可以在店內購買後七天內退回任何受損商品。"},
+      {w:"demonstrate", ipa:"ˋdɛmən͵stret", pos:"v.", zh:"示範；證明", ex:"The coach demonstrated the correct way to hold the tennis racket before the practice session.", exZh:"教練在練習開始前示範正確握網球拍的方式。"},
+      {w:"beneficial", ipa:"͵bɛnəˋfɪʃəl", pos:"adj.", zh:"有益的", ex:"Regular outdoor activities are beneficial to children's physical development and emotional well-being.", exZh:"規律的戶外活動有益於孩子的身體發展及情緒健康。"},
+      {w:"raise", ipa:"rez", pos:"v.", zh:"提高；養育；籌募", ex:"The organization held a charity event to raise money for children from disadvantaged families.", exZh:"這個組織舉辦慈善活動，為弱勢家庭的孩子籌募款項。"},
+      {w:"deliver", ipa:"dɪˋlɪvɚ", pos:"v.", zh:"運送；發表", ex:"The delivery company promises to deliver online orders within two working days.", exZh:"這家物流公司承諾在兩個工作天內運送網路訂單。"},
+      {w:"accomplishment", ipa:"əˋkɑmplɪʃmənt", pos:"n.", zh:"成就", ex:"Completing the challenging research project was a remarkable accomplishment for the young university students.", exZh:"完成這項具有挑戰性的研究專題，對年輕大學生而言是一項非凡成就。"},
+    ]},
+    { lv:3, unit:24, zh:'Unit 24', words:[
+      {w:"chemistry", ipa:"ˋkɛmɪstrɪ", pos:"n.", zh:"化學", ex:"The students conducted several interesting experiments during their chemistry lesson on Friday afternoon.", exZh:"學生在星期五下午的化學課中進行數項有趣的實驗。"},
+      {w:"trend", ipa:"trɛnd", pos:"n.", zh:"趨勢", ex:"The growing popularity of electric vehicles reflects an important trend toward environmentally friendly transportation.", exZh:"電動車日益普及反映出邁向環保交通的重要趨勢。"},
+      {w:"scatter", ipa:"ˋskætɚ", pos:"v.", zh:"散布", ex:"The strong wind scattered colorful leaves across the empty streets during the autumn afternoon.", exZh:"強風吹散色彩繽紛的葉子，使它們散布在秋日下午空蕩的街道上。"},
+      {w:"specific", ipa:"spɪˋsɪfɪk", pos:"adj.", zh:"特定的", ex:"Students should set specific learning goals to measure their progress more clearly and effectively.", exZh:"學生應設定特定的學習目標，以更清楚有效地衡量自己的進步。"},
+      {w:"foam", ipa:"fom", pos:"n.", zh:"泡沫", ex:"The children watched white foam form on the surface of the water while washing dishes.", exZh:"孩子們洗碗時看著白色泡沫在水面上形成。"},
+      {w:"accessible", ipa:"əkˋsɛsəbəl", pos:"adj.", zh:"容易取得的", ex:"The Internet has made educational resources more accessible to students living in remote areas.", exZh:"網際網路讓居住在偏遠地區的學生更容易取得教育資源。"},
+      {w:"intense", ipa:"ɪnˋtɛns", pos:"adj.", zh:"強烈的", ex:"The athletes trained under intense pressure as they prepared for the important international competition.", exZh:"運動員在準備重要國際比賽時，承受強大的壓力進行訓練。"},
+      {w:"disappointed", ipa:"͵dɪsəˋpɔɪntɪd", pos:"adj.", zh:"失望的", ex:"The students were disappointed when their outdoor activity was canceled because of heavy rain.", exZh:"戶外活動因大雨而取消時，學生們感到失望。"},
+      {w:"gap", ipa:"gæp", pos:"n.", zh:"差距；缺口", ex:"Education can help reduce the income gap between people from different social backgrounds.", exZh:"教育能幫助縮小不同社會背景人士之間的收入差距。"},
+      {w:"sorrowful", ipa:"ˋsɑrəfəl", pos:"adj.", zh:"悲傷的", ex:"The sorrowful expression on her face revealed how deeply she missed her childhood friend.", exZh:"她臉上悲傷的表情顯示出她多麼想念兒時的朋友。"},
+      {w:"purpose", ipa:"ˋpɝpəs", pos:"n.", zh:"目的", ex:"The main purpose of the activity is to encourage teamwork and improve communication skills.", exZh:"這項活動的主要目的是鼓勵團隊合作並提升溝通技巧。"},
+      {w:"audience", ipa:"ˋɔdɪəns", pos:"n.", zh:"觀眾", ex:"The entire audience stood up and applauded after the musician finished her wonderful performance.", exZh:"音樂家完成精彩表演後，全體觀眾起立鼓掌。"},
+      {w:"cautious", ipa:"ˋkɔʃəs", pos:"adj.", zh:"謹慎的", ex:"Consumers should be cautious when purchasing expensive products from unfamiliar websites on the Internet.", exZh:"消費者從網路上的陌生網站購買昂貴產品時應該保持謹慎。"},
+      {w:"wonder", ipa:"ˋwʌndɚ", pos:"v.", zh:"想知道；n. 奇觀", ex:"Many children wonder why the moon appears to change its shape throughout the month.", exZh:"許多孩子想知道為什麼月亮在一個月中似乎會改變形狀。"},
+      {w:"emergency", ipa:"ɪˋmɝdʒənsɪ", pos:"n.", zh:"緊急情況", ex:"Every family should prepare enough food and water in case of an unexpected emergency.", exZh:"每個家庭都應該準備足夠的食物及飲用水，以因應意外的緊急情況。"},
+      {w:"situation", ipa:"͵sɪtʃʊˋeʃən", pos:"n.", zh:"情況", ex:"Remaining calm in a difficult situation can help people make better and safer decisions.", exZh:"在困難情況下保持冷靜，可以幫助人們做出更好且安全的決定。"},
+      {w:"motivation", ipa:"͵motəˋveʃən", pos:"n.", zh:"動力", ex:"Setting clear personal goals can increase students' motivation and encourage them to study independently.", exZh:"設定清楚的個人目標可以增加學生的學習動力，並鼓勵他們自主學習。"},
+      {w:"carve", ipa:"kɑrv", pos:"v.", zh:"雕刻", ex:"The skilled artist used traditional tools to carve beautiful patterns into the wooden furniture.", exZh:"這位技術純熟的藝術家使用傳統工具，在木製家具上雕刻美麗的圖案。"},
+      {w:"refuse", ipa:"rɪˋfjuz", pos:"v.", zh:"拒絕", ex:"She refused to accept the unfair decision and asked the manager for an explanation.", exZh:"她拒絕接受不公平的決定，並要求經理解釋。"},
+      {w:"request", ipa:"rɪˋkwɛst", pos:"n.", zh:"請求", ex:"The teacher agreed to the students' request for additional time to complete their projects.", exZh:"老師同意學生提出延長專題完成時間的請求。"},
+      {w:"attribute", ipa:"əˋtrɪbjut", pos:"v.", zh:"歸因於；[ˋætrə͵bjut] n. 特質", ex:"Many researchers attribute the students' improved performance to regular practice and effective teaching methods.", exZh:"許多研究人員將學生表現的進步歸因於規律練習及有效教學方法。"},
+      {w:"imply", ipa:"ɪmˋplaɪ", pos:"v.", zh:"暗示", ex:"His negative comments seemed to imply that he was dissatisfied with the company's recent decisions.", exZh:"他的負面評論似乎暗示他對公司近期的決策感到不滿。"},
+      {w:"agreeable", ipa:"əˋgriəbəl", pos:"adj.", zh:"令人愉快的", ex:"The island has an agreeable climate that attracts visitors throughout most of the year.", exZh:"這座島嶼擁有令人愉快的氣候，一年中大部分時間都吸引遊客。"},
+      {w:"wealth", ipa:"wɛlθ", pos:"n.", zh:"財富", ex:"True happiness does not always depend on material wealth or the possession of expensive products.", exZh:"真正的幸福並不總是取決於物質財富或擁有昂貴產品。"},
+      {w:"pretend", ipa:"prɪˋtɛnd", pos:"v.", zh:"假裝", ex:"The boy pretended to be asleep when his mother entered the room to check on him.", exZh:"當媽媽進房查看他時，男孩假裝已經睡著。"},
+      {w:"cooperate", ipa:"koˋɑpə͵ret", pos:"v.", zh:"合作", ex:"Students must cooperate with their group members to complete the challenging science project successfully.", exZh:"學生必須與小組成員合作，才能順利完成具有挑戰性的科學專題。"},
+      {w:"maturity", ipa:"məˋtʃʊrətɪ", pos:"n.", zh:"成熟", ex:"Taking responsibility for personal mistakes is an important sign of emotional maturity.", exZh:"為個人錯誤承擔責任是情緒成熟的重要表現。"},
+      {w:"knob", ipa:"nɑb", pos:"n.", zh:"旋鈕", ex:"Turn the small knob on the machine to adjust the temperature to the desired level.", exZh:"轉動機器上的小旋鈕，將溫度調整至所需程度。"},
+      {w:"liquor", ipa:"ˋlɪkɚ", pos:"n.", zh:"烈酒", ex:"The restaurant does not serve liquor to customers who are below the legal drinking age.", exZh:"這家餐廳不提供烈酒給未達法定飲酒年齡的顧客。"},
+      {w:"dignity", ipa:"ˋdɪgnətɪ", pos:"n.", zh:"尊嚴", ex:"Every person deserves to be treated with dignity regardless of their social or economic background.", exZh:"無論社會或經濟背景為何，每個人都值得受到有尊嚴的對待。"},
+    ]},
+    { lv:3, unit:25, zh:'Unit 25', words:[
+      {w:"feature", ipa:"ˋfitʃɚ", pos:"n.", zh:"特色", ex:"One important feature of this smartphone is its ability to take clear pictures at night.", exZh:"這款智慧型手機的一項重要特色是能在夜間拍攝清晰照片。"},
+      {w:"encounter", ipa:"ɪnˋkaʊntɚ", pos:"v.", zh:"遇到", ex:"Travelers may encounter unexpected difficulties when visiting foreign countries with unfamiliar languages and customs.", exZh:"旅客前往語言及習俗陌生的外國時，可能遇到意想不到的困難。"},
+      {w:"treasure", ipa:"ˋtrɛʒɚ", pos:"n.", zh:"寶藏；v. 珍惜", ex:"The adventurous children searched for hidden treasure inside the mysterious cave near their village.", exZh:"喜愛冒險的孩子們在村莊附近的神秘洞穴中尋找隱藏的寶藏。"},
+      {w:"device", ipa:"dɪˋvaɪs", pos:"n.", zh:"裝置", ex:"This electronic device allows users to monitor their heart rate and daily physical activities.", exZh:"這個電子裝置讓使用者能監測心率及每日身體活動。"},
+      {w:"tidy", ipa:"ˋtaɪdɪ", pos:"adj.", zh:"整潔的", ex:"Keeping your study area tidy can improve concentration and help you work more efficiently.", exZh:"保持讀書區域整潔可以提升專注力，並幫助你更有效率地工作。"},
+      {w:"necessary", ipa:"ˋnɛsə͵sɛrɪ", pos:"adj.", zh:"必要的", ex:"It is necessary to review important vocabulary regularly to improve long-term language learning.", exZh:"定期複習重要字彙對提升長期語言學習而言是必要的。"},
+      {w:"experiment", ipa:"ɪkˋspɛrəmənt", pos:"n.", zh:"實驗", ex:"The students designed an experiment to discover how sunlight affects the growth of plants.", exZh:"學生設計一項實驗，以發現陽光如何影響植物的生長。"},
+      {w:"luxurious", ipa:"lʌgˋʒʊrɪəs", pos:"adj.", zh:"奢華的", ex:"The wealthy businessman spent his summer vacation at a luxurious resort near the ocean.", exZh:"這位富有的商人在海邊附近的奢華度假村度過暑假。"},
+      {w:"inferior", ipa:"ɪnˋfɪrɪɚ", pos:"adj.", zh:"較差的", ex:"The cheaper product was inferior in quality and needed to be replaced much sooner.", exZh:"這項較便宜的產品品質較差，因此必須更早更換。"},
+      {w:"medal", ipa:"ˋmɛdəl", pos:"n.", zh:"獎牌", ex:"The talented swimmer won a gold medal after competing against several experienced international athletes.", exZh:"這位有才華的游泳選手與數名經驗豐富的國際運動員競爭後，贏得金牌。"},
+      {w:"inner", ipa:"ˋɪnɚ", pos:"adj.", zh:"內部的", ex:"The thick outer walls protect the building's inner rooms from cold temperatures during winter.", exZh:"厚實的外牆保護建築內部的房間免受冬季低溫影響。"},
+      {w:"track", ipa:"træk", pos:"n.", zh:"軌道；v. 追蹤", ex:"The research team used electronic devices to track the movements of wild animals.", exZh:"研究團隊利用電子裝置追蹤野生動物的移動。"},
+      {w:"hesitate", ipa:"ˋhɛzə͵tet", pos:"v.", zh:"猶豫", ex:"Do not hesitate to ask your teacher for help when you encounter difficult questions.", exZh:"遇到困難問題時，不要猶豫向老師尋求幫助。"},
+      {w:"champion", ipa:"ˋtʃæmpɪən", pos:"n.", zh:"冠軍", ex:"The young tennis player became the national champion after years of intensive training.", exZh:"這位年輕網球選手經過多年密集訓練後，成為全國冠軍。"},
+      {w:"replace", ipa:"rɪˋples", pos:"v.", zh:"取代", ex:"The school plans to replace outdated computers with newer models that work more efficiently.", exZh:"學校計畫用運作更有效率的新型號電腦取代老舊電腦。"},
+      {w:"barn", ipa:"bɑrn", pos:"n.", zh:"穀倉", ex:"The farmer stored his equipment and several large bags of grain inside the old barn.", exZh:"農夫將設備及數大袋穀物儲存在老舊的穀倉中。"},
+      {w:"stare", ipa:"stɛr", pos:"v.", zh:"盯著看", ex:"It is considered impolite to stare at strangers for long periods in public places.", exZh:"在公共場所長時間盯著陌生人看被視為不禮貌。"},
+      {w:"terror", ipa:"ˋtɛrɚ", pos:"n.", zh:"恐懼", ex:"The passengers screamed in terror when the airplane suddenly shook during the violent storm.", exZh:"飛機在猛烈暴風雨中突然搖晃時，乘客們恐懼地尖叫。"},
+      {w:"warn", ipa:"wɔrn", pos:"v.", zh:"警告", ex:"The government warned residents to stay indoors because a powerful typhoon was approaching.", exZh:"政府警告居民留在室內，因為強烈颱風即將來襲。"},
+      {w:"deed", ipa:"did", pos:"n.", zh:"行為", ex:"Doing a good deed every day can bring happiness to both yourself and others.", exZh:"每天做一件善事，可以為自己及他人帶來幸福。"},
+      {w:"release", ipa:"rɪˋlis", pos:"v.", zh:"釋放；發布", ex:"The organization released several rescued wild animals into their natural environment after treatment.", exZh:"這個組織在治療後將數隻獲救的野生動物野放至自然環境。"},
+      {w:"adequate", ipa:"ˋædɪkwɪt", pos:"adj.", zh:"足夠的", ex:"Students need adequate preparation time to perform well in challenging examinations and academic competitions.", exZh:"學生需要足夠的準備時間，才能在困難考試及學術競賽中表現良好。"},
+      {w:"presentation", ipa:"͵prizɛnˋteʃən", pos:"n.", zh:"簡報", ex:"Each group prepared a short presentation to explain its research findings to the class.", exZh:"每個小組準備一份簡短簡報，向全班解釋研究結果。"},
+      {w:"inspiration", ipa:"͵ɪnspəˋreʃən", pos:"n.", zh:"靈感", ex:"The famous writer often finds inspiration in ordinary experiences and conversations with different people.", exZh:"這位著名作家經常從日常經歷及與不同人士的談話中尋找靈感。"},
+      {w:"prediction", ipa:"prɪˋdɪkʃən", pos:"n.", zh:"預測", ex:"The scientist's prediction about future climate changes was based on years of careful research.", exZh:"這位科學家對未來氣候變化的預測建立在多年的仔細研究上。"},
+      {w:"encourage", ipa:"ɪnˋkɝɪdʒ", pos:"v.", zh:"鼓勵", ex:"Parents should encourage their children to explore new interests and develop their individual talents.", exZh:"父母應鼓勵孩子探索新興趣，並發展個人才能。"},
+      {w:"volunteer", ipa:"͵vɑlənˋtɪr", pos:"n.", zh:"志工", ex:"Several university students became volunteers to help elderly people living alone in the community.", exZh:"數名大學生成為志工，幫助社區中獨居的年長者。"},
+      {w:"comic", ipa:"ˋkɑmɪk", pos:"n.", zh:"漫畫；adj. 滑稽的", ex:"My younger brother enjoys reading comic books featuring superheroes and their exciting adventures.", exZh:"我的弟弟喜歡閱讀以超級英雄及刺激冒險為主題的漫畫書。"},
+      {w:"considerate", ipa:"kənˋsɪdərɪt", pos:"adj.", zh:"體貼的", ex:"It was considerate of him to lower his voice while other passengers were sleeping.", exZh:"其他乘客睡覺時，他降低說話音量，真是體貼。"},
+      {w:"creature", ipa:"ˋkritʃɚ", pos:"n.", zh:"生物", ex:"Scientists discovered a strange creature living in the dark depths of the Pacific Ocean.", exZh:"科學家發現一種生活在太平洋黑暗深處的奇特生物。"},
+    ]},
+    { lv:3, unit:26, zh:'Unit 26', words:[
+      {w:"sympathy", ipa:"ˋsɪmpəθɪ", pos:"n.", zh:"同情", ex:"The entire community expressed sympathy for the families affected by the terrible natural disaster.", exZh:"整個社區對受到可怕自然災害影響的家庭表達同情。"},
+      {w:"digest", ipa:"daɪˋdʒɛst", pos:"v.", zh:"消化", ex:"Eating slowly and chewing food thoroughly can help your body digest meals more easily.", exZh:"緩慢進食及充分咀嚼可以幫助身體更容易消化食物。"},
+      {w:"character", ipa:"ˋkærəktɚ", pos:"n.", zh:"角色；品格；文字", ex:"The main character in the novel learns several important lessons about friendship and courage.", exZh:"小說中的主要角色學到數項有關友誼及勇氣的重要課題。"},
+      {w:"surface", ipa:"ˋsɝfɪs", pos:"n.", zh:"表面", ex:"The surface of the lake reflected the beautiful mountains and clear blue sky.", exZh:"湖面映照出美麗的群山及清澈的藍天。"},
+      {w:"reduction", ipa:"rɪˋdʌkʃən", pos:"n.", zh:"減少", ex:"The introduction of electric buses resulted in a significant reduction in urban air pollution.", exZh:"電動公車的引進使都市空氣污染大幅減少。"},
+      {w:"pursuit", ipa:"pɚˋsut", pos:"n.", zh:"追求", ex:"The pursuit of happiness often requires people to discover what truly matters in life.", exZh:"追求幸福往往需要人們發現人生中真正重要的事物。"},
+      {w:"influence", ipa:"ˋɪnflʊəns", pos:"v.", zh:"影響", ex:"Parents and teachers play important roles in influencing children's behavior and future career choices.", exZh:"父母及老師在影響孩子的行為及未來職涯選擇方面扮演重要角色。"},
+      {w:"admire", ipa:"ədˋmaɪr", pos:"v.", zh:"欣賞", ex:"Many students admire their teacher because of her kindness, patience, and dedication to education.", exZh:"許多學生因老師的善良、耐心及對教育的奉獻而欣賞她。"},
+      {w:"explore", ipa:"ɪkˋsplor", pos:"v.", zh:"探索", ex:"The adventurous travelers decided to explore the remote island and discover its natural beauty.", exZh:"喜愛冒險的旅客決定探索偏遠島嶼，並發現其自然之美。"},
+      {w:"regulate", ipa:"ˋrɛgjə͵let", pos:"v.", zh:"管制", ex:"The government introduced new laws to regulate the production and sale of certain products.", exZh:"政府制定新法律，以管制某些產品的生產及銷售。"},
+      {w:"appreciate", ipa:"əˋpriʃɪ͵et", pos:"v.", zh:"感激；欣賞", ex:"The students greatly appreciated their teacher's efforts to help them overcome their learning difficulties.", exZh:"學生非常感激老師努力幫助他們克服學習困難。"},
+      {w:"interpret", ipa:"ɪnˋtɝprɪt", pos:"v.", zh:"解讀；口譯", ex:"Different readers may interpret the same story according to their personal experiences and cultural backgrounds.", exZh:"不同讀者可能根據個人經驗及文化背景解讀同一個故事。"},
+      {w:"anxious", ipa:"ˋæŋkʃəs", pos:"adj.", zh:"焦慮的", ex:"Many students feel anxious before important examinations because they are worried about their performance.", exZh:"許多學生在重要考試前感到焦慮，因為他們擔心自己的表現。"},
+      {w:"signal", ipa:"ˋsɪgnəl", pos:"n.", zh:"信號", ex:"The traffic signal turned green, allowing the waiting vehicles to move across the intersection.", exZh:"交通信號變成綠燈，讓等待中的車輛通過十字路口。"},
+      {w:"blame", ipa:"blem", pos:"v.", zh:"責怪", ex:"Instead of blaming others for your mistakes, you should accept responsibility and learn from them.", exZh:"與其責怪他人造成自己的錯誤，不如承擔責任並從錯誤中學習。"},
+      {w:"decline", ipa:"dɪˋklaɪn", pos:"v.", zh:"下降；婉拒", ex:"The population of wild tigers has declined significantly because of habitat loss and illegal hunting.", exZh:"由於棲息地喪失及非法狩獵，野生老虎的數量已大幅下降。"},
+      {w:"invaluable", ipa:"ɪnˋvæljəbəl", pos:"adj.", zh:"極寶貴的", ex:"The experienced teacher provided invaluable advice that helped students improve their academic performance.", exZh:"這位經驗豐富的老師提供極寶貴的建議，幫助學生提升學業表現。"},
+      {w:"motive", ipa:"ˋmotɪv", pos:"n.", zh:"動機", ex:"The detective tried to discover the criminal's motive by examining the available evidence.", exZh:"偵探試圖透過檢視現有證據，找出罪犯的動機。"},
+      {w:"rough", ipa:"rʌf", pos:"adj.", zh:"粗糙的；艱難的", ex:"The wooden table had a rough surface that needed to be polished before painting.", exZh:"這張木桌的表面粗糙，在上漆前需要打磨。"},
+      {w:"shrink", ipa:"ʃrɪŋk", pos:"v.", zh:"縮小", ex:"Certain types of clothing may shrink if they are washed in extremely hot water.", exZh:"某些種類的衣物如果用非常熱的水清洗，可能會縮水。"},
+      {w:"messy", ipa:"ˋmɛsɪ", pos:"adj.", zh:"凌亂的", ex:"His messy bedroom made it difficult for him to find important books and school supplies.", exZh:"他凌亂的臥室使他難以找到重要書籍及學用品。"},
+      {w:"disadvantage", ipa:"͵dɪsədˋvæntɪdʒ", pos:"n.", zh:"缺點", ex:"One major disadvantage of living in a big city is the high cost of housing.", exZh:"住在大城市的一項主要缺點是高昂的住房成本。"},
+      {w:"proposal", ipa:"prəˋpozəl", pos:"n.", zh:"提案", ex:"The committee carefully examined the proposal before deciding whether to support the new project.", exZh:"委員會在決定是否支持新計畫之前，仔細審查了這份提案。"},
+      {w:"adopt", ipa:"əˋdɑpt", pos:"v.", zh:"收養；採用", ex:"The family decided to adopt a homeless dog from the local animal shelter.", exZh:"這家人決定從當地動物收容所收養一隻無家可歸的狗。"},
+      {w:"concentrate", ipa:"ˋkɑnsṇ͵tret", pos:"v.", zh:"專注", ex:"Students may find it difficult to concentrate when their classmates are talking loudly nearby.", exZh:"當附近同學大聲交談時，學生可能會發現難以專注。"},
+      {w:"twin", ipa:"twɪn", pos:"n.", zh:"雙胞胎之一", ex:"The twins look almost identical, but they have completely different personalities and interests.", exZh:"這對雙胞胎看起來幾乎一模一樣，但個性及興趣完全不同。"},
+      {w:"graceful", ipa:"ˋgresfəl", pos:"adj.", zh:"優雅的", ex:"The dancer's graceful movements impressed the audience during the school's annual talent competition.", exZh:"這位舞者優雅的動作在學校年度才藝競賽中令觀眾印象深刻。"},
+      {w:"consist", ipa:"kənˋsɪst", pos:"v.", zh:"由……組成", ex:"The examination consists of four sections designed to test different English language abilities.", exZh:"這項考試由四個部分組成，旨在測試不同的英文語言能力。"},
+      {w:"mysterious", ipa:"mɪˋstɪrɪəs", pos:"adj.", zh:"神秘的", ex:"The explorers discovered a mysterious object hidden beneath the ruins of an ancient temple.", exZh:"探險者發現一個藏在古老寺廟遺跡下方的神秘物品。"},
+      {w:"security", ipa:"sɪˋkjʊrətɪ", pos:"n.", zh:"安全", ex:"The airport introduced stricter security measures to protect passengers and prevent dangerous incidents.", exZh:"機場引進更嚴格的安全措施，以保護乘客並防止危險事件。"},
+    ]},
+    { lv:3, unit:27, zh:'Unit 27', words:[
+      {w:"suspect", ipa:"səˋspɛkt", pos:"v.", zh:"懷疑；[ˋsʌspɛkt] n. 嫌疑犯", ex:"The police questioned the suspect after discovering important evidence near the scene of the crime.", exZh:"警方在犯罪現場附近發現重要證據後，詢問了嫌疑犯。"},
+      {w:"resolution", ipa:"͵rɛzəˋluʃən", pos:"n.", zh:"決心；解析度", ex:"Her New Year's resolution was to exercise regularly and improve her English speaking skills.", exZh:"她的新年新希望是規律運動，並提升英文口說能力。"},
+      {w:"remote", ipa:"rɪˋmot", pos:"adj.", zh:"偏遠的", ex:"Children living in remote mountain villages sometimes have limited access to quality educational resources.", exZh:"住在偏遠山村的孩子有時只能取得有限的優質教育資源。"},
+      {w:"lawn", ipa:"lɔn", pos:"n.", zh:"草坪", ex:"The children enjoyed playing games on the large green lawn behind their grandparents' house.", exZh:"孩子們喜歡在祖父母家後方的大型綠色草坪上玩遊戲。"},
+      {w:"extensive", ipa:"ɪkˋstɛnsɪv", pos:"adj.", zh:"廣泛的", ex:"The researcher conducted extensive interviews to understand the learning difficulties experienced by young students.", exZh:"研究人員進行廣泛訪談，以了解年幼學生所經歷的學習困難。"},
+      {w:"withdraw", ipa:"wɪðˋdrɔ", pos:"v.", zh:"提取；退出", ex:"The customer used an ATM to withdraw some cash before visiting the traditional market.", exZh:"這位顧客前往傳統市場之前，使用自動提款機提取一些現金。"},
+      {w:"charming", ipa:"ˋtʃɑrmɪŋ", pos:"adj.", zh:"迷人的", ex:"The charming little town attracts visitors with its colorful houses and traditional local markets.", exZh:"這座迷人的小鎮以色彩繽紛的房屋及傳統市場吸引遊客。"},
+      {w:"conceal", ipa:"kənˋsil", pos:"v.", zh:"隱藏", ex:"The young boy tried to conceal his disappointment when he received his examination results.", exZh:"這個男孩收到考試結果時，試圖隱藏自己的失望。"},
+      {w:"mess", ipa:"mɛs", pos:"n.", zh:"混亂", ex:"The children made a terrible mess in the kitchen while preparing their birthday cake.", exZh:"孩子們準備生日蛋糕時，把廚房弄得一團亂。"},
+      {w:"fairly", ipa:"ˋfɛrlɪ", pos:"adv.", zh:"相當；公平地", ex:"The English examination was fairly difficult, although most students managed to complete it on time.", exZh:"英文考試相當困難，儘管大部分學生仍設法準時完成。"},
+      {w:"enforce", ipa:"ɪnˋfors", pos:"v.", zh:"執行", ex:"The local government must enforce traffic regulations to improve road safety for all citizens.", exZh:"地方政府必須執行交通規定，以改善所有市民的道路安全。"},
+      {w:"violent", ipa:"ˋvaɪələnt", pos:"adj.", zh:"暴力的；猛烈的", ex:"The violent storm damaged several houses and left many residents without electricity overnight.", exZh:"猛烈的暴風雨損害數間房屋，並使許多居民整晚沒有電力。"},
+      {w:"odd", ipa:"ɑd", pos:"adj.", zh:"奇怪的；奇數的", ex:"The strange animal made an odd sound that the researchers had never heard before.", exZh:"這隻奇特的動物發出研究人員從未聽過的奇怪聲音。"},
+      {w:"aware", ipa:"əˋwɛr", pos:"adj.", zh:"察覺的", ex:"Many people are becoming more aware of the environmental problems caused by excessive plastic use.", exZh:"越來越多人開始察覺過度使用塑膠所造成的環境問題。"},
+      {w:"equal", ipa:"ˋikwəl", pos:"adj.", zh:"平等的", ex:"Every student deserves an equal opportunity to receive quality education and develop personal abilities.", exZh:"每位學生都應享有接受優質教育及發展個人能力的平等機會。"},
+      {w:"pregnant", ipa:"ˋprɛgnənt", pos:"adj.", zh:"懷孕的", ex:"Pregnant women should receive regular medical examinations to protect their health and their baby's development.", exZh:"孕婦應定期接受醫療檢查，以保護自身健康及寶寶的發育。"},
+      {w:"nuclear", ipa:"ˋnjuklɪɚ", pos:"adj.", zh:"核能的", ex:"The country is discussing whether nuclear power should remain an important source of energy.", exZh:"這個國家正在討論核能是否應繼續作為重要的能源來源。"},
+      {w:"anxiety", ipa:"æŋˋzaɪətɪ", pos:"n.", zh:"焦慮", ex:"Regular exercise and relaxation techniques may help students reduce anxiety before important examinations.", exZh:"規律運動及放鬆技巧可能幫助學生減少重要考試前的焦慮。"},
+      {w:"medical", ipa:"ˋmɛdɪkəl", pos:"adj.", zh:"醫療的", ex:"The injured passenger received immediate medical treatment after being rescued from the damaged vehicle.", exZh:"受傷乘客從受損車輛中獲救後，立即接受醫療處置。"},
+      {w:"isolate", ipa:"ˋaɪsə͵let", pos:"v.", zh:"隔離", ex:"Doctors sometimes isolate patients with infectious diseases to prevent the illness from spreading.", exZh:"醫生有時會隔離患有傳染病的病人，以防止疾病傳播。"},
+      {w:"revolution", ipa:"͵rɛvəˋluʃən", pos:"n.", zh:"革命", ex:"The Industrial Revolution introduced new machines that completely changed traditional methods of production.", exZh:"工業革命引進新機器，徹底改變了傳統生產方式。"},
+      {w:"systematic", ipa:"͵sɪstəˋmætɪk", pos:"adj.", zh:"有系統的", ex:"A systematic approach to vocabulary learning helps students review important words more efficiently.", exZh:"有系統的字彙學習方法能幫助學生更有效率地複習重要單字。"},
+      {w:"strive", ipa:"straɪv", pos:"v.", zh:"努力", ex:"Students should strive to improve their abilities instead of constantly comparing themselves with others.", exZh:"學生應該努力提升自己的能力，而不是不斷將自己與他人比較。"},
+      {w:"elementary", ipa:"͵ɛləˋmɛntərɪ", pos:"adj.", zh:"基礎的", ex:"The course introduces elementary grammar rules before teaching students more advanced sentence structures.", exZh:"這門課程在教導學生更進階的句型之前，先介紹基礎文法規則。"},
+      {w:"demand", ipa:"dɪˋmænd", pos:"v.", zh:"要求；n. 需求", ex:"The demand for electric vehicles continues to increase as consumers become more environmentally conscious.", exZh:"隨著消費者更加具有環保意識，對電動車的需求持續增加。"},
+      {w:"suspicious", ipa:"səˋspɪʃəs", pos:"adj.", zh:"可疑的；懷疑的", ex:"The security guard became suspicious when he noticed a stranger entering the restricted area.", exZh:"保全人員注意到陌生人進入管制區域時，開始感到懷疑。"},
+      {w:"announce", ipa:"əˋnaʊns", pos:"v.", zh:"宣布", ex:"The principal will announce the winners of the English speech competition during Monday's assembly.", exZh:"校長將在星期一的集會中宣布英文演講比賽的優勝者。"},
+      {w:"ordinary", ipa:"ˋɔrdṇ͵ɛrɪ", pos:"adj.", zh:"普通的", ex:"Extraordinary achievements often begin with ordinary people who are willing to work hard.", exZh:"非凡的成就往往始於願意努力的普通人。"},
+      {w:"tremble", ipa:"ˋtrɛmbəl", pos:"v.", zh:"顫抖", ex:"The nervous student began to tremble as she stepped onto the stage to speak.", exZh:"這名緊張的學生走上舞台準備演講時，開始顫抖。"},
+      {w:"amateur", ipa:"ˋæmə͵tʃʊr", pos:"n.", zh:"業餘愛好者", ex:"Although he is an amateur photographer, his beautiful pictures have won several local awards.", exZh:"雖然他是業餘攝影愛好者，但他美麗的照片已獲得數個地方獎項。"},
+    ]},
+  ]},
   { id:'t3', name:'中高級', en:'High-Intermediate', theme:'tw3', floors:[] },
   { id:'t4', name:'高級', en:'Advanced', theme:'tw4', floors:[] },
 ];
@@ -945,7 +1810,7 @@ const S = Object.assign({ best:{}, plays:{}, wrong:{}, seen:{} }, load());
 const passed = st => (S.best[st.id] || 0) >= PASS;
 const clearedN = t => { let n = 0; for(const st of floorsOf(t)){ if(passed(st)) n++; else break; } return n; };   // 從 1F 往上連續破了幾層
 const towerDone = t => t.floors.length > 0 && clearedN(t) === floorsOf(t).length;
-const towerOpen = i => i === 0 || towerDone(TOWERS[i-1]);
+const towerOpen = i => i === 0 || !!TOWERS[i].trial || towerDone(TOWERS[i-1]);   // trial：試玩期間不用先破前一座塔
 const stageOpen = st => st.floor === 1 || passed(floorsOf(st.tower)[st.floor-2]);
 
 /* ---------- 小工具 ---------- */
@@ -1538,6 +2403,8 @@ const TYPE_LABEL = { en2zh:'看英文，選中文', zh2en:'看中文，選英文
 const KW = { crawl:['爬過'], hide:['躲在'], lay:['產下'], wild:['失控'], spot:['發現'], battle:['戰役'], behave:['守規矩'], crowd:['人群'], confused:['搞混'], delight:['高興'], stick:['伸進'], whisper:['低聲說','輕聲說','輕聲'], support:['支撐'], wise:['明智'], accept:['錄取'], arrange:['整理'], confident:['深信'], destroy:['摧毀'], disturb:['驚擾'], divide:['分給','分一下'], emotion:['情感'], greedy:['貪吃'], strike:['擊中'], chase:['追著'], create:['製作'], improve:['提升'], recognize:['認出','察覺'], unusual:['很少見'], bold:['勇敢地'], frightened:['害怕'], generous:['樂於'], wonderful:['愉快'], merry:['開心'], lead:['帶領'], male:['雄'], steady:['穩'], lift:['抬起'], manage:['設法'], messy:['很亂'], eager:['迫不及待'], assist:['幫','協助'], tease:['取笑','捉弄'], spread:['傳開'], replace:['換成','更換'], blind:['看不見'], deliver:['送到'], surface:['湖面'], grab:['抓起'], locate:['找到'], rescue:['救起來','營救'], inspire:['激勵'], cover:['遮住'], survive:['活下去'], remove:['脫','清除'], force:['只能'], freeze:['結冰'], signal:['信號','傳遞訊號'], blossom:['開'], communicate:['聯絡'], recall:['記得'], slippery:['很滑'], vivid:['生動'], attach:['附在'], separate:['分類'], gather:['收成','收集'], rush:['匆忙'], yell:['大聲喊叫'], fair:['科學展'], feed:['餵'], struggle:['吃力'], represent:['象徵'], treasure:['寶物'], invisible:['看不見'], dread:['恐懼'], release:['推出','野放'], area:['地區'], march:['行進'], soak:['泡'], peaceful:['寧靜'], swift:['迅速'], please:['取悅'], carve:['刻'], nest:['巢'], sneaky:['偷偷'], transfer:['轉乘'], wrap:['包好'], raise:['調高'], ignore:['忽視','無視'], amazing:['令人驚嘆'], field:['棒球場'], huge:['巨型'], glance:['看了一眼'], hardly:['幾乎沒有'], loose:['鬆了'], 'figure out':['想出'], predator:['掠食者'], bloom:['綻放'], detect:['察覺'], flock:['一大群鳥'], admire:['欽佩'], attempt:['試圖'], costume:['服裝'], entertain:['逗孩子們開心'], silence:['寂靜'], contribute:['提出'], responsibility:['負責'], vehicle:['電動車'], timid:['害羞'], resist:['抵擋','忍不住'], rate:['存活率'], scatter:['飛散'], desirable:['受到重視'], appreciate:['感謝'], rank:['軍階'], consume:['攝取'], injure:['傷了'], character:['主角'], mental:['身心'], bump:['撞到'], conceal:['躲過','藏在'], frown:['皺起了眉頭'], discourage:['使學生失去'], terror:['驚恐'], resign:['辭去職務'], dye:['染成'], penalty:['罰款'], tremble:['發抖'], temperature:['氣溫'], boast:['炫耀'], innocent:['並未犯下該罪行'], purchase:['購票'], district:['購物區'], cast:['投下'], spark:['激發'], kneel:['跪在'], gigantic:['巨樹'], adequate:['充足'], ladder:['高梯'], elderly:['長者'], faith:['信心'], hook:['魚鉤'], resolution:['新年新希望'], memorize:['記住'], inner:['內在'], pregnant:['孕婦'], changeable:['變化多端'], luxury:['享受'], massive:['嚴重'], various:['各種'], superior:['優異'], skip:['不吃'], sensitive:['敏銳'], significant:['顯著'], welfare:['福祉'], classify:['分成不同的類別'], shallow:['淺水區'], tight:['緊緊抓住'], tender:['軟嫩'], harmful:['傷害'], dig:['挖'], cub:['小熊'], seed:['南瓜籽'], trapped:['受困'], cruel:['惡作劇'], joyful:['喜悅'], prison:['越獄'], neglect:['疏於'], strengthen:['增強'], bite:['叮咬'], avalanche:['雪崩'], pure:['純'], suspicious:['起疑'], distract:['暫時忘記'], grumpy:['很不高興'], relieved:['鬆了一口氣'], allow:['允許遊客'], compete:['參加年度閱讀比賽'], focus:['專心'], repair:['修好'], invent:['創造'], continent:['大洲'], sniff:['嗅聞'] };
 // 初級字表（老師的 21 單元）補上的對照
 Object.entries({ horror:['驚恐'], active:['活力'], stop:['停下來'], bridge:['橋'], dead:['死'], absent:['沒有到校'], public:['大眾'], harvest:['收成'], add:['加入'], tomb:['古墓'], cousin:['表哥'], meal:['餐點'], respect:['尊重'], freezing:['冷得不得了'], middle:['中央'], response:['回覆'], foreign:['外語'], excellent:['優質'], rent:['租'], nearly:['將近'], step:['一步'], female:['雌'], famous:['聞名'], calm:['冷靜'], bottle:['一瓶'], crowd:['一大群人'], judge:['評斷'], delivery:['外送'], reply:['回覆'], alive:['維持生命'], view:['美景'], quickly:['迅速'], spread:['傳播'], fit:['不合'], spend:['花'], raise:['舉手'], contain:['含有'], propose:['提出'], sunset:['夕陽'], damage:['傷害'], favor:['一個忙'], rate:['成長率'], borrow:['借'], fold:['摺成'], whole:['全家'], island:['小島'], flow:['流經'], mean:['意思'], create:['創作'], pour:['倒入'], hurry:['加快腳步'], fever:['發高燒'], donate:['捐給'], ancient:['古'] }).forEach(([k,v]) => { KW[k] = (KW[k] || []).concat(v); });
+// 中級 Level 3 字表補上的對照
+Object.entries({ disease:['心臟病'], surround:['環繞'], leap:['跳過'], valuable:['寶貴'], 'tend to':['往往'], squeeze:['擠入'], appliance:['電器'], achieve:['取得'], rate:['失業率'], recover:['康復'], blossom:['綻放'], strength:['體力'], text:['文章'], acquaintance:['舊識'], recognize:['認不出'], transform:['改變'], enlarge:['放大'], schedule:['計畫表'], variety:['各式'], region:['山區'], exchange:['交流'], accompany:['陪'], divide:['分成'], ignorant:['一無所知'], fade:['褪去'], adjust:['適應'], shortage:['缺水'], casual:['休閒'], rescue:['救出'], thirst:['解渴'], competition:['比賽'], satisfy:['滿足'], fold:['摺好'], shade:['樹蔭'], invisible:['無法看見'], remove:['帶走'], force:['迫使'], profitable:['獲利'], college:['大學'], transfer:['轉帳'], chapter:['一章'], outer:['外層'], superior:['優於'], property:['不動產'], manners:['禮儀'], sense:['嗅覺'], escape:['逃離'], enthusiastic:['熱忱'], enormous:['大量'], item:['商品'], intense:['強大的壓力'], medal:['金牌'], deed:['善事'], shrink:['縮水'], mess:['一團亂'] }).forEach(([k,v]) => { KW[k] = (KW[k] || []).concat(v); });
 // 在例句中譯裡找出這個單字對應的中文，標成粗體（找不到就不標）
 function zhMark(x){
   const z = x.exZh, cands = [...(KW[x.w] || [])];
@@ -1554,13 +2421,34 @@ function zhMark(x){
   const i = z.indexOf(best);
   return esc(z.slice(0,i)) + '<b class="kw">' + esc(best) + '</b>' + esc(z.slice(i + best.length));
 }
-// 在例句裡找到這個單字（大小寫不拘，也接受字尾加 s / es，例如 Remember、lanterns）；m[0] 只含單字本身，字尾留在句子裡
+// 在例句裡找到這個單字（大小寫不拘，也接受詞形變化，例如 Remember、lanterns、marched、grabbed、tried）。
+// 回傳要挖空的那一段：規則變化只挖原形、字尾留著（____ed）；拼法有變的（grabbed、tried、came）整個字挖掉。
 const LET = 'A-Za-z\\u00C0-\\u024F';
-const blankRe = x => new RegExp('(?<![' + LET + '])' + x.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=(?:e?s)?(?![' + LET + ']))', 'i');
-const findW = x => x.ex.match(blankRe(x));
+const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const IRREG = { creep:['crept'], spread:['spread'], beg:['begged'], forbid:['forbade','forbidden'], seek:['sought'], bend:['bent'], swear:['swore','sworn'], weep:['wept'], bind:['bound'], sting:['stung'], strike:['struck'], swing:['swung'], tear:['tore','torn'], shake:['shook','shaken'], hang:['hung'], lead:['led'], feed:['fed'], flee:['fled'], lend:['lent'], shoot:['shot'], spin:['spun'], stick:['stuck'], sweep:['swept'], hide:['hid','hidden'], bite:['bit','bitten'], freeze:['froze','frozen'], rise:['rose','risen'], arise:['arose','arisen'], overcome:['overcame'], undergo:['underwent','undergone'], withdraw:['withdrew','withdrawn'] };
+function findW(x){
+  const w = x.w, ex = x.ex, end = '(?![' + LET + '])', start = '(?<![' + LET + '])';
+  let m = ex.match(new RegExp(start + reEsc(w) + '(?=(?:e?s|e?d|ing)?' + end + ')', 'i'));   // 原形＋規則字尾
+  if(m) return m;
+  const words = w.split(' '), head = words[0], rest = words.slice(1).map(reEsc).join(' ');
+  const forms = [];
+  if(/e$/.test(head)) forms.push(head.slice(0,-1) + 'ing');
+  if(/[^aeiou]y$/.test(head)) forms.push(head.slice(0,-1) + 'ies', head.slice(0,-1) + 'ied');
+  if(/[^aeiou][aeiou][^aeiouwxy]$/.test(head)) forms.push(head + head.slice(-1) + 'ed', head + head.slice(-1) + 'ing');
+  forms.push(...(IRREG[head] || []));
+  for(const f of forms){
+    m = ex.match(new RegExp(start + reEsc(f) + (rest ? '(?: [' + LET + ']+)?? ' + rest : '') + end, 'i'));
+    if(m) return m;
+  }
+  if(words.length > 1){                                   // 片語：第一個字有變化（took part in）
+    m = ex.match(new RegExp(start + '[' + LET + ']+ ' + rest + end, 'i'));
+    if(m && m[0].toLowerCase().startsWith(head.slice(0,2).toLowerCase())) return m;
+  }
+  return null;
+}
 const canFill = x => !!findW(x);
 // 英文例句裡的單字標粗體
-const exMark = x => { const m = findW(x); if(!m) return esc(x.ex); const e = m.index + m[0].length + (x.ex.slice(m.index + m[0].length).match(/^(e?s)?/)[0].length);
+const exMark = x => { const m = findW(x); if(!m) return esc(x.ex); const e = m.index + m[0].length + x.ex.slice(m.index + m[0].length).match(new RegExp('^[' + LET + ']*'))[0].length;
   return esc(x.ex.slice(0,m.index)) + '<b class="kw">' + esc(x.ex.slice(m.index,e)) + '</b>' + esc(x.ex.slice(e)); };
 // 例句填空題的比例：初級 50%，中級以上（英雄小隊）全部例句題
 const FILL_RATE = x => x.area === 'tw1' ? .5 : 1;
@@ -2121,7 +3009,7 @@ function showMap(){
       <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔 —</span></div>
       <p>答對單字主動出擊，一層一層冒險爬上塔頂</p>
     </header>
-    <div class="trial">試玩版：初級塔是勇者冒險，已換成老師的初級字表（21 單元、525 字），可以完整試玩；中級以上換成<b>英雄小隊</b>，先開放示範關，單字為暫定。</div>
+    <div class="trial">試玩版：初級塔是勇者冒險，已換成老師的初級字表（21 單元、525 字）；中級塔是<b>英雄小隊</b>，已換成老師的 Level 3 字表（27 單元、810 字），試玩期間直接開放；中高級、高級先開放示範關，單字為暫定。</div>
     <div class="stages">
       ${TOWERS.map((t,i) => {
         const fl = floorsOf(t), n = clearedN(t), demo = !fl.length && typeof SQUAD_WORDS !== 'undefined' && SQUAD_WORDS[t.id], open = (towerOpen(i) && fl.length) || demo, done = towerDone(t);
@@ -2158,7 +3046,8 @@ function showTower(i){
   stopGame();
   const t = TOWERS[i], fl = floorsOf(t), n = clearedN(t);
   $app.innerHTML = `${topbar(`${t.name}塔`)}
-    <p class="lead">${t.levels ? `共 ${t.levels} 層樓，每層 ${fl.filter(x => x.lv === 1).length} 個單元，從 1 樓 ${esc(fl[0].short)} 開始往上爬。每個單元答對率達到 <b>80%</b>，才能挑戰下一個單元；${t.levels} 樓全破後挑戰塔頂魔王。`
+    ${t.squad ? `<button class="btn alt full" id="sqHelp" style="margin-bottom:10px">英雄小隊玩法說明</button>` : ''}
+    <p class="lead">${t.sub ? `<b>${esc(t.sub)}</b>　` : ''}${t.levels ? `共 ${t.levels} 層樓，每層 ${fl.filter(x => x.lv === 1).length} 個單元，從 1 樓 ${esc(fl[0].short)} 開始往上爬。每個單元答對率達到 <b>80%</b>，才能挑戰下一個單元；${t.levels} 樓全破後挑戰塔頂魔王。`
                         : `從 1F 開始往上爬。每一層答對率達到 <b>80%</b>，樓梯才會打開；${fl.length}F 是塔頂魔王。`}</p>
     <div class="floors">${fl.slice().reverse().map((st,j,arr) => {
       const open = stageOpen(st), ok = passed(st), cur = open && !ok, b = S.best[st.id];
@@ -2173,10 +3062,12 @@ function showTower(i){
       </div>`; }).join('')}</div>`;
   document.querySelectorAll('[data-learn]').forEach(b => b.onclick = () => showLearn(+b.dataset.learn));
   document.querySelectorAll('[data-play]').forEach(b => b.onclick = () => playStage(+b.dataset.play));
+  const sh = document.getElementById('sqHelp'); if(sh) sh.onclick = () => showSquadIntro(lvOf(i), i);
   const c = document.querySelector('.fl.cur'); if(c && n > 2) setTimeout(() => c.scrollIntoView({ block:'center' }), 0); else scrollTo(0,0);
 }
 function playStage(i){
   const st = STAGES[i];
+  if(st.tower.squad) return startSquad(lvOf(TOWERS.indexOf(st.tower)), st);
   const words = st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words;
   const pool = st.tower.floors.flatMap(f => f.words);
   startGame({ title:st.title, theme:st.theme, words, pool, speed:st.speed, every:st.every, stage:i, tier:st.tier, boss:!!st.boss });
@@ -2415,11 +3306,11 @@ let Q = null;
 function stopSquad(){ if(Q){ Q.dead = true; cancelAnimationFrame(Q.raf); } }
 const lvOf = tower => Math.max(0, SQUAD_LV.findIndex(L => L.tower === tower));
 
-function showSquadIntro(li = 0){
+function showSquadIntro(li = 0, fromTower){
   stopSquad(); if(typeof stopGame === 'function') stopGame();
   const L = SQUAD_LV[li], star = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   $app.innerHTML = `
-    ${topbar(`${L.name}塔　英雄小隊`)}
+    ${topbar(`${L.name}塔　英雄小隊`, fromTower !== undefined ? () => showTower(fromTower) : showMap)}
     <div class="lvtabs" role="tablist">${SQUAD_LV.map((x,i) => `<button class="lvtab ${i === li ? 'on' : ''}" data-lv="${i}" role="tab" aria-selected="${i === li}">${x.name}<small>${x.team}</small></button>`).join('')}</div>
     <div class="trial">試玩版：這一關是英雄小隊示範關，單字為暫定。正式版每座塔一樣有 10 層。</div>
     <div class="sheet help">
@@ -2432,7 +3323,7 @@ function showSquadIntro(li = 0){
       <div class="beast"><canvas data-mage="1" aria-hidden="true"></canvas><div><b>${L.mage.name}（你）</b><p>每答對 1 題放一次魔法</p></div></div>
       ${Object.entries(L.units).map(([k,U]) => `<div class="beast"><canvas data-unit="${k}" aria-hidden="true"></canvas><div><b>${U.name}　${U.cost} 點</b><p>${U.desc}</p></div></div>`).join('')}
     </div>
-    <button class="btn gold full" id="go">${IC.sword}開始示範關卡</button>`;
+    <button class="btn gold full" id="go">${IC.sword}${fromTower !== undefined && TOWERS[fromTower].floors.length ? '回到塔內選單元' : '開始示範關卡'}</button>`;
   const T = THEMES[L.theme];
   const prep = cv => { cv.width = 150*DPR; cv.height = 116*DPR; const g = cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0);
     g.fillStyle = '#e0e5dd'; g.fillRect(0,0,150,116); g.fillStyle = '#c9d4c3'; g.fillRect(0,92,150,24); g.translate(0, 96 - GROUND - 6); return g; };
@@ -2441,18 +3332,25 @@ function showSquadIntro(li = 0){
   document.querySelectorAll('[data-mage]').forEach(cv => { const g = prep(cv);
     drawMage(g, T, Object.assign({ x:68, hurt:0, fall:0, walking:false, cast:0 }, L.mage.look, { s:1.55 }), 1); });
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => showSquadIntro(+b.dataset.lv));
-  document.getElementById('go').onclick = () => startSquad(li);
+  document.getElementById('go').onclick = () => fromTower !== undefined && TOWERS[fromTower].floors.length ? showTower(fromTower) : startSquad(li);
   scrollTo(0,0);
 }
 
-function startSquad(li = 0){
+// 老師字表的單元：怪物數量跟著單字量加長（約每 2 個字 1 隻），最後一隻是魔王，盡量讓每個字都出到
+function sqWave(L, n){
+  const base = L.wave.filter(k => k !== 'boss'), want = Math.max(base.length, Math.ceil(n/2)), w = [];
+  for(let i=0; i<want; i++) w.push(base[i % base.length]);
+  return w.concat('boss');
+}
+function startSquad(li = 0, st){
   stopSquad();
-  const L = SQUAD_LV[li], words = SQUAD_WORDS[TOWERS[L.tower].id];
-  Q = { li, L, T:THEMES[L.theme], bg:makeBg(L.theme), words, pool:words, deck:[], pts:SQ.start, hp:MAX_HP, streak:0, right:0, asked:0, killed:0,
-        units:[], mons:[], arrows:[], bolts:[], zaps:[], parts:[], slashes:[], wave:L.wave.slice(), spawnT:SQ.first, banner:{ text:`${L.mage.name}，召喚${L.team}一起往上衝！`, t:2.2 },
+  const L = SQUAD_LV[li], words = st ? (st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words) : SQUAD_WORDS[TOWERS[L.tower].id];
+  const pool = st ? st.tower.floors.flatMap(f => f.words) : words, wave = st ? sqWave(L, words.length) : L.wave.slice();
+  Q = { li, L, st, T:THEMES[L.theme], bg:makeBg(L.theme), words, pool, deck:[], total:wave.length, pts:SQ.start, hp:MAX_HP, streak:0, right:0, asked:0, killed:0,
+        units:[], mons:[], arrows:[], bolts:[], zaps:[], parts:[], slashes:[], wave, spawnT:SQ.first, banner:{ text:`${L.mage.name}，召喚${L.team}一起往上衝！`, t:2.2 },
         hero:Object.assign({ x:HERO0 - 14, hurt:0, fall:0, walking:false, cast:0 }, L.mage.look), tipKey:'', hurtAt:-9, bossAt:-9, sent:0, time:0, cur:null, over:false, dead:false, paused:false, last:0, shake:0 };
   $app.innerHTML = `
-    <div class="topbar"><button class="tbtn" id="back">${IC.back}撤退</button><b>${L.name}塔　英雄小隊</b>
+    <div class="topbar"><button class="tbtn" id="back">${IC.back}撤退</button><b>${st ? esc(st.title) : `${L.name}塔　英雄小隊`}</b>
       <span class="tgrp"><button class="tbtn" id="mute" aria-label="音效開關">${S.mute ? IC.soundOff : IC.soundOn}</button><button class="tbtn" id="pause">${IC.pause}暫停</button></span></div>
     <div class="field"><canvas id="cv" width="${W*DPR}" height="${H*DPR}" aria-label="英雄小隊戰鬥畫面"></canvas></div>
     <div class="hud">
@@ -2467,7 +3365,7 @@ function startSquad(li = 0){
   audio();
   document.getElementById('mute').onclick = () => { S.mute = !S.mute; save(); document.getElementById('mute').innerHTML = S.mute ? IC.soundOff : IC.soundOn; };
   document.getElementById('pause').onclick = () => { Q.paused = !Q.paused; document.getElementById('pause').innerHTML = Q.paused ? `${IC.play}繼續` : `${IC.pause}暫停`; };
-  document.getElementById('back').onclick = () => { Q.paused = true; ask('確定要撤退嗎？', () => showSquadIntro(li)); document.getElementById('modalNo').onclick = () => { document.getElementById('modal').hidden = true; Q.paused = false; }; };
+  document.getElementById('back').onclick = () => { Q.paused = true; ask('確定要撤退嗎？', () => st ? showTower(TOWERS.indexOf(st.tower)) : showSquadIntro(li)); document.getElementById('modalNo').onclick = () => { document.getElementById('modal').hidden = true; Q.paused = false; }; };
   document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => recruit(b.dataset.r));
   sqHud(); nextQ();
   Q.raf = requestAnimationFrame(sqLoop);
@@ -2476,7 +3374,7 @@ function startSquad(li = 0){
 function sqHud(){
   document.getElementById('hpP').innerHTML = Array.from({length:MAX_HP}, (_,i) => IC.heart(i < Q.hp)).join('');
   document.getElementById('pts').textContent = Q.pts;
-  document.getElementById('left').textContent = `${Q.L.wave.length - Q.killed} / ${Q.L.wave.length}`;
+  document.getElementById('left').textContent = `${Q.total - Q.killed} / ${Q.total}`;
   const full = Q.units.filter(u => u.hp > 0).length >= SQ.cap;
   document.querySelectorAll('[data-r]').forEach(b => { b.disabled = Q.pts < Q.L.units[b.dataset.r].cost || Q.over || full; b.classList.toggle('ready', !b.disabled); });
 }
@@ -2701,15 +3599,31 @@ function sqLoop(ts){
   Q.raf = requestAnimationFrame(sqLoop);
 }
 function sqResult(){
-  const acc = Q.asked ? Q.right/Q.asked : 0, li = Q.li;
+  const acc = Q.asked ? Q.right/Q.asked : 0, li = Q.li, st = Q.st, ok = Q.won && acc >= PASS;
+  let next = null, note = '';
+  if(st){                                                  // 老師字表的單元：記錄成績，答對率 80% 才能往下一個單元
+    S.plays[st.id] = (S.plays[st.id] || 0) + 1;
+    const prev = S.best[st.id];
+    if(Q.won && (prev === undefined || acc > prev)) S.best[st.id] = acc;
+    if(!Q.won && prev === undefined) S.best[st.id] = acc;
+    save();
+    const fl = floorsOf(st.tower);
+    if(ok && st.floor < fl.length) next = fl[st.floor];
+    if(next && st.lv && next.lv !== st.lv) note = `${st.lv} 樓全部破關！${next.lv ? `${next.lv} 樓` : '塔頂魔王'}開放了`;
+  }
   $app.innerHTML = `<section class="result"><canvas id="still" aria-hidden="true"></canvas><div class="body">
-      <h2>${Q.won ? `${Q.L.team}登上下一層！` : '法師倒下了'}</h2>
+      <h2>${st ? (ok ? (st.top ? '打倒魔王，登上塔頂！' : `突破 ${esc(st.short)}！`) : Q.won ? '答對率還差一點' : '法師倒下了') : Q.won ? `${Q.L.team}登上下一層！` : '法師倒下了'}</h2>
       <div class="acc ${acc >= PASS ? 'okc' : 'noc'}">${pct(acc)}</div><div class="trans">答對率　答對 ${Q.right}／${Q.asked} 題</div>
+      ${st ? `<div class="bar big"><i style="width:${acc*100}%;background:${ok ? 'var(--moss)' : 'var(--brick)'}"></i><span class="line" style="left:${PASS*100}%"></span></div><div class="trans" style="text-align:right;margin-top:2px">過關線 80%</div>
+      <p style="margin:8px 0 0;font-weight:700">${ok ? (next ? `可以前往 ${esc(next.short)}` : '') : '打倒全部怪物、答對率到 80% 才能往下一個單元'}</p>
+      ${note ? `<p style="margin:6px 0 0;color:var(--moss);font-weight:700">${esc(note)}</p>` : ''}` : ''}
       <div class="stats"><div><div class="n">${Q.asked}</div><div class="l">作答題數</div></div><div><div class="n">${Q.killed}</div><div class="l">打倒怪物</div></div><div><div class="n">${MAX_HP - Q.hp}</div><div class="l">被怪物打中</div></div></div>
     </div></section>
-    <div class="row"><button class="btn alt" id="again">再玩一次</button><button class="btn" id="intro">回到說明</button></div>`;
+    <div class="row"><button class="btn alt" id="again">再玩一次</button>${next ? `<button class="btn gold" id="next">前往 ${esc(next.short)}</button>` : `<button class="btn" id="intro">${st ? '回到塔內' : '回到說明'}</button>`}</div>`;
   paintStill(document.getElementById('still'), Q.L.theme, { enemies:[] });
-  document.getElementById('again').onclick = () => startSquad(li); document.getElementById('intro').onclick = () => showSquadIntro(li);
+  document.getElementById('again').onclick = () => startSquad(li, st);
+  const nb = document.getElementById('next'); if(nb) nb.onclick = () => playStage(STAGES.indexOf(next));
+  const ib = document.getElementById('intro'); if(ib) ib.onclick = () => st ? showTower(TOWERS.indexOf(st.tower)) : showSquadIntro(li);
   scrollTo(0,0);
 }
 
