@@ -1762,7 +1762,7 @@ Object.entries(SQUAD_WORDS).forEach(([k,a]) => a.forEach(x => { x.area = 'tw' + 
 
 const PASS = 0.8;                                 // 本層答對率要到 80% 才能上樓
 const SPEED = 24, EVERY = 8.5;                    // 一般樓層：怪物速度、幾秒出一隻
-const TOP = { n:30, speed:28, every:7.5 };        // 塔頂魔王層：從整座塔隨機抽 n 個字
+const TOP = { n:100, monsters:25, speed:28, every:7.5 };   // 塔頂魔王層：從整座塔隨機抽 n 個字，出現 monsters 隻怪物（含魔王）
 const MAX_HP = 5;          // 勇者生命
 const COMBO = 3;           // 連續答對幾題回復 1 點生命
 const SAVE_KEY = 'gept_tower_v1';
@@ -2503,8 +2503,12 @@ function startGame(cfg){
   const T = THEMES[cfg.theme];
   const ws = shuffle(cfg.words);
   const withBoss = !!cfg.boss && ws.length >= BOSS_WORDS + 3, n = withBoss ? ws.length - BOSS_WORDS : ws.length;
-  const ks = planKinds(n, cfg.tier || 0, false), q = [];
-  for(let i=0; i<n; i++){
+  const ks = planKinds(cfg.monsters ? Math.min(n, cfg.monsters - (withBoss ? 1 : 0)) : n, cfg.tier || 0, false), q = [];
+  if(cfg.monsters){                                 // 塔頂：字平均分給固定隻數的怪物，每隻要答對身上全部的字才會倒
+    const m = ks.length;
+    for(let i=0, at=0; i<m; i++){ const c = Math.floor(n/m) + (i < n % m ? 1 : 0), words = ws.slice(at, at + c); at += c;
+      q.push({ kind:ks[i], words, hp:words.length }); }
+  }else for(let i=0; i<n; i++){
     if(ks[i] === 'shield' && i+1 < n){ q.push({ kind:'shield', words:[ws[i], ws[i+1]] }); i++; }   // 盾甲兵帶 2 個不同的字
     else q.push({ w:ws[i], kind: ks[i] === 'shield' ? 'grunt' : ks[i] });
   }
@@ -2558,7 +2562,7 @@ function spawn(){
   const words = item.words || null, w = words ? words[0] : item.w;
   const color = kind === 'runner' ? ['#3f7a6a','#4f6f86'][Math.floor(Math.random()*2)] : kind === 'boss' ? '#4a2f45' : G.T.enemy[Math.floor(Math.random()*G.T.enemy.length)];
   const last = alive().pop();
-  G.enemies.push({ w, kind, hp:K.hp, maxHp:K.hp, dmg:K.dmg, x: Math.max(W + 30, last ? last.x + GAP : 0), tx:W, order:G.order++, words, charge:0, atk:0, atkAnim:0, moving:true,
+  G.enemies.push({ w, kind, hp:item.hp || K.hp, maxHp:item.hp || K.hp, dmg:K.dmg, x: Math.max(W + 30, last ? last.x + GAP : 0), tx:W, order:G.order++, words, charge:0, atk:0, atkAnim:0, moving:true,
                    state:'walk', t:Math.random()*3, dt:0, stun:0, flash:0, lastType:null,
                    scale:K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]), horn: kind === 'boss' ? 0 : kind === 'runner' ? 1 : Math.floor(Math.random()*3), color });
   if(kind !== 'grunt' && !S.seen[kind]){ S.seen[kind] = true; save(); G.banner = { text:`新怪物：${K.name}　${K.short}`, t:2.8 }; sfx(kind === 'boss' ? 'boss' : 'newEnemy'); }
@@ -2980,7 +2984,7 @@ function answer(j){
       if(e.hp <= 0) setTimeout(() => { if(G && !G.dead && e.state === 'walk') killEnemy(e); }, 120);
       else { sfx('shield'); ink(e.x - 14*e.scale, GROUND-14*e.scale, '#8a5a34', 18, 150); e.x += 16; e.atk = 0; }
       if(e.words){ e.idx = (e.idx || 0) + 1; if(e.idx < e.words.length) e.w = e.words[e.idx]; }   // 換身上的下一個字
-      if(left > 0) more = '<br><span class="good">盾牌碎了，再答對下一個字就能打倒牠</span>';
+      if(left > 0) more = e.maxHp > 2 ? `<br><span class="good">命中！再答對 ${left} 個字就能打倒牠</span>` : '<br><span class="good">盾牌碎了，再答對下一個字就能打倒牠</span>';
     }
     if(S.wrong[x.w]){ S.wrong[x.w]--; if(S.wrong[x.w] <= 0) delete S.wrong[x.w]; }
     fb.innerHTML = `<span class="good">${e.kind === 'boss' && left > 0 ? '答對' : '命中'}</span>　<b>${esc(x.w)}</b> <span class="ipa">[${esc(x.ipa)}]</span>　${esc(x.pos)} ${esc(x.zh)}${more}`;
@@ -3071,7 +3075,7 @@ function showTower(i){
       return `${head ? `<div class="lvhead"><b>${st.lv} 樓</b><span>${esc(sameLv[0].short)}–${esc(sameLv[sameLv.length-1].short.replace('Unit ',''))}</span><span class="tag t${st.tier}">${TIER_NAME[st.tier]}</span><span class="num">${lvDone} / ${sameLv.length}</span></div>` : ''}<div class="fl ${open ? '' : 'locked'} ${cur ? 'cur' : ''} ${st.top ? 'top' : ''} ${st.lv ? 'unit' : ''}">
         <span class="fno">${st.lv ? `<small>UNIT</small>${st.unit.unit}` : st.top && t.levels ? `<small>TOP</small>👑` : `${st.floor}F`}</span>
         <div class="finfo"><b>${st.top ? '塔頂魔王' : st.lv ? `${st.lv} 樓 第 ${sameLv.indexOf(st)+1} 關` : esc(st.unit.zh)}</b>${st.lv ? '' : `<span class="tag t${st.tier}">${TIER_NAME[st.tier]}</span>`}
-          <div class="fsub">${st.top ? `從整座塔隨機抽 ${st.n} 個字` : `${st.words.length} 個單字`}${b !== undefined ? `　最佳 <b class="${ok ? 'okc' : ''}">${pct(b)}</b>` : ''}${ok ? '　✓' : ''}</div></div>
+          <div class="fsub">${st.top ? `從整座塔隨機抽 ${st.n} 個字、${TOP.monsters} 隻怪物` : `${st.words.length} 個單字`}${b !== undefined ? `　最佳 <b class="${ok ? 'okc' : ''}">${pct(b)}</b>` : ''}${ok ? '　✓' : ''}</div></div>
         ${open ? `<div class="fbtn">${st.top ? '' : `<button class="btn alt sm" data-learn="${STAGES.indexOf(st)}" aria-label="預習 ${esc(st.short)}">${IC.book}</button>`}<button class="btn sm ${cur ? 'gold' : ''}" data-play="${STAGES.indexOf(st)}">${IC.sword}${ok ? '再挑戰' : '挑戰'}</button></div>`
                : `<span class="lockline">${IC.lock}</span>`}
       </div>`; }).join('')}</div>`;
@@ -3085,7 +3089,7 @@ function playStage(i){
   if(st.tower.squad) return startSquad(lvOf(TOWERS.indexOf(st.tower)), st);
   const words = st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words;
   const pool = st.tower.floors.flatMap(f => f.words);
-  startGame({ title:st.title, theme:st.theme, words, pool, speed:st.speed, every:st.every, stage:i, tier:st.tier, boss:!!st.boss });
+  startGame({ title:st.title, theme:st.theme, words, pool, speed:st.speed, every:st.every, stage:i, tier:st.tier, boss:!!st.boss, monsters:st.top ? TOP.monsters : 0 });
 }
 
 function topbar(title, back = showMap){
@@ -3373,7 +3377,7 @@ function sqWave(L, n){
 function startSquad(li = 0, st){
   stopSquad();
   const L = SQUAD_LV[li], words = st ? (st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words) : SQUAD_WORDS[TOWERS[L.tower].id];
-  const pool = st ? st.tower.floors.flatMap(f => f.words) : words, wave = st ? sqWave(L, words.length) : L.wave.slice();
+  const pool = st ? st.tower.floors.flatMap(f => f.words) : words, wave = st ? sqWave(L, st.top ? (TOP.monsters - 1)*2 : words.length) : L.wave.slice();
   Q = { li, L, st, T:THEMES[L.theme], bg:makeBg(L.theme), words, pool, deck:[], total:wave.length, pts:SQ.start, hp:MAX_HP, streak:0, right:0, asked:0, killed:0,
         units:[], mons:[], arrows:[], bolts:[], zaps:[], parts:[], slashes:[], wave, spawnT:SQ.first, banner:{ text:`${L.mage.name}，召喚${L.team}一起往上衝！`, t:2.2 },
         hero:Object.assign({ x:HERO0 - 14, hurt:0, fall:0, walking:false, cast:0 }, L.mage.look), tipKey:'', hurtAt:-9, bossAt:-9, sent:0, time:0, cur:null, over:false, dead:false, paused:false, last:0, shake:0 };
@@ -3696,7 +3700,7 @@ function showHelp(){
       <p>怪物頭上有<b>出手倒數條</b>，倒數結束前沒作答，怪物會搶先出手。這一層的怪物全部打倒，勇者就會爬上樓梯。</p>
       <p>這一層打完後計算<b>答對率</b>，達到 <b>80%</b> 樓梯才會打開，可以前往下一層。沒到 80% 就再挑戰一次，可以先按 ${IC.book.replace('<svg','<svg style="width:16px;height:16px;vertical-align:-3px"')} 預習這一層的字。</p>
       <p>連續答對 ${COMBO} 題會<b>回復 1 點生命</b>。被怪物打中會扣生命，勇者有 ${MAX_HP} 點生命，全部用完就失敗。</p>
-      <p>越往上怪物越強：<span class="tag t0">入門</span>1 樓（初級塔 Unit 1–7）只有墨角兵，<span class="tag t1">進階</span>2 樓（Unit 8–14）加入疾行鬼，<span class="tag t2">挑戰</span>3 樓（Unit 15–21）再加入盾甲兵，<span class="tag t3">魔王</span>塔頂從整座塔隨機抽 ${TOP.n} 個字，最後由塔頂魔王登場。</p>
+      <p>越往上怪物越強：<span class="tag t0">入門</span>1 樓（初級塔 Unit 1–7）只有墨角兵，<span class="tag t1">進階</span>2 樓（Unit 8–14）加入疾行鬼，<span class="tag t2">挑戰</span>3 樓（Unit 15–21）再加入盾甲兵，<span class="tag t3">魔王</span>塔頂從整座塔隨機抽 ${TOP.n} 個字，出現 ${TOP.monsters} 隻怪物（每隻身上帶好幾個字），最後由塔頂魔王登場。</p>
       <p><b>塔頂魔王</b>身上帶著 3 個單字，頭上有 3 個金色格子。每答對 1 題，勇者就蓄力一格；3 題都答對，才能放出金色劍氣打倒魔王。</p>
       <p>題型有看英文選中文、看中文選英文、聽發音選單字、例句填空。<b>初級塔約一半是例句填空，中級以上全部是例句填空</b>。用電腦玩可以按鍵盤 1～4 作答。進度會自動存在這台裝置，下次打開會接著玩；首頁的<b>進度卡</b>可以截圖給老師看。</p>
     </div>
