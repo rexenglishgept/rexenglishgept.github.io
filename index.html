@@ -3325,7 +3325,7 @@ function unitBars(L, k){
     const n = Math.max(5, Math.round(100*me[key]/Math.max(...all.map(x => x[key]))));
     return `<span>${lab}</span><span class="bar"><i style="width:${n}%;background:${col}"></i></span><span class="n">${n}</span>`; }).join('');
 }
-const SQ = { cap:4, start:5, gain:3, comboGain:2, max:20, first:4 };
+const SQ = { cap:4, start:3, gain:2, comboGain:2, max:20, first:4 };
 let Q = null;
 function stopSquad(){ if(Q){ Q.dead = true; cancelAnimationFrame(Q.raf); } }
 const lvOf = tower => Math.max(0, SQUAD_LV.findIndex(L => L.tower === tower));
