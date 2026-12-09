@@ -3345,7 +3345,6 @@ function showSquadIntro(li = 0, fromTower){
       <p>用勇氣點<b>召喚英雄</b>，英雄會自己往前衝。<b>先召喚${L.units.guard.name}</b>擋在前面抵擋攻擊，再加${L.units.archer.name}和${L.units.sword.name}。怪物衝到法師面前會扣生命。</p>
       <p>同時最多 ${SQ.cap} 位英雄：${Object.values(L.units).map(U => `${U.name} ${U.max} 位`).join('、')}。</p>
       <p>打倒全部 ${L.wave.length} 隻怪物（最後一隻是魔王）就能上樓。</p>
-      <p class="lvpow">英雄強度 <b class="st">${star(L.stars)}</b>　怪物強度 <b class="st bad">${star(L.stars)}</b></p>
     </div>
     <div class="bestiary">
       <div class="beast"><canvas data-mage="1" aria-hidden="true"></canvas><div><b>${L.mage.name}（你）</b><p>每答對 1 題放一次魔法</p></div></div>
