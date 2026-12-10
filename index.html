@@ -1761,7 +1761,7 @@ Object.entries(SQUAD_WORDS).forEach(([k,a]) => a.forEach(x => { x.area = 'tw' + 
 
 const PASS = 0.8;                                 // 本層答對率要到 80% 才能上樓
 const SPEED = 24, EVERY = 8.5;                    // 一般樓層：怪物速度、幾秒出一隻
-const TOP = { n:100, bosses:5, rexWords:30, speed:28, every:7.5 };   // 塔頂魔王層：從整座塔隨機抽 n 個字，先出 bosses 隻魔王，最後是單字王者廖柏州老師（身上 rexWords 個字）
+const TOP = { n:100, bosses:5, rexWords:35, speed:28, every:7.5 };   // 塔頂魔王層：從整座塔隨機抽 n 個字，先出 bosses 隻魔王，最後是單字王者廖柏州老師（身上 rexWords 個字）
 const REX = { name:'單字王者 廖柏州老師', scale:2.2, dmg:4 };   // 塔頂最終魔王：用高級聖騎士的樣子，臉照老師貼圖的特徵畫
 const MAX_HP = 5;          // 勇者生命
 const COMBO = 3;           // 連續答對幾題回復 1 點生命
@@ -3632,7 +3632,7 @@ const SQUAD_LV = [
     } },
 ];
 const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:80, atk:4.5, spd:13, cd:1.4 },
-              rex:{ hp:200, atk:10, spd:14, cd:3.2 } };   // rex = 塔頂最終魔王 單字王者廖柏州老師：巨劍一刀 10（中級盾衛 2 刀、劍士弓手 1 刀），揮得慢；血量 200（模擬每 4 秒答一題：答對 7 成約 3～5 成過關、8 成約 9 成）
+              rex:{ hp:260, atk:10, spd:14, cd:3.0 } };   // rex = 塔頂最終魔王 單字王者廖柏州老師：巨劍一刀 10（中級盾衛 2 刀、劍士弓手 1 刀），揮得慢；血量 260（模擬每 4 秒答一題：答對 7 成幾乎過不了、8 成約一半、9 成全過）
 const TOP_BOSS = { hp:40, atk:2, spd:13, cd:1.4 };   // 塔頂 5 隻魔王連續上場，每隻比一般單元的魔王弱一點，不然打不完（模擬：答對率 80% 約 9 成過關）
 const ROLE = { guard:'前排坦克，最先召喚擋住攻擊', archer:'後排遠攻，血少，躲在盾後面射', sword:'近戰主力，攻擊最強' };
 const UICON = { guard:'🛡️', archer:'🏹', sword:'⚔️' };
