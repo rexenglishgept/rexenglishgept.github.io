@@ -151,7 +151,8 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .opt{background:var(--panel2);border:1.5px solid var(--line);border-radius:8px;padding:10px;font-size:19px;font-weight:700;min-height:56px;color:var(--ink);word-break:break-word;position:relative}
 .opt.latin{font-size:22px;font-weight:700}
 .opt .k{position:absolute;left:8px;top:4px;font-family:var(--latin);font-size:12px;color:var(--muted);font-weight:700}
-.opt:hover:not(:disabled){border-color:var(--steel)}
+@media (hover:hover) and (pointer:fine){ .opt:hover:not(:disabled){border-color:var(--steel)} }   /* 手機點過的位置會一直留著 hover，新題目的選項剛好在那裡就會出現黑框，所以只給滑鼠用 */
+.opt:focus{outline:none}
 .opt.ok{background:var(--moss);border-color:var(--moss);color:#fff}
 .opt.no{background:var(--brick);border-color:var(--brick);color:#fff}
 .opt.ok .k,.opt.no .k{color:#ffffffaa}
@@ -1762,8 +1763,9 @@ Object.entries(SQUAD_WORDS).forEach(([k,a]) => a.forEach(x => { x.area = 'tw' + 
 
 const PASS = 0.8;                                 // 本層答對率要到 80% 才能上樓
 const SPEED = 24, EVERY = 8.5;                    // 一般樓層：怪物速度、幾秒出一隻
-const TOP = { n:100, bosses:5, rexWords:35, speed:28, every:7.5 };   // 塔頂魔王層：從整座塔隨機抽 n 個字，先出 bosses 隻魔王，最後是單字王者廖柏州老師（身上 rexWords 個字）
-const REX = { name:'單字王者 廖柏州老師', scale:2.2, dmg:4 };   // 塔頂最終魔王：用高級聖騎士的樣子，臉照老師貼圖的特徵畫
+const TOP = { n:100, bosses:5, bossWords:5, rexWords:15, speed:28, every:7.5 };   // 塔頂魔王層：先出 bosses 隻魔王（初級每隻 bossWords 題），最後是單字王者廖柏州老師（初級 rexWords 題）；英雄小隊從整座塔抽 n 個字出題
+const TOP_HERO_N = TOP.bosses*TOP.bossWords + TOP.rexWords;   // 初級塔頂總題數（5×5＋15＝40）
+const REX = { name:'單字王者 廖柏州老師', scale:2.2, dmg:3 };   // 初級塔頂：答錯或太慢，廖老師一次扣 3 滴血（一般塔頂魔王扣 2）   // 塔頂最終魔王：用高級聖騎士的樣子，臉照老師貼圖的特徵畫
 const MAX_HP = 5;          // 勇者生命
 const COMBO = 3;           // 連續答對幾題回復 1 點生命
 const SAVE_KEY = 'gept_tower_v1';
@@ -3313,7 +3315,7 @@ function answer(j){
     h.slash = 0; h.dash = .3; sfx('miss');
     ink(e.x - 16*e.scale, GROUND - 18*e.scale, '#e9e1cc', 8, 90);
     G.streak = 0;
-    setTimeout(() => { if(G && !G.dead && !G.over && e.state === 'walk') monsterHit(e, 1); }, 350);   // 攻擊被擋下，怪物反擊
+    setTimeout(() => { if(G && !G.dead && !G.over && e.state === 'walk') monsterHit(e, G.cfg.top ? e.dmg : 1); }, 350);   // 攻擊被擋下，怪物反擊（塔頂：魔王扣 2、廖老師扣 3）
     fb.innerHTML = `<span class="bad">被擋下了，怪物反擊！</span>　正確答案是 <b>${esc(x.w)}</b> <span class="ipa">[${esc(x.ipa)}]</span>　${esc(x.pos)} ${esc(x.zh)}<br><span class="trans latin" style="font-size:16px">${esc(x.ex)}</span><br><span class="trans">${zhMark(x)}</span>`;
     G.lock = G.time + 2.4;
     G.cur.stale = true;
@@ -3388,7 +3390,7 @@ function showTower(i){
       return `${head ? `<div class="lvhead"><b>${st.lv} 樓</b><span>${esc(sameLv[0].short)}–${esc(sameLv[sameLv.length-1].short.replace('Unit ',''))}</span><span class="tag t${st.tier}">${TIER_NAME[st.tier]}</span><span class="num">${lvDone} / ${sameLv.length}</span></div>` : ''}<div class="fl ${open ? '' : 'locked'} ${cur ? 'cur' : ''} ${st.top ? 'top' : ''} ${st.lv ? 'unit' : ''}">
         <span class="fno">${st.lv ? `<small>UNIT</small>${st.unit.unit}` : st.top && t.levels ? `<small>TOP</small>👑` : `${st.floor}F`}</span>
         <div class="finfo"><b>${st.top ? '塔頂魔王' : st.lv ? `${st.lv} 樓 第 ${sameLv.indexOf(st)+1} 關` : esc(st.unit.zh)}</b>${st.lv ? '' : `<span class="tag t${st.tier}">${TIER_NAME[st.tier]}</span>`}
-          <div class="fsub">${st.top ? `從整座塔隨機抽 ${st.n} 個字、${TOP.bosses} 隻魔王＋單字王者` : `${st.words.length} 個單字`}${b !== undefined ? `　最佳 <b class="${ok ? 'okc' : ''}">${pct(b)}</b>` : ''}${ok ? '　✓' : ''}</div></div>
+          <div class="fsub">${st.top ? `從整座塔隨機抽 ${t.squad ? st.n : TOP_HERO_N} 個字、${TOP.bosses} 隻魔王＋單字王者` : `${st.words.length} 個單字`}${b !== undefined ? `　最佳 <b class="${ok ? 'okc' : ''}">${pct(b)}</b>` : ''}${ok ? '　✓' : ''}</div></div>
         ${open ? `<div class="fbtn">${st.top ? '' : `<button class="btn alt sm" data-learn="${STAGES.indexOf(st)}" aria-label="預習 ${esc(st.short)}">${IC.book}</button>`}<button class="btn sm ${cur ? 'gold' : ''}" data-play="${STAGES.indexOf(st)}">${IC.sword}${ok ? '再挑戰' : '挑戰'}</button></div>`
                : `<span class="lockline">${IC.lock}</span>`}
       </div>`; }).join('')}</div>`;
@@ -3400,7 +3402,7 @@ function showTower(i){
 function playStage(i){
   const st = STAGES[i];
   if(st.tower.squad) return startSquad(lvOf(TOWERS.indexOf(st.tower)), st);
-  const words = st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words;
+  const words = st.top ? pick(st.words, Math.min(TOP_HERO_N, st.words.length)) : st.words;
   const pool = st.tower.floors.flatMap(f => f.words);
   startGame({ title:st.title, theme:st.theme, words, pool, speed:st.speed, every:st.every, stage:i, tier:st.tier, boss:!!st.boss, top:!!st.top });
 }
@@ -4014,7 +4016,7 @@ function showHelp(){
       <p>怪物頭上有<b>出手倒數條</b>，倒數結束前沒作答，怪物會搶先出手。這一層的怪物全部打倒，勇者就會爬上樓梯。</p>
       <p>這一層打完後計算<b>答對率</b>，達到 <b>80%</b> 樓梯才會打開，可以前往下一層。沒到 80% 就再挑戰一次，可以先按 ${IC.book.replace('<svg','<svg style="width:16px;height:16px;vertical-align:-3px"')} 預習這一層的字。</p>
       <p>連續答對 ${COMBO} 題會<b>回復 1 點生命</b>。被怪物打中會扣生命，勇者有 ${MAX_HP} 點生命，全部用完就失敗。</p>
-      <p>越往上怪物越強：<span class="tag t0">入門</span>1 樓（初級塔 Unit 1–7）只有墨角兵，<span class="tag t1">進階</span>2 樓（Unit 8–14）加入疾行鬼，<span class="tag t2">挑戰</span>3 樓（Unit 15–21）再加入盾甲兵，<span class="tag t3">魔王</span>塔頂從整座塔隨機抽 ${TOP.n} 個字，沒有小怪，${TOP.bosses} 隻魔王一隻一隻上（每隻身上帶好幾個字），最後由單字王者廖柏州老師登場。</p>
+      <p>越往上怪物越強：<span class="tag t0">入門</span>1 樓（初級塔 Unit 1–7）只有墨角兵，<span class="tag t1">進階</span>2 樓（Unit 8–14）加入疾行鬼，<span class="tag t2">挑戰</span>3 樓（Unit 15–21）再加入盾甲兵，<span class="tag t3">魔王</span>塔頂沒有小怪，${TOP.bosses} 隻魔王一隻一隻上（初級塔每隻 ${TOP.bossWords} 題，答錯扣 2 滴血），最後由單字王者廖柏州老師登場（初級塔 ${TOP.rexWords} 題，答錯扣 3 滴血）。</p>
       <p><b>塔頂魔王</b>身上帶著 3 個單字，頭上有 3 個金色格子。每答對 1 題，勇者就蓄力一格；3 題都答對，才能放出金色劍氣打倒魔王。</p>
       <p>題型有看英文選中文、看中文選英文、聽發音選單字、例句填空。<b>初級塔約一半是例句填空，中級以上全部是例句填空</b>。用電腦玩可以按鍵盤 1～4 作答。進度會自動存在這台裝置，下次打開會接著玩；首頁的<b>進度卡</b>可以截圖給老師看。</p>
     </div>
