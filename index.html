@@ -1761,7 +1761,8 @@ Object.entries(SQUAD_WORDS).forEach(([k,a]) => a.forEach(x => { x.area = 'tw' + 
 
 const PASS = 0.8;                                 // 本層答對率要到 80% 才能上樓
 const SPEED = 24, EVERY = 8.5;                    // 一般樓層：怪物速度、幾秒出一隻
-const TOP = { n:100, monsters:25, speed:28, every:7.5 };   // 塔頂魔王層：從整座塔隨機抽 n 個字，出現 monsters 隻怪物（含魔王）
+const TOP = { n:100, bosses:5, rexWords:30, speed:28, every:7.5 };   // 塔頂魔王層：從整座塔隨機抽 n 個字，先出 bosses 隻魔王，最後是單字王者廖柏州老師（身上 rexWords 個字）
+const REX = { name:'單字王者 廖柏州老師', scale:2.2, dmg:4 };   // 塔頂最終魔王：用高級聖騎士的樣子，臉照老師貼圖的特徵畫
 const MAX_HP = 5;          // 勇者生命
 const COMBO = 3;           // 連續答對幾題回復 1 點生命
 const SAVE_KEY = 'gept_tower_v1';
@@ -2260,6 +2261,308 @@ function drawArcher(g,T,pull){
   g.strokeStyle = T.ink; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x+3,y-21); g.lineTo(bx+R-1,by); g.stroke();
   if(pull > .05){ g.strokeStyle = '#5b4026'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(mx,by); g.lineTo(bx+R+8,by); g.stroke(); }
 }
+// 單字王者廖柏州老師：特別角色，全部用程式畫（不用圖片）。造型：銀色盔甲、金邊、深藍內襯、紅圍巾、破邊紅披風、
+// 棕色刺刺頭、雙手握發光長劍，面向左邊。身體是一副骨架：腰、身體、頭、兩隻手、兩隻腳各自動，膝蓋和手肘用反向運動算出來，
+// 披風、圍巾、頭髮會跟著動作飄。動作：站著呼吸、走路、蓄力舉劍、往前劈下（劍光殘影、劍氣、火花、地面塵土）、收劍
+const RX = { ink:'#1c1822', s0:'#f4f7fb', s1:'#b9c3cf', s2:'#66717f', d0:'#c9d0da', d1:'#8590a0', d2:'#4b5462',
+  au:'#f0c25a', au2:'#a86f1c', nv:'#2b3558', nv2:'#1a2140', red:'#d8262f', red2:'#8c1119', cape:'#c0202b', cape2:'#6c0d16',
+  skin:'#f8d6b8', skin2:'#dfa585', hair:'#8a4a22', hair1:'#b86c34', hair2:'#4d2810', bl0:'#ffffff', bl1:'#a8ecff', bl2:'#3bb8f0' };
+const rxEase = q => q*q*(3 - 2*q), rxOut = q => 1 - (1 - q)*(1 - q);
+const rxMix = (a, b, q) => a + (b - a)*q;
+// 動作關鍵格：dx 身體位移、hx/hy 腰、lean 上身前傾、ff/bf 前後腳、gx/gy 握劍的位置、sa 劍的角度、hd 頭的角度
+const RX_H = 92;   // 站著時從腳底到頭髮尖的高度（畫圖單位）
+const RX_IDLE = { dx:0, hx:0, hy:-25, lean:.1, ff:-8, bf:7, fl:0, bl:0, gx:-14, gy:-30, sa:3.72, hd:0 };
+const RX_KEYS = [
+  [0,   RX_IDLE, rxEase],
+  [.34, { dx:3,  hx:2,  hy:-26, lean:-.15, ff:-8, bf:9, fl:0, bl:0, gx:-3,  gy:-60, sa:5.65, hd:-.12 }, rxEase],
+  [.5,  { dx:-6, hx:-3, hy:-21, lean:.42,  ff:-16, bf:11, fl:0, bl:0, gx:-23, gy:-26,  sa:2.82, hd:.12 }, rxOut],
+  [.72, { dx:-5, hx:-3, hy:-22, lean:.36,  ff:-16, bf:11, fl:0, bl:0, gx:-22, gy:-27,  sa:2.86, hd:.1 }, rxEase],
+  [1,   RX_IDLE, rxEase] ];
+function rexPose(t, walk, sw, hurt, wp){
+  let P;
+  if(sw >= 0){ let i = 0; while(i < RX_KEYS.length - 2 && sw > RX_KEYS[i+1][0]) i++;
+    const [t0, A] = RX_KEYS[i], [t1, B, ez] = RX_KEYS[i+1], q = ez(Math.min(1, Math.max(0, (sw - t0)/(t1 - t0))));
+    P = {}; for(const k in A) P[k] = rxMix(A[k], B[k], q);
+    if(i === 1) P.fl = Math.sin(Math.PI*Math.min(1, (sw - .34)/.16))*6;      // 衝出去時前腳抬起來再踩下
+    if(i === 1){ const q2 = (sw - .34)/.16; P.gx -= Math.sin(Math.PI*q2)*8; P.gy -= Math.sin(Math.PI*q2)*4; }   // 劍走弧線
+  } else P = Object.assign({}, RX_IDLE);
+  const br = Math.sin(t*2.4);
+  P.hy += br*.6; P.gy += Math.sin(t*2.4 + .6)*.8; P.sa += br*.035; P.lean += br*.015;
+  // 走路：步伐跟著實際移動的距離走，腳踩在地上不會滑；往前跨的那隻腳抬起來，兩腳交錯時身體最高
+  if(walk && sw < 0){ const p = wp || 0, sn = Math.sin(p), cs = Math.cos(p);
+    P.ff = -2 + sn*7.5; P.fl = Math.max(0, -cs)*5.5; P.bf = 2 - sn*7.5; P.bl = Math.max(0, cs)*5.5;
+    P.hy += -Math.cos(2*p)*1.1 + .4; P.hx += sn*.4; P.gy += -Math.cos(2*p - .5)*.9; P.gx += sn*1.2; P.sa += sn*.05; P.lean = .08 + Math.cos(2*p)*.02; P.hd = Math.sin(2*p)*.04; }
+  if(hurt > 0){ const h = hurt/.15; P.dx += 4*h; P.lean -= .2*h; P.hd -= .2*h; }
+  return P;
+}
+function rxIK(ax, ay, bx, by, l1, l2, s){
+  let dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy);
+  if(d > l1 + l2 - .01){ const k = (l1 + l2 - .01)/d; bx = ax + dx*k; by = ay + dy*k; dx *= k; dy *= k; d = l1 + l2 - .01; }
+  const base = Math.atan2(dy, dx), off = Math.acos(Math.max(-1, Math.min(1, (l1*l1 + d*d - l2*l2)/(2*l1*d)))), a = base + s*off;
+  return [ax + Math.cos(a)*l1, ay + Math.sin(a)*l1, bx, by];
+}
+// 圓柱狀的手腳：一段兩頭圓的管子，亮面在上方
+function rxCap(g, ax, ay, bx, by, r1, r2, c0, c1, c2){
+  const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, an = Math.atan2(dy, dx);
+  let nx = -dy/L, ny = dx/L; if(ny > 0 || (ny === 0 && nx > 0)){ nx = -nx; ny = -ny; }
+  const gr = g.createLinearGradient(ax + nx*r1, ay + ny*r1, ax - nx*r1, ay - ny*r1);
+  gr.addColorStop(0, c0); gr.addColorStop(.5, c1); gr.addColorStop(1, c2);
+  g.beginPath(); g.arc(bx, by, r2, an - Math.PI/2, an + Math.PI/2); g.arc(ax, ay, r1, an + Math.PI/2, an + Math.PI*1.5); g.closePath();
+  g.fillStyle = gr; g.fill(); g.stroke();
+}
+function rxPoly(g, pts, fill){ g.beginPath(); g.moveTo(pts[0], pts[1]); for(let i=2;i<pts.length;i+=2) g.lineTo(pts[i], pts[i+1]); g.closePath(); if(fill){ g.fillStyle = fill; g.fill(); } g.stroke(); }
+// 飄動的布（披風、圍巾）：從 (x,y) 出發，一節一節往後飄，越後面晃越大
+function rxCloth(g, x, y, ang, segs, len, w0, w1, t, amp, spd, tatter, c0, c1){
+  const L = [], R = []; let px = x, py = y, a = ang;
+  for(let i=0;i<=segs;i++){ const f = i/segs, w = rxMix(w0, w1, f), wv = Math.sin(t*spd - i*.8)*amp*f;
+    if(i){ a = ang + wv + Math.sin(t*spd*.6 - i*.5)*amp*.4*f; px += Math.cos(a)*len; py += Math.sin(a)*len; }
+    const nx = -Math.sin(a), ny = Math.cos(a), ww = w*(1 + Math.sin(t*spd*.8 - i*1.1)*.08*f);
+    L.push([px + nx*ww/2, py + ny*ww/2]); R.push([px - nx*ww/2, py - ny*ww/2]); }
+  const gr = g.createLinearGradient(x, y, px, py); gr.addColorStop(0, c0); gr.addColorStop(1, c1);
+  g.beginPath(); g.moveTo(L[0][0], L[0][1]); L.forEach(p => g.lineTo(p[0], p[1]));
+  const e1 = L[segs], e2 = R[segs];
+  if(tatter){ for(let j=1;j<=tatter*2;j++){ const f = j/(tatter*2 + 1), deep = j % 2 ? 1 : 0;
+      const ex = rxMix(e1[0], e2[0], f), ey = rxMix(e1[1], e2[1], f);
+      g.lineTo(ex + Math.cos(a)*(deep ? -7 : 3 + Math.sin(t*6 + j)*2), ey + Math.sin(a)*(deep ? -7 : 3 + Math.sin(t*6 + j)*2)); } }
+  for(let i=segs;i>=0;i--) g.lineTo(R[i][0], R[i][1]);
+  g.closePath(); g.fillStyle = gr; g.fill(); g.stroke();
+  return { L, R };
+}
+// 超大巨劍：寬刃、背上有缺口、中間一道發光的符文線，比廖老師的身體還長
+const RX_SWORD = 96;
+function rxSword(g, x, y, a, glow, T){
+  const c = Math.cos(a), s = Math.sin(a), nx = -s, ny = c, P = (d, w) => [x + c*d + nx*w, y + s*d + ny*w], L = RX_SWORD;
+  g.lineWidth = 1.6;
+  const edge = [[6, 8], [62, 11], [L - 16, 11.5], [L, -2], [L - 6, -9], [44, -9.5], [40, -5], [36, -9.5], [6, -8]];
+  g.save(); g.shadowColor = '#5fd2ff'; g.shadowBlur = 10 + glow*22;
+  const gr = g.createLinearGradient(...P(40, 11), ...P(40, -10));
+  gr.addColorStop(0, '#e6f9ff'); gr.addColorStop(.18, '#9fdcf4'); gr.addColorStop(.5, '#4a6386'); gr.addColorStop(.8, '#8fb4cf'); gr.addColorStop(1, '#d6f0ff');
+  g.beginPath(); edge.forEach(([d, w], i) => g[i ? 'lineTo' : 'moveTo'](...P(d, w))); g.closePath();
+  g.fillStyle = gr; g.fill(); g.strokeStyle = RX.ink; g.stroke(); g.restore();
+  // 刃口的亮邊
+  g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(...P(8, 6.6)); g.lineTo(...P(62, 9.6)); g.lineTo(...P(L - 16, 10)); g.lineTo(...P(L - 2.5, -1.5)); g.stroke();
+  // 中間發光的符文線
+  g.save(); g.globalCompositeOperation = 'lighter'; g.shadowColor = '#6fe0ff'; g.shadowBlur = 6 + glow*14;
+  g.strokeStyle = `rgba(140,230,255,${.75 + glow*.25})`; g.lineWidth = 2.2; g.beginPath(); g.moveTo(...P(10, 0)); g.lineTo(...P(L - 22, 1)); g.stroke();
+  g.lineWidth = 1.2; [18, 34, 52, 68].forEach(d => { g.beginPath(); g.moveTo(...P(d, -3.5)); g.lineTo(...P(d + 3, 0)); g.lineTo(...P(d, 3.5)); g.stroke(); });
+  g.restore();
+  g.strokeStyle = RX.ink; g.lineWidth = 1.4;
+  // 長握把（雙手）、大護手、劍柄尾
+  rxCap(g, ...P(-15, 0), ...P(4, 0), 2.2, 2.2, '#7a4a2a', '#4a2a16', '#2a170c');
+  g.strokeStyle = '#c9932e'; g.lineWidth = .8; for(let d=-12; d<3; d+=3.5){ g.beginPath(); g.moveTo(...P(d, -2)); g.lineTo(...P(d + 2, 2)); g.stroke(); }
+  g.strokeStyle = RX.ink; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(...P(3, 14)); g.quadraticCurveTo(...P(9, 7), ...P(7, 0)); g.quadraticCurveTo(...P(9, -7), ...P(3, -14));
+  g.lineTo(...P(1, -10)); g.quadraticCurveTo(...P(4, 0), ...P(1, 10)); g.closePath(); g.fillStyle = RX.au; g.fill(); g.stroke();
+  g.fillStyle = '#3fd0ff'; circle(g, ...P(5, 0), 2.4); g.fill(); g.stroke();
+  g.fillStyle = RX.au; circle(g, ...P(-17, 0), 3); g.fill(); g.stroke();
+}
+function rxLeg(g, hx, hy, fx, fy, dark){
+  const [kx, ky] = rxIK(hx, hy, fx, fy - 4, 11.5, 11, 1), C = dark ? [RX.d0, RX.d1, RX.d2] : [RX.s0, RX.s1, RX.s2];
+  g.lineWidth = 1.5;
+  rxCap(g, hx, hy, kx, ky, 6, 4.8, dark ? '#283152' : '#3d4a78', dark ? RX.nv2 : RX.nv, '#10142a');      // 大腿（深藍）
+  rxCap(g, kx, ky, fx, fy - 4, 4.6, 3.6, ...C);                                                          // 小腿護甲
+  // 靴子（尖頭鐵靴，面向左）
+  rxPoly(g, [fx + 4, fy, fx - 9, fy, fx - 7.5, fy - 3.5, fx - 2.5, fy - 6.5, fx + 3.5, fy - 7], C[1]);
+  g.strokeStyle = RX.au2; g.lineWidth = 1; g.beginPath(); g.moveTo(fx - 7.5, fy - 3.5); g.lineTo(fx + 3.8, fy - 3.5); g.stroke(); g.strokeStyle = RX.ink;
+  // 膝蓋護甲（金邊）
+  g.lineWidth = 1.3; g.save(); g.translate(kx, ky); g.rotate(Math.atan2(fy - ky, fx - kx) - Math.PI/2); g.scale(.6, .6);
+  g.beginPath(); g.moveTo(-6, -2); g.quadraticCurveTo(-3, -8, 4, -4); g.lineTo(5, 3); g.quadraticCurveTo(-1, 7, -6, 3); g.closePath();
+  g.fillStyle = C[0]; g.fill(); g.stroke(); g.fillStyle = RX.au; rxPoly(g, [-2, -1, 1, -6, 3, 0], RX.au);
+  g.restore();
+}
+function rxArm(g, sx, sy, hx, hy, dark, front){
+  const [ex, ey] = rxIK(sx, sy, hx, hy, 10.5, 10, -1), C = dark ? [RX.d0, RX.d1, RX.d2] : [RX.s0, RX.s1, RX.s2];
+  g.lineWidth = 1.4;
+  rxCap(g, sx, sy, ex, ey, 4.8, 4, dark ? '#283152' : '#3d4a78', dark ? RX.nv2 : RX.nv, '#10142a');
+  rxCap(g, ex, ey, hx, hy, 4.4, 3.8, ...C);                                     // 護臂
+  g.fillStyle = RX.au; circle(g, ex, ey, 2.6); g.fill(); g.stroke();            // 手肘
+  if(front){                                                                    // 前面那隻手的大肩甲：圓頂加兩片護片
+    g.save(); g.translate(sx, sy); g.rotate(Math.atan2(ey - sy, ex - sx) - Math.PI/2); g.scale(.72, .72); g.lineWidth = 1.5;
+    const pg = g.createLinearGradient(-8, -6, 8, 8); pg.addColorStop(0, RX.s0); pg.addColorStop(.6, RX.s1); pg.addColorStop(1, RX.s2);
+    [[9, 9.5], [6, 8.5]].forEach(([y, w]) => { g.beginPath(); g.moveTo(-w, y - 4); g.quadraticCurveTo(0, y - 1, w, y - 4); g.lineTo(w - 1, y); g.quadraticCurveTo(0, y + 3, -w + 1, y); g.closePath();
+      g.fillStyle = RX.s1; g.fill(); g.stroke(); g.strokeStyle = RX.au; g.beginPath(); g.moveTo(-w + 1.5, y - .6); g.quadraticCurveTo(0, y + 2, w - 1.5, y - .6); g.stroke(); g.strokeStyle = RX.ink; });
+    g.beginPath(); g.moveTo(-9, 3); g.quadraticCurveTo(-9.5, -7, 0, -8); g.quadraticCurveTo(9.5, -7, 9, 3); g.quadraticCurveTo(0, 6, -9, 3); g.closePath();
+    g.fillStyle = pg; g.fill(); g.stroke();
+    g.strokeStyle = RX.au; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-7.5, 2.3); g.quadraticCurveTo(0, 4.8, 7.5, 2.3); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(-3, -3.5, 3, 1.4, -.4, 0, Math.PI*2); g.fill();
+    g.restore(); g.strokeStyle = RX.ink;
+  }
+  g.lineWidth = 1.3; g.fillStyle = C[0]; circle(g, hx, hy, 3.2); g.fill(); g.stroke();      // 鐵手套
+  g.strokeStyle = C[2]; g.beginPath(); g.moveTo(hx - 2.5, hy - 1); g.lineTo(hx + 2.5, hy + 1); g.stroke(); g.strokeStyle = RX.ink;
+}
+function rxTorso(g){
+  g.lineWidth = 1.5;
+  // 後面的腰甲
+  rxPoly(g, [5, -2, 11, 7, 5, 9, 1, 0], RX.d1);
+  // 深藍內襯
+  g.beginPath(); g.moveTo(-8, 1); g.lineTo(8, 1); g.lineTo(9, -12); g.lineTo(-9, -12); g.closePath(); g.fillStyle = RX.nv; g.fill(); g.stroke();
+  // 胸甲
+  const gr = g.createLinearGradient(-13, -30, 11, -10); gr.addColorStop(0, RX.s0); gr.addColorStop(.5, RX.s1); gr.addColorStop(1, RX.s2);
+  g.beginPath(); g.moveTo(-6, -36); g.quadraticCurveTo(-13, -34, -13.5, -24); g.quadraticCurveTo(-13, -14, -8, -9);
+  g.lineTo(8, -9); g.quadraticCurveTo(11, -20, 9.5, -31); g.quadraticCurveTo(6, -37, -6, -36); g.closePath(); g.fillStyle = gr; g.fill(); g.stroke();
+  g.strokeStyle = RX.au; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(-12, -24); g.quadraticCurveTo(-11, -14, -7, -10.5); g.lineTo(7, -10.5); g.stroke();
+  g.beginPath(); g.moveTo(-6, -33); g.quadraticCurveTo(-1, -26, 2, -16); g.stroke();
+  g.fillStyle = RX.au; g.strokeStyle = RX.ink; g.lineWidth = 1;                                         // 胸口金色徽章
+  g.beginPath(); g.moveTo(-5, -24); g.lineTo(-1, -26); g.lineTo(1, -21); g.lineTo(-3, -17); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#3fd0ff'; circle(g, -2, -22, 1.3); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(-8.5, -27, 2, 5, -.4, 0, Math.PI*2); g.fill();
+  // 腹部的護甲片
+  g.lineWidth = 1.3; [[-9, -8.5], [-8.5, -5]].forEach(([x, y]) => rxPoly(g, [x, y, -x + 1, y, -x + 1.5, y + 3.5, x - .5, y + 3.5], RX.s1));
+  // 金色腰帶
+  rxPoly(g, [-9.5, -2, 9.5, -2, 9.5, 1.5, -9.5, 1.5], RX.au);
+  rxPoly(g, [-4, -2.8, .5, -2.8, .5, 2.3, -4, 2.3], RX.au2);
+  // 前面的腰甲
+  g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(-10, 1); g.lineTo(-12.5, 9); g.quadraticCurveTo(-7.5, 11, -2.5, 9); g.lineTo(-1, 1); g.closePath(); g.fillStyle = RX.s1; g.fill(); g.stroke();
+  g.strokeStyle = RX.au; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-11.5, 7.5); g.quadraticCurveTo(-7.5, 9.2, -3.5, 7.5); g.stroke(); g.strokeStyle = RX.ink;
+}
+function rxHead(g, t, mood){
+  g.lineWidth = 1.4;
+  // 後面的頭髮：幾大束往上、往後翹的刺刺頭，會微微晃
+  const tips = [[-12.5, -13], [-8, -21], [0, -24.5], [8, -22], [14.5, -15], [17, -6], [13.5, 3]], sway = Math.sin(t*3)*.8;
+  const vals = [[-8.5, -10], [-3.5, -13], [3.5, -13], [9, -10], [11, -5], [11, 1]];
+  g.beginPath(); g.moveTo(-9, -6);
+  tips.forEach(([x, y], i) => { const f = 1 + i*.12, tx = x + sway*f*.6 + i*.2, ty = y + Math.cos(t*3 + i)*.4;
+    const [px, py] = i ? vals[i-1] : [-9, -6]; g.quadraticCurveTo(px + (tx - px)*.4 - 2, py + (ty - py)*.6, tx, ty);
+    if(i < vals.length){ const [vx, vy] = vals[i]; g.quadraticCurveTo(tx + (vx - tx)*.3 + 1.5, ty + (vy - ty)*.5, vx, vy); } });
+  g.quadraticCurveTo(10, 7, 6, 8); g.lineTo(2, 3); g.closePath();
+  const hg = g.createLinearGradient(-6, -22, 12, 6); hg.addColorStop(0, RX.hair1); hg.addColorStop(.45, RX.hair); hg.addColorStop(1, RX.hair2);
+  g.fillStyle = hg; g.fill(); g.stroke();
+  g.strokeStyle = RX.hair2; g.lineWidth = .9;
+  [[2, -8, 6, -18], [6, -6, 12, -12], [-2, -9, -4, -18], [7, -2, 13, -3]].forEach(([a1, b1, a2, b2]) => { g.beginPath(); g.moveTo(a1, b1); g.quadraticCurveTo((a1 + a2)/2 + 1, (b1 + b2)/2, a2, b2); g.stroke(); });
+  g.strokeStyle = RX.ink; g.lineWidth = 1.4;
+  // 臉（四分之三側臉，下巴尖、往左）
+  g.beginPath(); g.moveTo(-7, -7.5); g.quadraticCurveTo(-11, -4, -10.8, .5); g.quadraticCurveTo(-11.2, 2.4, -10.4, 3.6);
+  g.quadraticCurveTo(-10, 7.5, -6.8, 10); g.quadraticCurveTo(-2, 10.6, 2.5, 6.5); g.lineTo(5, -2); g.quadraticCurveTo(1, -9, -7, -7.5); g.closePath();
+  const sg = g.createLinearGradient(-10, 0, 6, 0); sg.addColorStop(0, RX.skin); sg.addColorStop(.55, RX.skin); sg.addColorStop(1, RX.skin2);
+  g.fillStyle = sg; g.fill(); g.stroke();
+  g.fillStyle = 'rgba(230,120,100,.25)'; ell(g, -6, 4.2, 2.2, 1.1); g.fill();
+  // 耳朵
+  g.fillStyle = RX.skin; g.beginPath(); g.ellipse(3.6, 1.8, 1.9, 2.7, .2, 0, Math.PI*2); g.fill(); g.stroke();
+  g.strokeStyle = RX.skin2; g.beginPath(); g.arc(3.8, 1.9, 1, -1.2, 1.4); g.stroke(); g.strokeStyle = RX.ink;
+  // 眼睛：白眼、琥珀色瞳孔、反光（銳利的眼神）
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-9.6, -.2); g.quadraticCurveTo(-6.5, -3.6, -3, -2); g.quadraticCurveTo(-5.5, 2.2, -9.6, -.2); g.fill();
+  const ir = g.createRadialGradient(-7, -.6, .2, -7, -.6, 2.3); ir.addColorStop(0, '#f8cf63'); ir.addColorStop(1, '#7a3d0c');
+  g.save(); g.beginPath(); g.moveTo(-9.6, -.2); g.quadraticCurveTo(-6.5, -3.6, -3, -2); g.quadraticCurveTo(-5.5, 2.2, -9.6, -.2); g.clip();
+  g.fillStyle = ir; circle(g, -7, -.5, 2.2); g.fill(); g.fillStyle = RX.ink; circle(g, -7.2, -.4, 1); g.fill(); g.restore();
+  g.fillStyle = '#fff'; circle(g, -6.4, -1.3, .65); g.fill();
+  g.lineWidth = 1.8; g.beginPath(); g.moveTo(-10.2, .1); g.quadraticCurveTo(-6.6, -4.1, -2.6, -2.1); g.stroke();       // 上眼線
+  g.lineWidth = 2.3; g.strokeStyle = RX.hair2; g.beginPath(); g.moveTo(-10.6, -3.6); g.lineTo(-2.6, -5.2); g.lineTo(-1.2, -6.2); g.stroke();   // 粗眉毛
+  g.lineWidth = 1; g.strokeStyle = RX.skin2; g.beginPath(); g.moveTo(-11, 2.2); g.lineTo(-10.2, 3.6); g.stroke();      // 鼻子
+  g.strokeStyle = RX.ink; g.lineWidth = 1.1; g.beginPath();                                                             // 嘴：自信的笑
+  if(mood > .5){ g.moveTo(-9, 6.4); g.quadraticCurveTo(-6.8, 8.6, -4.4, 6); g.lineTo(-9, 6.4); g.fillStyle = '#fff'; g.fill(); }
+  else { g.moveTo(-8.8, 6.9); g.quadraticCurveTo(-6.6, 7.6, -4.4, 5.8); }
+  g.stroke();
+  // 前面的瀏海：往前翹，不蓋到眼睛
+  g.lineWidth = 1.3;
+  const bang = [-14, -6.5 + Math.sin(t*3)*.4, -9.5, -6.8, -11.2, -4.2, -6.8, -6.6, -5.6, -4.6, -3.4, -7, 0, -5.2, 1, -8, 4, -4, 5, -9];
+  g.beginPath(); g.moveTo(5, -12); g.lineTo(-8, -12.5); g.lineTo(-9.5, -10.5); for(let i=0;i<bang.length;i+=2) g.lineTo(bang[i], bang[i+1]); g.closePath();
+  const fg = g.createLinearGradient(-12, -10, 2, -2); fg.addColorStop(0, RX.hair1); fg.addColorStop(1, RX.hair); g.fillStyle = fg; g.fill();
+  g.beginPath(); g.moveTo(-9.5, -10.5); for(let i=0;i<bang.length;i+=2) g.lineTo(bang[i], bang[i+1]); g.stroke();
+  g.strokeStyle = 'rgba(255,220,170,.5)'; g.lineWidth = 1.4;                                                            // 頭髮反光
+  [[-6, -13, -3, -18], [1, -14, 4, -20]].forEach(([a1, b1, a2, b2]) => { g.beginPath(); g.moveTo(a1, b1); g.quadraticCurveTo(a1 - 1, (b1 + b2)/2, a2, b2); g.stroke(); });
+  g.strokeStyle = RX.ink;
+}
+function drawRex(g, e, T){
+  const k = e.scale/2.2, t = e.t, S = 66*k/RX_H;            // Q 版大頭，整個人約 66px 高，跟魔王（含角）一樣
+  const walk = e.state === 'walk' && e.moving !== false && !(e.stun > 0), sw = e.atkAnim > 0 ? Math.min(1, (.6 - e.atkAnim)/.6) : -1;
+  const hurt = Math.max(0, e.flash || 0), P = rexPose(t, walk, sw, hurt, -e.x/(S*7.5));
+  const wind = sw >= .34 && sw < .8 ? 1 : walk ? .6 : .25;
+  const charge = sw >= 0 && sw < .34 ? sw/.34 : sw >= .34 && sw < .5 ? 1 : 0;
+  g.save(); g.translate(e.x, GROUND + 7); g.scale(S, S);
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  // 影子
+  g.fillStyle = 'rgba(0,0,0,.3)'; ell(g, P.dx + P.hx, 0, 22, 4); g.fill();
+  // 身後的光環
+  const ax = P.dx + P.hx - 2, ay = -44, gr = g.createRadialGradient(ax, ay, 4, ax, ay, 52);
+  gr.addColorStop(0, charge ? `rgba(160,230,255,${.35 + charge*.35})` : 'rgba(255,214,110,.32)'); gr.addColorStop(1, 'rgba(111,208,255,0)');
+  g.globalAlpha = .8 + Math.sin(t*4)*.2; g.fillStyle = gr; circle(g, ax, ay, 52); g.fill(); g.globalAlpha = 1;
+  // 往上飄的光點
+  for(let i=0;i<8;i++){ const q = (t*.55 + i/8) % 1; g.globalAlpha = Math.sin(q*Math.PI)*.85; g.fillStyle = i % 2 ? '#fff1b8' : '#bff0ff';
+    circle(g, ax + Math.sin(i*2.3 + t*1.3)*24, -4 - q*92, 1.3 + (i % 3)*.6); g.fill(); }
+  g.globalAlpha = 1;
+  // 衝刺殘影
+  if(sw >= .38 && sw < .62){ const a = 1 - (sw - .38)/.24;
+    [[.06, .22]].forEach(([d, al]) => { g.save(); g.globalAlpha = al*a; rexBody(g, rexPose(t, false, Math.max(0, sw - d), 0), t, wind, 0, true); g.restore(); }); }
+  rexBody(g, P, t, wind, charge, false, hurt);
+  // 劍光：把前幾格的劍尖連起來，畫成一道弧形光帶
+  if(sw >= .36 && sw < .7){ const fade = sw < .5 ? 1 : 1 - (sw - .5)/.2, pts = [];
+    for(let i=0;i<10;i++){ const s2 = Math.max(.38, sw - i*.014), Q = rexPose(t, false, s2, 0), c = Math.cos(Q.sa), s = Math.sin(Q.sa);
+      pts.push([Q.dx + Q.gx + c*82, Q.gy + s*82, Q.dx + Q.gx + c*30, Q.gy + s*30]); }
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for(let i=0;i<pts.length - 1;i++){ const [a1, b1, c1, d1] = pts[i], [a2, b2, c2, d2] = pts[i+1];
+      g.globalAlpha = fade*(1 - i/pts.length)*.85; g.fillStyle = i < 2 ? '#ffffff' : '#7fdcff';
+      g.beginPath(); g.moveTo(a1, b1); g.lineTo(a2, b2); g.lineTo(c2, d2); g.lineTo(c1, d1); g.closePath(); g.fill(); }
+    g.restore(); g.globalAlpha = 1; }
+  // 劍氣：劈下後一道新月形藍光往前飛
+  if(sw >= .46 && sw < .95){ const q = (sw - .46)/.49, a = 1 - q, cx = P.dx + P.gx - 50 - q*110, cy = -30, r = 28 + q*12;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.shadowColor = '#5fd2ff'; g.shadowBlur = 16;
+    g.globalAlpha = a; g.fillStyle = '#8fe2ff';
+    g.beginPath(); g.ellipse(cx, cy, r*.55, r, 0, Math.PI*.5, Math.PI*1.5); g.ellipse(cx + 7, cy, r*.3, r*.86, 0, Math.PI*1.5, Math.PI*.5, true); g.closePath(); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(cx, cy, r*.4, r*.8, 0, Math.PI*.55, Math.PI*1.45); g.ellipse(cx + 5, cy, r*.24, r*.66, 0, Math.PI*1.45, Math.PI*.55, true); g.closePath(); g.fill();
+    g.restore(); g.globalAlpha = 1; }
+  // 劈到地面：火花、塵土、地面裂痕
+  if(sw >= .48 && sw < .9){ const q = (sw - .48)/.42, a = 1 - q, ix = P.dx + P.gx + Math.cos(P.sa)*70, iy = -2;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for(let i=0;i<9;i++){ const an = -Math.PI*(.12 + i*.095), d = 8 + q*(26 + (i % 3)*8); g.globalAlpha = a; g.fillStyle = i % 2 ? '#fff6c8' : '#9fe6ff';
+      circle(g, ix + Math.cos(an)*d, iy + Math.sin(an)*d*.9 + q*q*10, 2.2*a + .6); g.fill(); }
+    g.restore();
+    for(let i=0;i<5;i++){ g.globalAlpha = a*.45; g.fillStyle = '#cbbd9e'; circle(g, ix + (i - 2)*9*(.6 + q), -3 - q*6 - (i % 2)*3, 4 + q*7); g.fill(); }
+    g.globalAlpha = a; g.strokeStyle = RX.ink; g.lineWidth = 1.4; g.beginPath(); g.moveTo(ix - 14, 1); g.lineTo(ix - 6, -1); g.lineTo(ix, 1.5); g.lineTo(ix + 7, -.5); g.lineTo(ix + 15, 1); g.stroke();
+    g.globalAlpha = 1; }
+  // 蓄力：光點往劍身聚集，劍尖閃一下
+  if(charge && sw < .4){ const tipx = P.dx + P.gx + Math.cos(P.sa)*82, tipy = P.gy + Math.sin(P.sa)*82;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for(let i=0;i<8;i++){ const an = i*.785 + t*2, d = 26*(1 - ((t*1.6 + i/8) % 1)); g.globalAlpha = .9*charge; g.fillStyle = i % 2 ? '#ffffff' : '#9fe6ff';
+      circle(g, P.dx + P.gx + Math.cos(P.sa)*48 + Math.cos(an)*d, P.gy + Math.sin(P.sa)*48 + Math.sin(an)*d, 1.6); g.fill(); }
+    g.globalAlpha = charge; g.fillStyle = '#fff'; g.shadowColor = '#6fd0ff'; g.shadowBlur = 18; const r = 3 + charge*5;
+    g.translate(tipx, tipy); g.rotate(t*3);
+    g.beginPath(); for(let j=0;j<8;j++){ const rr = j % 2 ? r*.22 : r; g.lineTo(Math.cos(j*Math.PI/4)*rr, Math.sin(j*Math.PI/4)*rr); } g.closePath(); g.fill();
+    g.restore(); g.globalAlpha = 1; }
+  g.restore();
+}
+function rexBody(g, P, t, wind, charge, ghost, hurt){
+  g.save(); g.translate(P.dx, 0);
+    if(hurt > 0) g.filter = `brightness(${1 + hurt/.15*1.2})`;
+  g.strokeStyle = RX.ink;
+  const hx = P.hx, hy = P.hy, ls = Math.sin(-P.lean), lc = Math.cos(-P.lean);
+  const W = (x, y) => [hx + x*lc - y*ls, hy + x*ls + y*lc];                 // 上身的座標（跟著前傾轉）
+  const [nx, ny] = W(-1, -22), hd = -P.lean*.4 - P.hd;
+  const [hcx, hcy] = [nx + Math.sin(hd)*15 - 1, ny - Math.cos(hd)*13];
+  const back = W(5, -20), front = W(-4, -19), gx = P.gx, gy = P.gy, c = Math.cos(P.sa), s = Math.sin(P.sa);
+  // 披風（最後面）：從肩膀往後飄，下襬破破的
+  g.lineWidth = 1.5;
+  rxCloth(g, back[0] + 1, back[1], 1.05 - wind*.55, 7, 4.6, 10, 21, t, .1 + wind*.12, 5 + wind*4, 3, RX.cape, RX.cape2);
+  // 圍巾的兩條尾巴
+  g.lineWidth = 1.3;
+  rxCloth(g, nx + 4, ny + 2, .2 - wind*.5, 6, 4, 5.5, 3.2, t + 1, .18 + wind*.1, 7 + wind*5, 1, RX.red, RX.red2);
+  rxCloth(g, nx + 3, ny + 4, .45 - wind*.45, 5, 3.6, 4.6, 2.8, t + 2.3, .2 + wind*.1, 7.5 + wind*5, 1, '#b51d26', RX.red2);
+  // 後面的手、後面的腳（顏色暗一點）
+  rxArm(g, back[0], back[1], gx - c*5, gy - s*5, true, false);
+  rxLeg(g, hx + 3, hy, P.bf, -P.bl, true);
+  rxLeg(g, hx - 3, hy, P.ff, -P.fl, false);
+  // 身體
+  g.save(); g.translate(hx, hy); g.rotate(-P.lean); g.scale(.9, .62); rxTorso(g); g.restore();
+  const swordUp = s < -.55;
+  if(swordUp) { g.save(); g.translate(gx, gy); g.scale(.85, .85); rxSword(g, 0, 0, P.sa, charge, null); g.restore(); }
+  // 脖子、圍巾、頭
+  g.lineWidth = 1.3; rxCap(g, nx, ny + 2, hcx + 1, hcy + 6, 3.6, 3.6, RX.skin, RX.skin, RX.skin2);
+  g.save(); g.translate(nx, ny); g.rotate(-P.lean*.6);
+  g.beginPath(); g.ellipse(0, -1.5, 9, 5.5, -.15, 0, Math.PI*2); g.fillStyle = RX.red; g.fill(); g.stroke();
+  g.strokeStyle = RX.red2; g.lineWidth = 1; g.beginPath(); g.moveTo(-6, -2); g.quadraticCurveTo(0, 1.5, 6, -2.5); g.stroke(); g.strokeStyle = RX.ink;
+  g.restore();
+  // 圍巾蓋住下巴的那一圈
+  g.save(); g.translate(nx - 1, ny - 3); g.rotate(-P.lean*.6);
+  g.beginPath(); g.moveTo(-9.5, 1.5); g.quadraticCurveTo(-3, -4.5, 8, -2.5); g.quadraticCurveTo(10, 3, 5, 5); g.quadraticCurveTo(-3, 6.5, -9.5, 1.5); g.closePath();
+  const rg = g.createLinearGradient(0, -3, 0, 5); rg.addColorStop(0, '#ef4a4f'); rg.addColorStop(1, RX.red2); g.fillStyle = rg; g.lineWidth = 1.3; g.fill(); g.stroke();
+  g.restore();
+  g.save(); g.translate(hcx, hcy); g.rotate(hd); g.scale(1.3, 1.3); rxHead(g, t, charge > .2 ? 1 : 0); g.restore();
+  // 劍、前面的手
+  if(!swordUp) { g.save(); g.translate(gx, gy); g.scale(.85, .85); rxSword(g, 0, 0, P.sa, charge, null); g.restore(); }
+  rxArm(g, front[0], front[1], gx + c*1, gy + s*1, false, true);
+  g.restore();
+}
 function drawEnemy(g,e,T,target){
   if(e.state === 'gone') return;
   const s = e.scale, kind = e.kind || 'grunt';
@@ -2274,6 +2577,8 @@ function drawEnemy(g,e,T,target){
     g.fillStyle = '#e0aa3e'; g.strokeStyle = T.ink; g.lineWidth = 1.5;
     g.beginPath(); g.moveTo(e.x-6,by-6); g.lineTo(e.x+6,by-6); g.lineTo(e.x,by+2); g.closePath(); g.fill(); g.stroke();
   }
+  if(e.rex){ g.translate(e.x, GROUND+dy); g.rotate(rot); g.translate(-e.x, -GROUND); drawRex(g, e, T); g.restore(); }
+  else {
   g.translate(e.x, GROUND+6+dy); g.rotate(rot);
   const moving = e.state === 'walk' && e.stun <= 0 && e.moving !== false;
   const wk = moving ? e.t*(kind === 'runner' ? 14 : kind === 'boss' ? 6 : 9) : 0;
@@ -2359,11 +2664,18 @@ function drawEnemy(g,e,T,target){
   }
   if(e.flash > 0){ g.globalAlpha = alpha * Math.min(1, e.flash/.12) * .7; g.fillStyle = '#fff'; bodyPath(); g.fill(); }
   g.restore();
+  }
   // 還要答對幾次（多血量的敵人頭上顯示）
   const isBoss = kind === 'boss' && e.words;
   if((e.maxHp > 1 || isBoss) && e.state === 'walk'){
-    const py = GROUND - 34*s - (target ? 30 : 16), n = isBoss ? BOSS_WORDS : e.maxHp;
-    for(let k=0;k<n;k++){
+    const py = GROUND - 34*s - (target ? 30 : 16), n = isBoss ? e.words.length : e.maxHp;
+    if(n > 6){                                      // 字很多（塔頂魔王）：改用蓄力條＋數字
+      const bw = 64, p = isBoss ? e.charge/n : 1 - e.hp/n;
+      g.fillStyle = 'rgba(28,36,40,.8)'; g.beginPath(); g.roundRect(e.x - bw/2 - 2, py - 6, bw + 4, 12, 5); g.fill();
+      g.fillStyle = '#e0aa3e'; g.beginPath(); g.roundRect(e.x - bw/2, py - 4, Math.max(.01, bw*p), 8, 4); g.fill();
+      g.font = '900 11px "Noto Serif TC", serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.strokeStyle = T.ink; g.lineWidth = 2.5;
+      const tx = `${isBoss ? e.charge : n - e.hp}／${n}`; g.strokeText(tx, e.x, py - 13); g.fillText(tx, e.x, py - 13);
+    }else for(let k=0;k<n;k++){
       const px = e.x + (k - (n-1)/2)*(isBoss ? 18 : 11), d = isBoss ? 1.5 : 1;
       g.fillStyle = isBoss ? (k < e.charge ? '#e0aa3e' : 'rgba(255,255,255,.55)') : (k < e.hp ? '#a8463a' : 'rgba(255,255,255,.55)'); g.strokeStyle = T.ink; g.lineWidth = 1.3;
       g.beginPath(); g.moveTo(px,py-5*d); g.lineTo(px+4.5*d,py); g.lineTo(px,py+5*d); g.lineTo(px-4.5*d,py); g.closePath(); g.fill(); g.stroke();
@@ -2501,12 +2813,12 @@ function startGame(cfg){
   stopGame();
   const T = THEMES[cfg.theme];
   const ws = shuffle(cfg.words);
-  const withBoss = !!cfg.boss && ws.length >= BOSS_WORDS + 3, n = withBoss ? ws.length - BOSS_WORDS : ws.length;
-  const ks = planKinds(cfg.monsters ? Math.min(n, cfg.monsters - (withBoss ? 1 : 0)) : n, cfg.tier || 0, false), q = [];
-  if(cfg.monsters){                                 // 塔頂：字平均分給固定隻數的怪物，每隻要答對身上全部的字才會倒
-    const m = ks.length;
-    for(let i=0, at=0; i<m; i++){ const c = Math.floor(n/m) + (i < n % m ? 1 : 0), words = ws.slice(at, at + c); at += c;
-      q.push({ kind:ks[i], words, hp:words.length }); }
+  const withBoss = !cfg.top && !!cfg.boss && ws.length >= BOSS_WORDS + 3, n = withBoss ? ws.length - BOSS_WORDS : ws.length;
+  const ks = cfg.top ? [] : planKinds(n, cfg.tier || 0, false), q = [];
+  if(cfg.top){                                      // 塔頂：只有魔王。字分給 TOP.bosses 隻魔王，最後出單字王者廖柏州老師
+    const rw = Math.min(TOP.rexWords, n - TOP.bosses), bw = n - rw;
+    for(let i=0, at=0; i<TOP.bosses; i++){ const c = Math.floor(bw/TOP.bosses) + (i < bw % TOP.bosses ? 1 : 0); q.push({ kind:'boss', words:ws.slice(at, at + c) }); at += c; }
+    q.push({ kind:'boss', rex:true, words:ws.slice(bw) });
   }else for(let i=0; i<n; i++){
     if(ks[i] === 'shield' && i+1 < n){ q.push({ kind:'shield', words:[ws[i], ws[i+1]] }); i++; }   // 盾甲兵帶 2 個不同的字
     else q.push({ w:ws[i], kind: ks[i] === 'shield' ? 'grunt' : ks[i] });
@@ -2561,11 +2873,12 @@ function spawn(){
   const words = item.words || null, w = words ? words[0] : item.w;
   const color = kind === 'runner' ? ['#3f7a6a','#4f6f86'][Math.floor(Math.random()*2)] : kind === 'boss' ? '#4a2f45' : G.T.enemy[Math.floor(Math.random()*G.T.enemy.length)];
   const last = alive().pop();
-  G.enemies.push({ w, kind, hp:item.hp || K.hp, maxHp:item.hp || K.hp, dmg:K.dmg, x: Math.max(W + 30, last ? last.x + GAP : 0), tx:W, order:G.order++, words, charge:0, atk:0, atkAnim:0, moving:true,
+  G.enemies.push({ w, kind, rex:!!item.rex, hp:item.hp || K.hp, maxHp:item.hp || K.hp, dmg:item.rex ? REX.dmg : K.dmg, x: Math.max(W + 30, last ? last.x + GAP : 0), tx:W, order:G.order++, words, charge:0, atk:0, atkAnim:0, moving:true,
                    state:'walk', t:Math.random()*3, dt:0, stun:0, flash:0, lastType:null,
-                   scale:K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]), horn: kind === 'boss' ? 0 : kind === 'runner' ? 1 : Math.floor(Math.random()*3), color });
+                   scale:item.rex ? REX.scale : K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]), horn: kind === 'boss' ? 0 : kind === 'runner' ? 1 : Math.floor(Math.random()*3), color });
   if(kind !== 'grunt' && !S.seen[kind]){ S.seen[kind] = true; save(); G.banner = { text:`新怪物：${K.name}　${K.short}`, t:2.8 }; sfx(kind === 'boss' ? 'boss' : 'newEnemy'); }
-  else if(kind === 'boss'){ G.banner = { text:`${K.name}擋住了樓梯　${K.short}`, t:2.6 }; sfx('boss'); }
+  else if(item.rex){ G.banner = { text:`${REX.name} 出現！`, t:3 }; G.shake = .6; sfx('boss'); }
+  else if(kind === 'boss'){ G.banner = { text:G.cfg.top ? `魔王 ${G.total - G.queue.length}／${G.total - 1} 出現了` : `${K.name}擋住了樓梯　${K.short}`, t:2.6 }; sfx('boss'); }
 }
 function ink(x,y,col,n=14,spd=120){
   for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = spd*(.3+Math.random()*.8);
@@ -2831,7 +3144,7 @@ function draw(){
   const front = alive()[0];
   const bossE = G.enemies.find(z => z.kind === 'boss' && z.words && z.state === 'walk');
   if(bossE && bossE.charge > 0){
-    const r = 6 + bossE.charge*4 + Math.sin(G.time*8)*1.5;
+    const r = 6 + 12*bossE.charge/bossE.words.length + Math.sin(G.time*8)*1.5;
     const gl = g.createRadialGradient(h.x+8,GROUND-30,1,h.x+8,GROUND-30,r*3); gl.addColorStop(0,'rgba(255,236,170,.75)'); gl.addColorStop(1,'rgba(242,196,90,0)');
     g.fillStyle = gl; circle(g,h.x+8,GROUND-30,r*3); g.fill();
   }
@@ -2965,12 +3278,12 @@ function answer(j){
     let left = e.hp - 1, more = '';
     G.right++; G.streak++;
     if(e.kind === 'boss'){
-      e.charge++; left = BOSS_WORDS - e.charge;
+      e.charge++; left = e.words.length - e.charge;
       if(left > 0){                                 // 還沒蓄滿：換魔王身上的下一個字
         e.w = e.words[e.charge]; e.atk = 0; e.flash = .12; sfx('charge', e.charge);
         for(let k=0;k<14;k++){ const a = Math.random()*Math.PI*2, r = 40 + Math.random()*30;
           G.parts.push({ x:h.x + 8 + Math.cos(a)*r, y:GROUND - 30 + Math.sin(a)*r, vx:-Math.cos(a)*r*2.2, vy:-Math.sin(a)*r*2.2, life:.45, r:1.5 + Math.random()*1.5, col:'#f2c45a', nograv:true }); }
-        more = `<br><span class="good">蓄力 ${e.charge}／${BOSS_WORDS}，再答對 ${left} 題就能發動必殺</span>`;
+        more = `<br><span class="good">蓄力 ${e.charge}／${e.words.length}，再答對 ${left} 題就能發動必殺</span>`;
       }else{                                        // 蓄滿：必殺劍氣
         h.charge = true; G.ult = { phase:'charge', t:0, e };
         G.banner = { text:'蓄力完成　必殺一擊', t:1.2 }; sfx('ultCharge');
@@ -3074,7 +3387,7 @@ function showTower(i){
       return `${head ? `<div class="lvhead"><b>${st.lv} 樓</b><span>${esc(sameLv[0].short)}–${esc(sameLv[sameLv.length-1].short.replace('Unit ',''))}</span><span class="tag t${st.tier}">${TIER_NAME[st.tier]}</span><span class="num">${lvDone} / ${sameLv.length}</span></div>` : ''}<div class="fl ${open ? '' : 'locked'} ${cur ? 'cur' : ''} ${st.top ? 'top' : ''} ${st.lv ? 'unit' : ''}">
         <span class="fno">${st.lv ? `<small>UNIT</small>${st.unit.unit}` : st.top && t.levels ? `<small>TOP</small>👑` : `${st.floor}F`}</span>
         <div class="finfo"><b>${st.top ? '塔頂魔王' : st.lv ? `${st.lv} 樓 第 ${sameLv.indexOf(st)+1} 關` : esc(st.unit.zh)}</b>${st.lv ? '' : `<span class="tag t${st.tier}">${TIER_NAME[st.tier]}</span>`}
-          <div class="fsub">${st.top ? `從整座塔隨機抽 ${st.n} 個字、${TOP.monsters} 隻怪物` : `${st.words.length} 個單字`}${b !== undefined ? `　最佳 <b class="${ok ? 'okc' : ''}">${pct(b)}</b>` : ''}${ok ? '　✓' : ''}</div></div>
+          <div class="fsub">${st.top ? `從整座塔隨機抽 ${st.n} 個字、${TOP.bosses} 隻魔王＋單字王者` : `${st.words.length} 個單字`}${b !== undefined ? `　最佳 <b class="${ok ? 'okc' : ''}">${pct(b)}</b>` : ''}${ok ? '　✓' : ''}</div></div>
         ${open ? `<div class="fbtn">${st.top ? '' : `<button class="btn alt sm" data-learn="${STAGES.indexOf(st)}" aria-label="預習 ${esc(st.short)}">${IC.book}</button>`}<button class="btn sm ${cur ? 'gold' : ''}" data-play="${STAGES.indexOf(st)}">${IC.sword}${ok ? '再挑戰' : '挑戰'}</button></div>`
                : `<span class="lockline">${IC.lock}</span>`}
       </div>`; }).join('')}</div>`;
@@ -3088,7 +3401,7 @@ function playStage(i){
   if(st.tower.squad) return startSquad(lvOf(TOWERS.indexOf(st.tower)), st);
   const words = st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words;
   const pool = st.tower.floors.flatMap(f => f.words);
-  startGame({ title:st.title, theme:st.theme, words, pool, speed:st.speed, every:st.every, stage:i, tier:st.tier, boss:!!st.boss, monsters:st.top ? TOP.monsters : 0 });
+  startGame({ title:st.title, theme:st.theme, words, pool, speed:st.speed, every:st.every, stage:i, tier:st.tier, boss:!!st.boss, top:!!st.top });
 }
 
 function topbar(title, back = showMap){
@@ -3318,7 +3631,9 @@ const SQUAD_LV = [
       sword: { name:'聖騎士',   cost:7, max:1, hp:20, atk:9.5, range:26,  spd:52, cd:.7, desc:'金色翼盔，發光聖劍', look:{ tunic:'#3a3f7a', cape:'#efe6cc', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', blade:'#e4f8ff', bladeGlow:'#7fd8ff', glow:'rgba(255,226,130,.95)', s:1.15 } },
     } },
 ];
-const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:80, atk:4.5, spd:13, cd:1.4 } };
+const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:80, atk:4.5, spd:13, cd:1.4 },
+              rex:{ hp:200, atk:10, spd:14, cd:3.2 } };   // rex = 塔頂最終魔王 單字王者廖柏州老師：巨劍一刀 10（中級盾衛 2 刀、劍士弓手 1 刀），揮得慢；血量 200（模擬每 4 秒答一題：答對 7 成約 3～5 成過關、8 成約 9 成）
+const TOP_BOSS = { hp:40, atk:2, spd:13, cd:1.4 };   // 塔頂 5 隻魔王連續上場，每隻比一般單元的魔王弱一點，不然打不完（模擬：答對率 80% 約 9 成過關）
 const ROLE = { guard:'前排坦克，最先召喚擋住攻擊', archer:'後排遠攻，血少，躲在盾後面射', sword:'近戰主力，攻擊最強' };
 const UICON = { guard:'🛡️', archer:'🏹', sword:'⚔️' };
 const LINEUPS = [['均衡型陣容',['guard','guard','archer','sword']], ['攻擊型陣容',['guard','archer','archer','sword']], ['防守型陣容',['guard','guard','archer','archer']]];
@@ -3375,7 +3690,7 @@ function sqWave(L, n){
 function startSquad(li = 0, st){
   stopSquad();
   const L = SQUAD_LV[li], words = st ? (st.top ? pick(st.words, Math.min(st.n, st.words.length)) : st.words) : SQUAD_WORDS[TOWERS[L.tower].id];
-  const pool = st ? st.tower.floors.flatMap(f => f.words) : words, wave = st ? sqWave(L, st.top ? (TOP.monsters - 1)*2 : words.length) : L.wave.slice();
+  const pool = st ? st.tower.floors.flatMap(f => f.words) : words, wave = st ? (st.top ? Array(TOP.bosses).fill('boss').concat('rex') : sqWave(L, words.length)) : L.wave.slice();
   Q = { li, L, st, T:THEMES[L.theme], bg:makeBg(L.theme), words, pool, deck:[], total:wave.length, pts:SQ.start, hp:MAX_HP, streak:0, right:0, asked:0, killed:0,
         units:[], mons:[], arrows:[], bolts:[], zaps:[], parts:[], slashes:[], wave, spawnT:SQ.first, banner:{ text:`${L.mage.name}，召喚${L.team}一起往上衝！`, t:2.2 },
         hero:Object.assign({ x:HERO0 - 14, hurt:0, fall:0, walking:false, cast:0 }, L.mage.look), tipKey:'', hurtAt:-9, bossAt:-9, sent:0, time:0, cur:null, over:false, dead:false, paused:false, last:0, shake:0 };
@@ -3471,19 +3786,19 @@ function sqAnswer(j){
 document.addEventListener('keydown', e => { if(!Q || Q.dead || Q.over) return; const n = parseInt(e.key,10); if(n >= 1 && n <= 4) sqAnswer(n-1); });
 
 function sqSpawn(){
-  const k = Q.wave.shift(), B = MON[k], K = KINDS[k], Lm = Q.L.mon;
+  const w0 = Q.wave.shift(), rex = w0 === 'rex', k = rex ? 'boss' : w0, B = !rex && k === 'boss' && Q.st && Q.st.top ? TOP_BOSS : MON[w0], K = KINDS[k], Lm = Q.L.mon;
   const M = { hp:B.hp*Lm.hp, atk:B.atk*Lm.atk, spd:B.spd*Lm.spd, cd:B.cd };
   const cols = Lm.colors || Q.T.enemy;
-  Q.mons.push({ kind:k, w:null, hp:M.hp, maxHp:M.hp, sq:M, x:W - 30, cdT:0, atkAnim:0, state:'walk', t:Math.random()*3, dt:0, stun:0, flash:0, moving:true,
-                scale:(K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]))*Lm.scale, horn: k === 'boss' ? 0 : k === 'runner' ? 1 : Math.floor(Math.random()*3),
+  Q.mons.push({ kind:k, rex, w:null, hp:M.hp, maxHp:M.hp, sq:M, x:W - 30, cdT:0, atkAnim:0, state:'walk', t:Math.random()*3, dt:0, stun:0, flash:0, moving:true,
+                scale:rex ? REX.scale*Lm.scale : (K.scale[0] + Math.random()*(K.scale[1]-K.scale[0]))*Lm.scale, horn: k === 'boss' ? 0 : k === 'runner' ? 1 : Math.floor(Math.random()*3),
                 color: k === 'runner' ? (Lm.colors ? '#2f5a5a' : '#3f7a6a') : k === 'boss' ? (Lm.colors ? '#2a1830' : '#4a2f45') : cols[Math.floor(Math.random()*cols.length)] });
-  if(k === 'boss'){ Q.bossAt = Q.time; Q.banner = { text:'魔王從樓梯下來了！', t:2.2 }; sfx('boss'); }
+  if(k === 'boss'){ Q.bossAt = Q.time; Q.banner = { text:rex ? `${REX.name} 出現！` : Q.st && Q.st.top ? `魔王 ${Q.total - Q.wave.length}／${Q.total - 1} 出現了` : '魔王從樓梯下來了！', t:rex ? 3 : 2.2 }; if(rex) Q.shake = .6; sfx('boss'); }
 }
 function hitMon(m, dmg){
   if(m.state !== 'walk') return;
   m.hp -= dmg; m.flash = .12;
   if(m.hp <= 0){ m.state = 'die'; m.dt = 0; Q.killed++; sfx('kill'); sqInk(m.x, GROUND - 14*m.scale, m.color, 16, 140);
-    if(m.kind === 'boss'){ Q.shake = .8; sqInk(m.x, GROUND - 30, '#f2c45a', 40, 240); Q.banner = { text:'打倒魔王！', t:2 }; } sqHud(); }
+    if(m.kind === 'boss'){ Q.shake = .8; sqInk(m.x, GROUND - 30, '#f2c45a', 40, 240); Q.banner = { text:m.rex ? `打倒${REX.name}！` : '打倒魔王！', t:2 }; } sqHud(); }
 }
 function sqInk(x,y,col,n,spd){ for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = spd*(.3+Math.random()*.8); Q.parts.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 60, life:.6 + Math.random()*.4, r:1.5 + Math.random()*3, col }); } }
 
@@ -3493,7 +3808,7 @@ function sqUpdate(dt){
   // 出怪
   if(!live.length && Q.time > SQ.first && Q.spawnT > 1.2) Q.spawnT = 1.2;   // 場上沒怪了：下一隻馬上出來，答得快的人不用乾等
   Q.spawnT -= dt;
-  if(Q.wave.length && Q.spawnT <= 0 && !(Q.wave[0] === 'boss' && live.length > 1)){ sqSpawn(); Q.spawnT = Q.L.every; }
+  if(Q.wave.length && Q.spawnT <= 0 && !(Q.st && Q.st.top ? live.length : Q.wave[0] === 'boss' && live.length > 1)){ sqSpawn(); Q.spawnT = Q.L.every; }   // 塔頂：魔王一隻一隻上
   // 英雄
   for(const u of Q.units){
     u.t += dt; if(u.slash >= 0){ u.slash += dt; if(u.slash > .32) u.slash = -1; } if(u.dash > 0) u.dash -= dt; if(u.hurt > 0) u.hurt -= dt;
@@ -3599,7 +3914,7 @@ function sqDraw(){
       const cx = m.x - lunge, cy = GROUND - 16*m.scale, r = 38*m.scale, gr = g.createRadialGradient(cx,cy,2,cx,cy,r);
       gr.addColorStop(0, Q.L.mon.aura); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .7 + Math.sin(m.t*5)*.2; g.fillStyle = gr; circle(g,cx,cy,r); g.fill(); g.globalAlpha = 1; }
     drawEnemy(g, Object.assign({}, m, { x:m.x - lunge, maxHp:1 }), T, false);   // 血量改用血條顯示
-    if(m.state === 'walk') bar(g, m.x, GROUND - 40*m.scale - 10, m.hp/m.maxHp, '#d9534a');
+    if(m.state === 'walk') bar(g, m.x, m.rex ? GROUND - 66*m.scale/2.2 - 4 : GROUND - 40*m.scale - 10, m.hp/m.maxHp, '#d9534a');
   });
   drawMage(g,T,Q.hero,Q.time);
   [...Q.units].sort((a,b) => a.x - b.x).forEach(u => { drawHero(g,T,u,u.t); if(u.hp > 0) bar(g, u.x, GROUND - 46*u.s - 10, u.hp/u.maxHp, '#7fc27a'); });
@@ -3698,7 +4013,7 @@ function showHelp(){
       <p>怪物頭上有<b>出手倒數條</b>，倒數結束前沒作答，怪物會搶先出手。這一層的怪物全部打倒，勇者就會爬上樓梯。</p>
       <p>這一層打完後計算<b>答對率</b>，達到 <b>80%</b> 樓梯才會打開，可以前往下一層。沒到 80% 就再挑戰一次，可以先按 ${IC.book.replace('<svg','<svg style="width:16px;height:16px;vertical-align:-3px"')} 預習這一層的字。</p>
       <p>連續答對 ${COMBO} 題會<b>回復 1 點生命</b>。被怪物打中會扣生命，勇者有 ${MAX_HP} 點生命，全部用完就失敗。</p>
-      <p>越往上怪物越強：<span class="tag t0">入門</span>1 樓（初級塔 Unit 1–7）只有墨角兵，<span class="tag t1">進階</span>2 樓（Unit 8–14）加入疾行鬼，<span class="tag t2">挑戰</span>3 樓（Unit 15–21）再加入盾甲兵，<span class="tag t3">魔王</span>塔頂從整座塔隨機抽 ${TOP.n} 個字，出現 ${TOP.monsters} 隻怪物（每隻身上帶好幾個字），最後由塔頂魔王登場。</p>
+      <p>越往上怪物越強：<span class="tag t0">入門</span>1 樓（初級塔 Unit 1–7）只有墨角兵，<span class="tag t1">進階</span>2 樓（Unit 8–14）加入疾行鬼，<span class="tag t2">挑戰</span>3 樓（Unit 15–21）再加入盾甲兵，<span class="tag t3">魔王</span>塔頂從整座塔隨機抽 ${TOP.n} 個字，沒有小怪，${TOP.bosses} 隻魔王一隻一隻上（每隻身上帶好幾個字），最後由單字王者廖柏州老師登場。</p>
       <p><b>塔頂魔王</b>身上帶著 3 個單字，頭上有 3 個金色格子。每答對 1 題，勇者就蓄力一格；3 題都答對，才能放出金色劍氣打倒魔王。</p>
       <p>題型有看英文選中文、看中文選英文、聽發音選單字、例句填空。<b>初級塔約一半是例句填空，中級以上全部是例句填空</b>。用電腦玩可以按鍵盤 1～4 作答。進度會自動存在這台裝置，下次打開會接著玩；首頁的<b>進度卡</b>可以截圖給老師看。</p>
     </div>
