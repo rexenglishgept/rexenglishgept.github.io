@@ -3612,7 +3612,7 @@ const SQUAD_LV = [
     units:{
       guard: { name:'盾衛', cost:5, max:2, hp:18, atk:1,   range:30,  spd:30, cd:1.2, desc:'血量厚，擋在前面', look:{ tunic:'#7a4a3a', cape:'#4a3328', plume:'#a8463a', s:1.1, weapon:'spear', tower:true } },
       archer:{ name:'弓手', cost:6, max:2, hp:3,  atk:1.1, range:150, spd:38, cd:1.1, shots:1, desc:'遠距離射箭', look:{ tunic:'#3f6a5a', cape:'#4f7a4a', s:.95, hood:true, weapon:'bow' } },
-      sword: { name:'劍士', cost:7, max:1, hp:7,  atk:3.6, range:24,  spd:44, cd:.8,  desc:'揮劍近戰，一刀很痛', look:{ tunic:'#3d5a72', cape:'#2c4356', plume:'#c9932e', s:1 } },
+      sword: { name:'劍士', cost:7, max:1, hp:10, atk:3.6, range:24,  spd:44, cd:.8,  desc:'揮劍近戰，一刀很痛', look:{ tunic:'#3d5a72', cape:'#2c4356', plume:'#c9932e', s:1 } },
     } },
   { tower:2, name:'中高級', team:'騎士團', theme:'tw3', stars:2, every:5.5,
     mage:{ name:'大法師', dmg:2.8, storm:4, look:{ robe:'#2f3f8a', hat:'#1f2a66', orb:'#c3a2ff', trim:'#e0e6ea', beard:true, s:1.3 } },
@@ -3621,7 +3621,7 @@ const SQUAD_LV = [
     units:{
       guard: { name:'重盾衛', cost:5, max:2, hp:30, atk:1.8, range:30,  spd:32, cd:1.1, desc:'紅色大盾，非常耐打', look:{ tunic:'#6a2f2f', cape:'#3a2020', helm:'#d3dade', band:'#c9932e', plume:'#c9932e', s:1.18, weapon:'spear', tower:true, shieldCol:'#8a2f2f', trim:'#e0e6ea' } },
       archer:{ name:'遊俠',   cost:6, max:2, hp:5,  atk:1.6, range:170, spd:40, cd:1,   shots:2, desc:'一次射出 2 支箭', look:{ tunic:'#2f6a4a', cape:'#25503a', s:1.02, hood:true, weapon:'bow', bowCol:'#5b3a22' } },
-      sword: { name:'騎士',   cost:7, max:1, hp:12, atk:6, range:24,  spd:48, cd:.75, desc:'銀色鎧甲，攻擊又快又重', look:{ tunic:'#2f4f8a', cape:'#1f3566', helm:'#d3dade', band:'#c9932e', plume:'#eef1f3', blade:'#f4f8fa', s:1.08 } },
+      sword: { name:'騎士',   cost:7, max:1, hp:17, atk:6, range:24,  spd:48, cd:.75, desc:'銀色鎧甲，攻擊又快又重', look:{ tunic:'#2f4f8a', cape:'#1f3566', helm:'#d3dade', band:'#c9932e', plume:'#eef1f3', blade:'#f4f8fa', s:1.08 } },
     } },
   { tower:3, name:'高級', team:'聖光英雄', theme:'tw4', stars:3, every:4.6,
     mage:{ name:'大賢者', dmg:5, storm:7, look:{ robe:'#efe6cc', hat:'#efe6cc', orb:'#fff09a', trim:'#d9a93a', beard:true, s:1.4 } },
@@ -3630,7 +3630,7 @@ const SQUAD_LV = [
     units:{
       guard: { name:'聖盾守衛', cost:5, max:2, hp:50, atk:3,   range:30,  spd:34, cd:1,  desc:'金色聖盾，幾乎打不倒', look:{ tunic:'#efe6cc', cape:'#3a5a9a', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', s:1.25, weapon:'spear', tower:true, blade:'#fff3c4', bladeGlow:'#f2c45a', shieldCol:'#e3b84a', trim:'#ffffff', glow:'rgba(255,226,130,.9)' } },
       archer:{ name:'精靈弓手', cost:6, max:2, hp:8,  atk:2.8, range:190, spd:42, cd:.95, shots:2, splash:.5, desc:'魔法箭會炸到旁邊的怪', look:{ tunic:'#2f7a6a', cape:'#9fd8b8', s:1.08, hood:true, weapon:'bow', bowCol:'#e0c060', bladeGlow:'#9ff5c8', glow:'rgba(160,255,200,.9)' } },
-      sword: { name:'聖騎士',   cost:7, max:1, hp:20, atk:9.5, range:26,  spd:52, cd:.7, desc:'金色翼盔，發光聖劍', look:{ tunic:'#3a3f7a', cape:'#efe6cc', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', blade:'#e4f8ff', bladeGlow:'#7fd8ff', glow:'rgba(255,226,130,.95)', s:1.15 } },
+      sword: { name:'聖騎士',   cost:7, max:1, hp:28, atk:9.5, range:26,  spd:52, cd:.7, desc:'金色翼盔，發光聖劍', look:{ tunic:'#3a3f7a', cape:'#efe6cc', helm:'#e3b84a', band:'#8a5a1f', wings:'#ffffff', blade:'#e4f8ff', bladeGlow:'#7fd8ff', glow:'rgba(255,226,130,.95)', s:1.15 } },
     } },
 ];
 const MON = { grunt:{ hp:7, atk:1.5, spd:24, cd:1 }, runner:{ hp:4, atk:1, spd:44, cd:.7 }, shield:{ hp:14, atk:1.5, spd:17, cd:1.2 }, boss:{ hp:80, atk:4.5, spd:13, cd:1.4 },
@@ -3850,8 +3850,9 @@ function sqUpdate(dt){
     m.t += dt; if(m.flash > 0) m.flash -= dt; if(m.atkAnim > 0) m.atkAnim -= dt;
     if(m.state === 'die'){ m.dt += dt; if(m.dt > .55) m.state = 'gone'; continue; }
     if(m.state !== 'walk') continue;
-    const foe = Q.units.filter(u => u.hp > 0 && u.x < m.x + 6).sort((a,b) => b.x - a.x)[0];
-    const near = foe && m.x - foe.x < 26;
+    const cand = Q.units.filter(u => u.hp > 0 && u.x < m.x + 6).sort((a,b) => b.x - a.x), front = cand[0];
+    const near = front && m.x - front.x < 26;
+    const foe = near ? (cand.find(u => u.kind === 'guard' && m.x - u.x < 44) || front) : front;   // 盾衛就在旁邊時，怪物先打盾衛，劍士不會先被打
     const atHero = !near && m.x - Q.hero.x < 30;
     if(near || atHero){
       m.moving = false; m.cdT -= dt;
