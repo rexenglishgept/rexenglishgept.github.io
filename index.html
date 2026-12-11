@@ -1954,44 +1954,54 @@ Object.assign(SFX, {
 function sfx(name, ...args){ try{ if(audio()) SFX[name](...args); }catch(e){} }
 
 /* ---------- 魔王戰音樂：自己作曲、用 Web Audio 即時合成（不用音檔、沒有版權問題）。魔王在場上時才播 ---------- */
-// A 小調、每分鐘 150 拍，8 小節一輪：Am F G E ｜ Am F Dm E。貝斯八分音符推進、鼓組、方波主旋律、三角波琶音
+// 緊張刺激版：D 小調、每分鐘 168 拍，8 小節一輪：Dm Dm E♭ Dm ｜ B♭ A B♭ A。
+// 十六分音符低音不停推進、3+3+2 重音的弦樂短奏、四拍大鼓、低沉銅管旋律，後半段加高音半音顫音和上升音效，最後一小節鼓聲過門
 const BGM = { on:false, timer:null, step:0, next:0, bus:null };
-const BGM_STEP = 60/150/4;   // 十六分音符
-const BGM_CH = [[57,60,64],[53,57,60],[55,59,62],[52,56,59],[57,60,64],[53,57,60],[50,53,57],[52,56,59]];   // 每小節的和弦（MIDI）
-const BGM_MEL = [   // [小節內第幾格, 音高, 長度]
-  [[0,69,2],[2,72,2],[4,76,4],[8,74,2],[10,72,2],[12,71,2],[14,72,2]],
-  [[0,69,4],[4,65,2],[6,69,2],[8,72,6],[14,74,2]],
-  [[0,71,2],[2,74,2],[4,79,4],[8,77,2],[10,76,2],[12,74,2],[14,71,2]],
-  [[0,68,4],[4,71,4],[8,76,6]],
-  [[0,81,4],[4,79,2],[6,76,2],[8,77,2],[10,76,2],[12,72,4]],
-  [[0,77,4],[4,76,2],[6,72,2],[8,69,4],[12,72,4]],
-  [[0,74,2],[2,77,2],[4,81,4],[8,79,2],[10,77,2],[12,76,2],[14,74,2]],
-  [[0,80,4],[4,76,4],[8,71,4],[12,68,4]] ];
+const BGM_STEP = 60/168/4;   // 十六分音符
+const BGM_ROOT = [38,38,39,38,34,33,34,33];   // 每小節低音（MIDI）
+const BGM_CH = [[62,65,69],[62,65,69],[63,67,70],[62,65,69],[58,62,65],[57,61,64],[58,62,65],[57,61,64]];   // 每小節的和弦
+const BGM_MEL = [   // 銅管旋律 [小節內第幾格, 音高, 長度]
+  [[0,62,6],[6,65,6],[12,64,4]],
+  [[0,62,12],[12,61,4]],
+  [[0,63,8],[8,67,8]],
+  [[0,65,6],[6,64,6],[12,62,4]],
+  [[0,70,8],[8,69,8]],
+  [[0,69,6],[6,73,6],[12,76,4]],
+  [[0,74,6],[6,70,6],[12,65,4]],
+  [[0,69,8],[8,73,4],[12,76,4]] ];
 const midi = n => 440*Math.pow(2, (n - 69)/12);
 function bgOsc(t, f, dur, type, vol, o = {}){
   const osc = AC.createOscillator(), gn = AC.createGain(); osc.type = type; osc.frequency.setValueAtTime(f, t);
   if(o.slide) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f + o.slide), t + dur);
   gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol, t + (o.attack || .006)); gn.gain.setValueAtTime(vol, t + dur*.6); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  let out = gn; if(o.lp){ const f2 = AC.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = o.lp; f2.Q.value = 4; gn.connect(f2); out = f2; }
+  let out = gn; if(o.lp){ const f2 = AC.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = o.lp; f2.Q.value = o.q || 4; gn.connect(f2); out = f2; }
   osc.connect(gn); out.connect(BGM.bus); osc.start(t); osc.stop(t + dur + .05);
 }
-function bgNoise(t, dur, type, freq, vol){
+function bgNoise(t, dur, type, freq, vol, o = {}){
   const src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain();
-  src.buffer = NOISE; f.type = type; f.frequency.value = freq; gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.buffer = NOISE; f.type = type; f.frequency.setValueAtTime(freq, t); if(o.slide) f.frequency.exponentialRampToValueAtTime(freq + o.slide, t + dur);
+  if(o.attack){ gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + o.attack); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur + .02); }
+  else { gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
   src.connect(f); f.connect(gn); gn.connect(BGM.bus); src.start(t, Math.random()*.5); src.stop(t + dur + .05);
 }
 function bgmStep(i, t){
-  const bar = Math.floor(i/16) % 8, s = i % 16, ch = BGM_CH[bar];
-  // 鼓：大鼓 1、3 拍＋切分，小鼓 2、4 拍，最後一小節加過門
-  if(s === 0 || s === 8 || s === 11) bgOsc(t, 130, .16, 'sine', .55, { slide:-90 });
-  if(s === 4 || s === 12 || (bar === 7 && s >= 13)) bgNoise(t, .14, 'bandpass', 1900, .28);
-  if(s % 2 === 0) bgNoise(t, .035, 'highpass', 7000, s % 4 === 2 ? .07 : .04);
-  // 貝斯：八分音符，每兩下跳八度
-  if(s % 2 === 0) bgOsc(t, midi(ch[0] - 24 + (s % 8 === 6 ? 12 : 0)), BGM_STEP*1.8, 'sawtooth', .13, { lp:520 });
-  // 琶音
-  bgOsc(t, midi(ch[s % 3] + 12), BGM_STEP*.9, 'triangle', .035);
-  // 主旋律
-  BGM_MEL[bar].forEach(([at, n, len]) => { if(at === s){ bgOsc(t, midi(n), BGM_STEP*len*.95, 'square', .055, { lp:2600, attack:.01 }); bgOsc(t, midi(n - 12), BGM_STEP*len*.95, 'triangle', .04); } });
+  const bar = Math.floor(i/16) % 8, s = i % 16, ch = BGM_CH[bar], root = BGM_ROOT[bar], acc = s === 0 || s === 3 || s === 6 || s === 8 || s === 11 || s === 14;
+  // 鼓：每拍大鼓、2 4 拍小鼓、十六分音符腳踏鈸；最後一小節後半段是由高到低的鼓聲過門
+  if(s % 4 === 0) bgOsc(t, 120, .18, 'sine', .6, { slide:-85 });
+  if(s === 4 || s === 12) { bgNoise(t, .16, 'bandpass', 1700, .3); bgOsc(t, 190, .08, 'triangle', .12, { slide:-60 }); }
+  bgNoise(t, .03, 'highpass', 8000, acc ? .06 : .03);
+  if(bar === 7 && s >= 8) bgOsc(t, [220,200,180,165,150,135,120,105][s-8], .16, 'sine', .32, { slide:-60 });
+  // 低音：十六分音符不停推進，3+3+2 重音，重音處加八度
+  bgOsc(t, midi(root), BGM_STEP*.85, 'sawtooth', acc ? .17 : .1, { lp: acc ? 650 : 420 });
+  if(s === 6 || s === 14) bgOsc(t, midi(root + 12), BGM_STEP*.85, 'sawtooth', .08, { lp:700 });
+  // 弦樂短奏：同樣 3+3+2 重音
+  if(s === 0 || s === 3 || s === 6 || s === 8 || s === 11 || s === 14) ch.forEach(n => bgOsc(t, midi(n), BGM_STEP*.7, 'sawtooth', .025, { lp:1800, q:1 }));
+  // 低沉銅管旋律（低八度疊一層更厚）
+  BGM_MEL[bar].forEach(([at, n, len]) => { if(at === s){ const d = BGM_STEP*len*.97; bgOsc(t, midi(n - 12), d, 'sawtooth', .07, { lp:1100, q:1, attack:.06 }); bgOsc(t, midi(n - 24), d, 'sawtooth', .05, { lp:600, q:1, attack:.06 }); } });
+  // 後半段：高音半音顫音（A、B♭ 來回）製造壓迫感
+  if(bar >= 4) bgOsc(t, midi(s % 2 ? 82 : 81), BGM_STEP*.9, 'triangle', .022);
+  // 最後一小節：上升的嘶嘶聲，接回第一小節
+  if(bar === 7 && s === 0) bgNoise(t, BGM_STEP*16, 'bandpass', 400, .12, { slide:5600, attack:BGM_STEP*15 });
 }
 function bgmTick(){
   if(!AC || !BGM.on) return;
@@ -2003,7 +2013,7 @@ function bossMusic(want){
   BGM.on = want;
   if(want){
     if(!BGM.bus){ BGM.bus = AC.createGain(); BGM.bus.connect(MASTER); }
-    BGM.bus.gain.cancelScheduledValues(AC.currentTime); BGM.bus.gain.setValueAtTime(.0001, AC.currentTime); BGM.bus.gain.linearRampToValueAtTime(.6, AC.currentTime + .6);
+    BGM.bus.gain.cancelScheduledValues(AC.currentTime); BGM.bus.gain.setValueAtTime(.0001, AC.currentTime); BGM.bus.gain.linearRampToValueAtTime(.45, AC.currentTime + .6);
     BGM.step = 0; BGM.next = AC.currentTime + .05; bgmTick(); BGM.timer = setInterval(bgmTick, 40);
   }else{
     clearInterval(BGM.timer); BGM.timer = null;
