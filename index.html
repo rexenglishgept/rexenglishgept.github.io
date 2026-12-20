@@ -265,6 +265,8 @@ button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .crow .cn{font-weight:700}
 .crow .num{color:var(--ink);text-align:right}
 @media (max-width:420px){ .fl{gap:8px;padding:10px} .fl .fno{width:38px;font-size:20px} .fl::after{left:28px} }
+.xmas{display:grid;gap:2px;background:linear-gradient(135deg,#7d1f1a,#a8322b);border-radius:10px;padding:10px 14px;margin:-4px 0 14px;color:#fff6e8;font-size:14px;box-shadow:inset 0 0 0 2px #f2c45a66;background-image:radial-gradient(circle at 12% 30%,#ffffff40 1.5px,transparent 2px),radial-gradient(circle at 70% 70%,#ffffff33 1.5px,transparent 2px),radial-gradient(circle at 40% 80%,#ffffff2e 1px,transparent 1.5px),linear-gradient(135deg,#7d1f1a,#a8322b);background-size:46px 40px,58px 52px,34px 30px,100% 100%}
+.xmas b{font-family:var(--display);font-weight:900;font-size:18px;letter-spacing:.08em;color:#ffe7a6}
 </style>
 </head>
 <body>
@@ -2912,13 +2914,136 @@ function drawTorchFlames(g,T,t){
   });
 }
 
+/* ---------- 聖誕限定週：日期內自動開啟（看玩家裝置的日期），過了就自動恢復原樣。網址加 ?xmas=1 可以提前預覽、?xmas=0 關掉 ---------- */
+const XMAS_FROM = '2026-12-21', XMAS_TO = '2026-12-27';   // 含頭含尾
+const XMAS = (() => {
+  const q = new URLSearchParams(location.search).get('xmas');
+  if(q === '1') return true; if(q === '0') return false;
+  const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return k >= XMAS_FROM && k <= XMAS_TO;
+})();
+const XM_RED = '#c8322b', XM_GREEN = '#2f6b3f', XM_SNOW = '#f6f4ee';
+const XM_SWAG = () => W/6;                                  // 天花板花圈一段的寬度
+const XM_TREE = () => W*.46;                                // 聖誕樹在中間那扇窗下面
+// 聖誕帽：(0,0) 是帽緣中間，w 是半寬，帽尖往 +x 那邊垂（要往左垂就先 scale(-1,1)）
+function santaHat(g, w, ink, lw){
+  g.lineJoin = 'round'; g.strokeStyle = ink; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(-w*.95, 0); g.quadraticCurveTo(-w*.75, -w*1.35, w*.15, -w*1.55);
+  g.quadraticCurveTo(w*1.05, -w*1.6, w*1.5, -w*.72); g.quadraticCurveTo(w*1.05, -w*1.1, w*.72, -w*.98);
+  g.quadraticCurveTo(w*.95, -w*.5, w*.95, 0); g.closePath();
+  g.fillStyle = XM_RED; g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(-w*.6,-w*.25); g.quadraticCurveTo(-w*.45,-w*1.05, w*.1,-w*1.3); g.quadraticCurveTo(-w*.2,-w*.9,-w*.2,-w*.25); g.closePath(); g.fill();
+  g.fillStyle = XM_SNOW; g.beginPath(); g.roundRect(-w*1.12, -w*.24, w*2.24, w*.48, w*.24); g.fill(); g.stroke();
+  circle(g, w*1.5, -w*.72, w*.27); g.fill(); g.stroke();
+}
+// 背景上的裝飾（只畫一次，存在背景快取裡）
+function drawXmasDecor(g, T, r){
+  // 天花板下的松枝花圈
+  const SW = XM_SWAG(), sag = 14;
+  g.lineCap = 'round';
+  for(let x0 = 0; x0 < W; x0 += SW){
+    const pts = []; for(let k = 0; k <= 16; k++){ const u = k/16; pts.push([x0 + u*SW, 18 + Math.sin(u*Math.PI)*sag]); }
+    g.strokeStyle = '#173a24'; g.lineWidth = 9; g.beginPath(); pts.forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.stroke();
+    g.strokeStyle = XM_GREEN; g.lineWidth = 6.5; g.stroke();
+    g.strokeStyle = '#4f8f5a'; g.lineWidth = 1.2;
+    pts.forEach(([x,y]) => { for(let k = 0; k < 3; k++){ const a = r()*Math.PI*2; g.beginPath(); g.moveTo(x,y); g.lineTo(x + Math.cos(a)*5, y + Math.sin(a)*4); g.stroke(); } });
+    // 每段接點的紅色蝴蝶結
+    g.fillStyle = XM_RED; g.strokeStyle = T.ink; g.lineWidth = 1.2;
+    const bx = x0, by = 19;
+    g.beginPath(); g.moveTo(bx,by); g.lineTo(bx-8,by-5); g.lineTo(bx-8,by+5); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(bx,by); g.lineTo(bx+8,by-5); g.lineTo(bx+8,by+5); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(bx-1.5,by); g.lineTo(bx-5,by+11); g.lineTo(bx-2,by+10); g.moveTo(bx+1.5,by); g.lineTo(bx+5,by+11); g.lineTo(bx+2,by+10); g.stroke();
+    circle(g,bx,by,2.4); g.fill(); g.stroke();
+  }
+  g.lineCap = 'butt';
+  // 窗外下雪：窗台積雪、玻璃下緣積雪
+  [W*.46, W*.79].forEach(x => {
+    const y = 64, w2 = 26;
+    g.save(); g.beginPath(); g.moveTo(x-w2,y+76); g.lineTo(x-w2,y); g.arc(x,y,w2,Math.PI,0); g.lineTo(x+w2,y+76); g.closePath(); g.clip();
+    g.fillStyle = 'rgba(255,255,255,.9)'; for(let i = 0; i < 22; i++){ circle(g, x-w2 + r()*w2*2, y-w2 + r()*96, .8 + r()*1.3); g.fill(); }
+    g.fillStyle = XM_SNOW; g.beginPath(); g.moveTo(x-w2,y+76); g.quadraticCurveTo(x-w2*.4,y+58, x+w2*.2,y+66); g.quadraticCurveTo(x+w2*.7,y+60, x+w2,y+64); g.lineTo(x+w2,y+76); g.closePath(); g.fill();
+    g.restore();
+    g.fillStyle = XM_SNOW; g.strokeStyle = T.ink; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(x-w2-6,y+77); g.quadraticCurveTo(x-w2-6,y+71, x-w2+4,y+72); g.quadraticCurveTo(x,y+69, x+w2-4,y+72); g.quadraticCurveTo(x+w2+6,y+71, x+w2+6,y+77); g.closePath(); g.fill(); g.stroke();
+  });
+  // 掛旗上掛花環
+  [W*.62 - 46, W*.3 + 46].forEach(x => {
+    const cy = 50, R = 12;
+    g.strokeStyle = '#173a24'; g.lineWidth = 8.5; circle(g,x,cy,R); g.stroke();
+    g.strokeStyle = XM_GREEN; g.lineWidth = 6; g.stroke();
+    g.strokeStyle = '#4f8f5a'; g.lineWidth = 1.1;
+    for(let k = 0; k < 22; k++){ const a = k/22*Math.PI*2, px = x + Math.cos(a)*R, py = cy + Math.sin(a)*R; g.beginPath(); g.moveTo(px,py); g.lineTo(px + Math.cos(a+1)*4, py + Math.sin(a+1)*4); g.stroke(); }
+    g.fillStyle = XM_RED; [.4,1.5,2.6,3.7,4.9].forEach(a => { circle(g, x + Math.cos(a)*R, cy + Math.sin(a)*R, 1.8); g.fill(); });
+    g.strokeStyle = T.ink; g.lineWidth = 1.1; g.fillStyle = XM_RED;
+    g.beginPath(); g.moveTo(x,cy+R); g.lineTo(x-7,cy+R-4); g.lineTo(x-7,cy+R+4); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x,cy+R); g.lineTo(x+7,cy+R-4); g.lineTo(x+7,cy+R+4); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x-1,cy+R); g.lineTo(x-4,cy+R+10); g.moveTo(x+1,cy+R); g.lineTo(x+4,cy+R+10); g.stroke();
+  });
+  // 聖誕樹與禮物
+  const tx = XM_TREE(), base = GROUND - 14;
+  g.fillStyle = '#5a3a22'; g.strokeStyle = T.ink; g.lineWidth = 1.5; g.fillRect(tx-4, base-12, 8, 12); g.strokeRect(tx-4, base-12, 8, 12);
+  [[base-10, 30, 26], [base-28, 24, 24], [base-44, 17, 22]].forEach(([y, hw, hh]) => {
+    g.beginPath(); g.moveTo(tx-hw, y); g.quadraticCurveTo(tx, y+5, tx+hw, y); g.lineTo(tx, y-hh); g.closePath();
+    g.fillStyle = XM_GREEN; g.fill(); g.stroke();
+    g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.moveTo(tx, y-hh); g.lineTo(tx+hw, y); g.quadraticCurveTo(tx+hw*.5, y+3, tx+hw*.2, y+3); g.closePath(); g.fill();
+    g.fillStyle = XM_SNOW; g.beginPath(); g.moveTo(tx-hw+2, y-1); g.quadraticCurveTo(tx-hw*.4, y-5, tx-hw*.1, y-2); g.quadraticCurveTo(tx-hw*.5, y+2, tx-hw+2, y-1); g.fill();
+  });
+  g.strokeStyle = '#f2c45a'; g.lineWidth = 1.2;                // 金色彩帶
+  [[base-17, 22], [base-35, 16]].forEach(([y, hw]) => { g.beginPath(); g.moveTo(tx-hw, y); g.quadraticCurveTo(tx, y+7, tx+hw, y-5); g.stroke(); });
+  [[-16,-14,XM_RED],[12,-20,'#3d6fb0'],[-6,-36,'#f2c45a'],[10,-46,XM_RED],[-12,-30,'#3d6fb0'],[3,-24,'#f2c45a'],[-3,-56,XM_RED],[18,-13,'#f2c45a']].forEach(([dx,dy,c]) => {
+    g.fillStyle = c; circle(g, tx+dx, base+dy, 2.6); g.fill(); g.strokeStyle = T.ink; g.lineWidth = .9; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.6)'; circle(g, tx+dx-.8, base+dy-.8, .8); g.fill(); });
+  [[-34, 16, 13, XM_RED, '#f2c45a'], [22, 15, 11, '#3d6fb0', XM_SNOW], [36, 11, 16, '#f2c45a', XM_RED]].forEach(([dx, bw, bh, c, rb]) => {
+    const x = tx + dx, y = base - bh;
+    g.fillStyle = c; g.fillRect(x, y, bw, bh); g.strokeStyle = T.ink; g.lineWidth = 1.3; g.strokeRect(x, y, bw, bh);
+    g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(x + bw*.7, y, bw*.3, bh);
+    g.fillStyle = rb; g.fillRect(x + bw/2 - 1.5, y, 3, bh); g.fillRect(x, y + bh*.4, bw, 2.6);
+    g.strokeStyle = rb; g.lineWidth = 2; g.beginPath(); g.ellipse(x+bw/2-3.5, y-2, 3.5, 2.2, -.3, 0, Math.PI*2); g.stroke(); g.beginPath(); g.ellipse(x+bw/2+3.5, y-2, 3.5, 2.2, .3, 0, Math.PI*2); g.stroke();
+  });
+}
+// 每格重畫：花圈上的小燈泡閃爍、樹頂星星
+const XM_BULB = ['#ff5a4e','#ffd35a','#6fd0ff','#7dff8a'];
+function drawXmasLights(g, t){
+  const SW = XM_SWAG();
+  let n = 0;
+  for(let x0 = 0; x0 < W; x0 += SW){
+    [.2,.4,.6,.8].forEach(u => {
+      const x = x0 + u*SW, y = 18 + Math.sin(u*Math.PI)*14 + 3, on = (Math.floor(t*2.2) + n) % 3 !== 0, c = XM_BULB[n % 4]; n++;
+      if(on){ const gl = g.createRadialGradient(x,y,0,x,y,9); gl.addColorStop(0, c); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.globalAlpha = .55; g.fillStyle = gl; circle(g,x,y,9); g.fill(); g.globalAlpha = 1; }
+      g.fillStyle = on ? c : 'rgba(60,60,60,.9)'; ell(g, x, y, 2.2, 3); g.fill();
+    });
+  }
+  const tx = XM_TREE(), sy = GROUND - 14 - 66, k = 1 + Math.sin(t*4)*.12;
+  const gl = g.createRadialGradient(tx,sy,0,tx,sy,16*k); gl.addColorStop(0,'rgba(255,230,140,.85)'); gl.addColorStop(1,'rgba(255,230,140,0)');
+  g.fillStyle = gl; circle(g,tx,sy,16*k); g.fill();
+  g.fillStyle = '#ffd35a'; g.strokeStyle = '#7a5a12'; g.lineWidth = 1; g.beginPath();
+  for(let i = 0; i < 10; i++){ const rr = (i % 2 ? 2.6 : 6.4)*k, a = i*Math.PI/5 - Math.PI/2; g.lineTo(tx + Math.cos(a)*rr, sy + Math.sin(a)*rr); } g.closePath(); g.fill(); g.stroke();
+}
+// 飄雪（每格重畫，位置只跟時間有關）
+const XM_FLAKES = (() => { const r = rngFrom('xmas-snow'); return Array.from({ length:70 }, () => ({ x:r(), y:r(), s:.7 + r()*1.7, v:12 + r()*20, a:r()*6.28, f:.5 + r()*1.1 })); })();
+function drawSnow(g, t){
+  if(!XMAS) return;
+  g.save(); g.fillStyle = '#fff';
+  for(const f of XM_FLAKES){
+    const y = (f.y*(H+10) + t*f.v) % (H+10) - 5, x = ((f.x*W + Math.sin(t*f.f + f.a)*10 + t*5) % W + W) % W;
+    g.globalAlpha = .35 + f.s*.25; circle(g, x, y, f.s); g.fill();
+  }
+  g.restore();
+}
+
+// 勝利音效：聖誕週改成 Jingle Bells（公有領域旋律）＋雪橇鈴
+if(XMAS) SFX.win = () => {
+  const b = .15, E = 659, G5 = 784, C = 523, D = 587;
+  let at = 0; [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G5,1],[C,1.5],[D,.5],[E,4]].forEach(([f,d]) => { tone(f, d*b*.95, { type:'triangle', vol:.15, delay:at }); at += d*b; });
+  for(let i = 0; i < 16; i++) noise(.06, { vol:.07, filter:'highpass', freq:7000, delay:i*b });
+};
 const bgCache = {};
 function makeBg(theme){
   if(bgCache[theme]) return bgCache[theme];
   const c = document.createElement('canvas'); c.width = W*DPR; c.height = H*DPR;
   const g = c.getContext('2d'); g.scale(DPR,DPR);
   const T = THEMES[theme], r = rngFrom('bg-'+theme);
-  if(T.interior){ drawInterior(g,T,r); for(let i=0;i<2600;i++){ g.fillStyle = r()<.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.04)'; g.fillRect(r()*W, r()*H, 1.3, 1.3); }
+  if(T.interior){ drawInterior(g,T,r); if(XMAS) drawXmasDecor(g,T,r); for(let i=0;i<2600;i++){ g.fillStyle = r()<.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,255,255,.04)'; g.fillRect(r()*W, r()*H, 1.3, 1.3); }
     const vg = g.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,W*.62); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.32)'); g.fillStyle = vg; g.fillRect(0,0,W,H);
     bgCache[theme] = c; return c; }
   let gr = g.createLinearGradient(0,0,0,GROUND); gr.addColorStop(0,T.sky[0]); gr.addColorStop(1,T.sky[1]);
@@ -2974,7 +3099,7 @@ function makeBg(theme){
 }
 
 function drawFlag(g,T,t){
-  if(T.interior) return drawTorchFlames(g,T,t);
+  if(T.interior){ drawTorchFlames(g,T,t); if(XMAS) drawXmasLights(g,t); return; }
   g.strokeStyle = T.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(59,57); g.lineTo(59,10); g.stroke();
   g.fillStyle = T.ink; circle(g,59,9,2.6); g.fill();
   const n = 10, L = 38, top = [], bot = [];
@@ -3370,7 +3495,8 @@ function drawEnemy(g,e,T,target){
   if(kind === 'runner'){ g.fillStyle = '#c9932e'; g.strokeStyle = T.ink; g.lineWidth = 1.3; g.beginPath(); g.ellipse(0,-h*.5,w*.78,h*.08,0,0,Math.PI*2); g.fill(); g.stroke(); }
   // 頭頂：盾甲兵戴頭盔，其他長角
   g.strokeStyle = T.ink;
-  if(kind === 'shield'){
+  if(XMAS){ g.save(); g.translate(0, -h*.84); santaHat(g, w*.95, T.ink, 1.8); g.restore(); }
+  else if(kind === 'shield'){
     g.beginPath(); g.arc(0,-h*.8, w*.92, Math.PI*1.04, Math.PI*1.96); g.closePath();
     g.fillStyle = '#8b959a'; g.fill(); g.lineWidth = 1.8; g.stroke();
     g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.arc(0,-h*.8, w*.7, Math.PI*1.2, Math.PI*1.45); g.lineTo(0,-h*.8); g.closePath(); g.fill();
@@ -3463,6 +3589,7 @@ function paintStill(cv, theme, opts={}){
   drawHero(g,T,{ x:opts.heroX || 120, y:0, slash:-1, dash:0, hurt:0, fall:0, walking:false },.6);
   (opts.enemies || [{x:W*.6,horn:0,c:0,s:1},{x:W*.78,horn:2,c:1,s:.92},{x:W*.92,horn:1,c:2,s:1.05}]).forEach(o =>
     { const K = KINDS[o.kind || 'grunt']; drawEnemy(g,{x:o.x,kind:o.kind || 'grunt',hp:K.hp,maxHp:K.hp,state:'walk',t:o.x*.01,stun:0,flash:0,scale:o.kind === 'boss' ? K.scale[0] : o.s,horn:o.horn,color:o.kind === 'boss' ? '#4a2f45' : o.kind === 'runner' ? '#3f7a6a' : T.enemy[o.c]},T,false); });
+  drawSnow(g, 3.7);
 }
 
 /* ---------- 出題 ---------- */
@@ -3788,8 +3915,13 @@ function drawHero(g,T,h,t){
   g.restore();
   body(); g.stroke();
   g.fillStyle = 'rgba(255,255,255,.18)'; ell(g, 1, -H*.68, Wd*.5, H*.12); g.fill();
-  // 頭頂：頭盔（勇者有羽飾）或兜帽（弓手）
-  if(h.hood){
+  // 頭頂：頭盔（勇者有羽飾）或兜帽（弓手）；聖誕週改戴聖誕帽
+  if(XMAS){
+    g.save(); g.translate(0, -H*.8); g.scale(-1, 1); santaHat(g, Wd*1.02, INK, LW); g.restore();
+    if(h.wings){ const fw = Math.sin(t*5)*.08;
+      [[-1,1],[1,.75]].forEach(([side,k]) => { g.save(); g.translate(side*Wd*.95, -H*.88); g.scale(side*k, k); g.rotate(-.25 + fw);
+        g.fillStyle = h.wings; g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(6,-14, 16,-17); g.quadraticCurveTo(13,-10, 15,-8); g.quadraticCurveTo(10,-5, 12,-2); g.quadraticCurveTo(6,0, 0,3); g.closePath(); g.fill(); g.stroke(); g.restore(); }); }
+  }else if(h.hood){
     g.beginPath(); g.moveTo(-Wd*1.02,-H*.6); g.quadraticCurveTo(-Wd*1.1,-H*1.02, 0,-H*1.02); g.quadraticCurveTo(Wd*.9,-H*1.02, Wd*1.02,-H*.78);
     g.quadraticCurveTo(Wd*.5,-H*.86, Wd*.1,-H*.84); g.quadraticCurveTo(-Wd*.55,-H*.8,-Wd*.7,-H*.5); g.closePath();
     g.fillStyle = CP; g.fill(); g.stroke();
@@ -3938,6 +4070,7 @@ function draw(){
     else { circle(g,p.x,p.y,p.r); g.fill(); }
   }
   g.globalAlpha = 1;
+  drawSnow(g, G.time);
   g.restore();
   if(G.flash > 0){ g.fillStyle = `rgba(255,250,230,${Math.min(.75, G.flash*.75)})`; g.fillRect(0,0,W,H); }
   if(G.banner){
@@ -4089,9 +4222,10 @@ function showMap(){
   const wrongN = Object.keys(S.wrong).length;
   $app.innerHTML = `
     <header class="brand">
-      <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔 —</span></div>
+      <div><span class="en">GEPT Vocabulary King · Hero Tower</span><h1>GEPT英檢字彙王</h1><span class="sub2">— 英雄鬥塔${XMAS ? ' · 聖誕版' : ''} —</span></div>
       <p>答對單字主動出擊，一層一層冒險爬上塔頂</p>
     </header>
+    ${XMAS ? `<div class="xmas"><b>🎄 聖誕限定週 12/21–12/27</b><span>塔裡下雪了！怪物和英雄都戴上聖誕帽，打贏還有聖誕音樂。只到 12/27，快來闖關！</span></div>` : ''}
     <div class="trial">Rex 老師依照英檢各級字表精心設計，答對才能出招！從初級一路挑戰到高級，每天闖一個單元，邊玩邊背熟英檢單字。</div>
     <div class="stages">
       ${TOWERS.map((t,i) => {
@@ -4282,7 +4416,7 @@ function drawMage(g,T,m,t){
   let x = m.x; const y = GROUND + 6, s = m.s || 1.25, INK = T.ink, LW = 2/s;
   if(m.hurt > 0) x -= Math.sin((1 - m.hurt/.5)*Math.PI) * 10;
   const walk = m.walking, wk = walk ? t*9 : 0, cast = m.cast > 0, hurt = m.hurt > 0;
-  const RB = m.robe || '#4b3f7a', HT = m.hat || RB, ORB = m.orb || '#8fd3ff';
+  const RB = m.robe || '#4b3f7a', HT = XMAS ? XM_RED : (m.hat || RB), ORB = m.orb || '#8fd3ff';
   const fl = Math.sin(t*3)*1.5 + (walk ? Math.sin(wk)*2 : 0);
   g.save();
   g.fillStyle = 'rgba(0,0,0,.25)'; ell(g, x, GROUND + 8, 14*s, 3.5); g.fill();
@@ -4317,7 +4451,7 @@ function drawMage(g,T,m,t){
   g.beginPath(); g.moveTo(-Wd*1.15,-H*.74); g.quadraticCurveTo(0,-H*.66, Wd*1.15,-H*.76); g.quadraticCurveTo(Wd*.4,-H*.92, Wd*.2,-H*1.15);
   g.quadraticCurveTo(-Wd*.2,-H*1.5, -Wd*1.25-fl*.4,-H*1.62); g.quadraticCurveTo(-Wd*.55,-H*1.2, -Wd*.65,-H*.9); g.closePath();
   g.fillStyle = HT; g.fill(); g.stroke();
-  g.fillStyle = m.trim || '#f2c45a'; g.beginPath(); g.moveTo(-Wd*1.1,-H*.76); g.quadraticCurveTo(0,-H*.69, Wd*1.1,-H*.78); g.lineTo(Wd*.9,-H*.86); g.quadraticCurveTo(0,-H*.8,-Wd*.85,-H*.86); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = XMAS ? XM_SNOW : (m.trim || '#f2c45a'); g.beginPath(); g.moveTo(-Wd*1.1,-H*.76); g.quadraticCurveTo(0,-H*.69, Wd*1.1,-H*.78); g.lineTo(Wd*.9,-H*.86); g.quadraticCurveTo(0,-H*.8,-Wd*.85,-H*.86); g.closePath(); g.fill(); g.stroke();
   // 帽子上的星星
   g.save(); g.translate(-Wd*.15,-H*1.1); g.rotate(t*.8); g.fillStyle = m.trim || '#f2c45a'; g.beginPath();
   for(let i=0;i<10;i++){ const r = i % 2 ? 1.6 : 3.8, a = i*Math.PI/5 - Math.PI/2; g.lineTo(Math.cos(a)*r, Math.sin(a)*r); } g.closePath(); g.fill(); g.lineWidth = 1/s; g.stroke(); g.restore(); g.lineWidth = LW;
@@ -4685,7 +4819,7 @@ function sqDraw(){
     if(p.float){ g.font = '900 18px "Alegreya", serif'; g.textAlign = 'center'; g.fillStyle = '#f2c45a'; g.strokeStyle = '#1c2428'; g.lineWidth = 3; g.strokeText(p.text, p.x, p.y); g.fillText(p.text, p.x, p.y); }
     else { g.fillStyle = p.col; circle(g,p.x,p.y,p.r); g.fill(); }
   }
-  g.globalAlpha = 1; g.restore();
+  g.globalAlpha = 1; drawSnow(g, Q.time); g.restore();
   if(Q.banner){ const a = Math.min(1, Q.banner.t/.3); g.globalAlpha = a; g.font = '900 20px "Noto Serif TC", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const tw = g.measureText(Q.banner.text).width + 36; g.fillStyle = 'rgba(238,240,234,.94)'; g.strokeStyle = T.ink; g.lineWidth = 2;
     g.beginPath(); g.roundRect(W/2 - tw/2, 30, tw, 40, 6); g.fill(); g.stroke(); g.fillStyle = '#1c2428'; g.fillText(Q.banner.text, W/2, 51); g.globalAlpha = 1; }
