@@ -4618,7 +4618,7 @@ function rxHead(g, t, mood){
   g.beginPath(); g.moveTo(-9.5, -10.5); for(let i=0;i<bang.length;i+=2) g.lineTo(bang[i], bang[i+1]); g.stroke();
   g.strokeStyle = 'rgba(255,220,170,.5)'; g.lineWidth = 1.4;                                                            // 頭髮反光
   [[-6, -13, -3, -18], [1, -14, 4, -20]].forEach(([a1, b1, a2, b2]) => { g.beginPath(); g.moveTo(a1, b1); g.quadraticCurveTo(a1 - 1, (b1 + b2)/2, a2, b2); g.stroke(); });
-  g.strokeStyle = RX.ink;
+  g.strokeStyle = RX.ink;  if(XMAS){ g.save(); g.translate(1, -12.5); g.rotate(-.12); santaHat(g, 11.5, RX.ink, 1.4); g.restore(); g.strokeStyle = RX.ink; }   // 聖誕週：單字王者也戴聖誕帽
 }
 function drawRex(g, e, T){
   const k = e.scale/2.2, t = e.t, S = 66*k/RX_H;            // Q 版大頭，整個人約 66px 高，跟魔王（含角）一樣
